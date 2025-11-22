@@ -20,6 +20,8 @@ allprojects {
 }
 
 def register = tasks.register('clean', Delete) {
-    delete rootProject.buildDir
+
+    final def var = delete rootProject.buildDir
+    var
 }
 register

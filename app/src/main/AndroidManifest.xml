@@ -17,11 +17,6 @@
             </intent-filter>
         </activity>
 
-        <activity
-            android:name=".MainAppActivity"
-            android:theme="@style/AppTheme.NoActionBar"
-            android:screenOrientation="fullSensor">
-        </activity>
 
         <activity
             android:name=".FavoritesActivity"
