@@ -79,9 +79,8 @@
       <change beforePath="$PROJECT_DIR$/.gradle/8.14.3/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.14.3/fileHashes/fileHashes.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.14.3/fileHashes/resourceHashesCache.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.14.3/fileHashes/resourceHashesCache.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/gz/rmbgysz/ahitat/DatabaseHelper.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/gz/rmbgysz/ahitat/DatabaseHelper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/gz/rmbgysz/ahitat/DateManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/gz/rmbgysz/ahitat/DateManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/reports/problems/problems-report.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/problems/problems-report.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -307,7 +306,71 @@
       <option name="project" value="LOCAL" />
       <updated>1763840208814</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="2026-os elmélkedések beépítve. Kódtisztítás, updatelés">
+      <option name="closed" value="true" />
+      <created>1763840539380</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1763840539380</updated>
+    </task>
+    <task id="LOCAL-00010" summary="2026-os elmélkedések beépítve. Kódtisztítás, updatelés">
+      <option name="closed" value="true" />
+      <created>1763840588312</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1763840588312</updated>
+    </task>
+    <task id="LOCAL-00011" summary="2026-os elmélkedések beépítve. Kódtisztítás, updatelés">
+      <option name="closed" value="true" />
+      <created>1763840903056</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1763840903056</updated>
+    </task>
+    <task id="LOCAL-00012" summary="2026-os elmélkedések beépítve. Kódtisztítás, updatelés">
+      <option name="closed" value="true" />
+      <created>1763841114118</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1763841114118</updated>
+    </task>
+    <task id="LOCAL-00013" summary="2026-os elmélkedések beépítve. Kódtisztítás, updatelés">
+      <option name="closed" value="true" />
+      <created>1763841149331</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1763841149331</updated>
+    </task>
+    <task id="LOCAL-00014" summary="2026-os elmélkedések beépítve. Kódtisztítás, updatelés">
+      <option name="closed" value="true" />
+      <created>1763841291407</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1763841291407</updated>
+    </task>
+    <task id="LOCAL-00015" summary="2026-os elmélkedések beépítve. Kódtisztítás, updatelés">
+      <option name="closed" value="true" />
+      <created>1763841335794</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1763841335794</updated>
+    </task>
+    <task id="LOCAL-00016" summary="2026-os elmélkedések beépítve. Kódtisztítás, updatelés">
+      <option name="closed" value="true" />
+      <created>1763841418784</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1763841418784</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">

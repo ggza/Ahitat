@@ -44,8 +44,8 @@ public class DateManager {
     }
 
     public long getMinDate() throws ParseException {
-        //TODO: ezekkel lehet megadni, hogy a datepicker milyen tartományt jelenítsen meg most 2018 végére van állítva a vége,
-        //TODO: ha kiadjuk a 2019-est akkor ezt át kell írni, esetleg valami konfigba ki lehet tenni
+        // Ezekkel lehet megadni, hogy a datepicker milyen tartományt jelenítsen meg most 2018 végére van állítva a vége,
+        //Ha kiadjuk a kovetkezo verziot, akkor ezt át kell írni, esetleg valami konfigba ki lehet tenni
         String minDateString = "2019-01-01";
         return Objects.requireNonNull(simpleDateFormat.parse(minDateString)).getTime();
     }
