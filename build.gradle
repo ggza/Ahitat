@@ -19,6 +19,7 @@ allprojects {
     }
 }
 
-task clean(type: Delete) {
+def register = tasks.register('clean', Delete) {
     delete rootProject.buildDir
 }
+register
