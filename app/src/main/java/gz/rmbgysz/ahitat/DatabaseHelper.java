@@ -17,6 +17,8 @@ import android.database.sqlite.SQLiteOpenHelper;
 import android.os.Build;
 import android.util.Log;
 
+import androidx.annotation.RequiresApi;
+
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -151,6 +153,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
      * system folder, from where it can be accessed and handled.
      * This is done by transfering bytestream.
      * */
+    @RequiresApi(api = Build.VERSION_CODES.O)
     private void copyDataBase() throws IOException{
 
         Log.d(TAG, "copy database 1");
@@ -166,11 +169,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             boolean mkdir = f.mkdir();
         }
 
-        // Open the empty db as the output stream
-        OutputStream myOutput = null;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            myOutput = Files.newOutputStream(Paths.get(outFileName));
-        }
+        //Open the empty db as the output stream
+        OutputStream myOutput = Files.newOutputStream(Paths.get(outFileName));
         Log.d(TAG, "copy database 3");
         //transfer bytes from the inputfile to the outputfile
         byte[] buffer = new byte[1024];
@@ -234,6 +234,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             if (res.getCount() > 0) {
                 res.moveToFirst();
             } else {
+                assert res != null;
                 res.close();
                 return null;
             }
@@ -300,7 +301,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     }
 
     public boolean insertFavoriteIfNotExist (String datum){
-        long count;
+        long count = 0;
         SQLiteDatabase myDatabase;
 
         try {
@@ -314,6 +315,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 myDatabase.insert(KEDVENCEK_TABLE_NAME, null, contentValues);
             }
 
+        }
+        catch (SQLException e) {
+            return false;
         }
         catch (Exception e) {
             return false;
@@ -329,6 +333,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                     KEDVENCEK_COLUMN_DATE + "= ? ",
                     new String[]{date});
         }
+        catch (SQLException ignored) {}
         catch (Exception ignored) {}
     }
 
