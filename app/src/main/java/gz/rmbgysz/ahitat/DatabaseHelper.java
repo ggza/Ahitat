@@ -5,6 +5,7 @@ http://stackoverflow.com/questions/513084/ship-an-application-with-a-database
 https://blog.reigndesign.com/blog/using-your-own-sqlite-database-in-android-applications/
 * */
 
+import android.annotation.SuppressLint;
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
@@ -238,7 +239,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             return null;
         }
 
-        DailyDevotion returnValue = new DailyDevotion(res.getInt(res.getColumnIndex(AHITATOK_COLUMN_ID)),
+        @SuppressLint("Range") DailyDevotion returnValue = new DailyDevotion(res.getInt(res.getColumnIndex(AHITATOK_COLUMN_ID)),
             res.getString(res.getColumnIndex(AHITATOK_COLUMN_DATE)),
             res.getString(res.getColumnIndex(AHITATOK_COLUMN_DE_CIM)),
             res.getString(res.getColumnIndex(AHITATOK_COLUMN_DE_IGE)),

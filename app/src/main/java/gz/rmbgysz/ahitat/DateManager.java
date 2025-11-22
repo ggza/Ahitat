@@ -14,17 +14,10 @@ import java.util.TimeZone;
 
 public class DateManager {
 
-    private static int publicationYear = 2017;
-    private static int minMonth = 0;
-    private static int minDay = 1;
-    private static int maxDay = 31;
-    private static int defaultHour = 11;
-    private static int getDefaultMin = 11;
+    private static final int minDay = 1;
+    private static final int maxDay = 31;
 
-    private String timezoneString = "Europe/Budapest";
-    //TODO: ezekkel lehet megadni, hogy a datepicker milyen tartományt jelenítsen meg most 2018 végére van állítva a vége,
-    //TODO: ha kiadjuk a 2019-est akkor ezt át kell írni, esetleg valami konfigba ki lehet tenni
-    private String minDateString = "2019-01-01";
+    private final String timezoneString = "Europe/Budapest";
     private String maxDateString = "2027-01-02";
     private Calendar calendar;
     private SimpleDateFormat simpleDateFormat;
@@ -37,6 +30,8 @@ public class DateManager {
     }
 
     private boolean isValidDate(int year, int month, int day) {
+        int publicationYear = 2017;
+        int minMonth = 0;
         return (year >= publicationYear) && (month >= minMonth) && (day >= minDay) && (day <= maxDay);
     }
 
@@ -47,6 +42,9 @@ public class DateManager {
     }
 
     public long getMinDate() throws ParseException {
+        //TODO: ezekkel lehet megadni, hogy a datepicker milyen tartományt jelenítsen meg most 2018 végére van állítva a vége,
+        //TODO: ha kiadjuk a 2019-est akkor ezt át kell írni, esetleg valami konfigba ki lehet tenni
+        String minDateString = "2019-01-01";
         return simpleDateFormat.parse(minDateString).getTime();
     }
 
@@ -74,8 +72,10 @@ public class DateManager {
         calendar.set(Calendar.MONTH, month);
         calendar.set(Calendar.DAY_OF_MONTH, day);
         //setting default time
-        calendar.set(Calendar.HOUR,defaultHour);
-        calendar.set(Calendar.MINUTE,getDefaultMin);
+        int defaultHour = 11;
+        calendar.set(Calendar.HOUR, defaultHour);
+        int getDefaultMin = 11;
+        calendar.set(Calendar.MINUTE, getDefaultMin);
     }
 
     public String getDateString() {
