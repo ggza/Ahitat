@@ -163,7 +163,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         // if the path doesn't exist first, create it
         File f = new File(DB_PATH);
         if (!f.exists()) {
-            boolean mkdir = f.mkdir();
+            boolean mkdir;
+            if (f.mkdir()) mkdir = true;
+            else mkdir = false;
         }
 
         //Open the empty db as the output stream
@@ -176,10 +178,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         byte[] buffer = new byte[1024];
         int length;
         while ((length = myInput.read(buffer))>0){
+            assert myOutput != null;
             myOutput.write(buffer, 0, length);
         }
 
         //Close the streams
+        assert myOutput != null;
         myOutput.flush();
         myOutput.close();
         myInput.close();
