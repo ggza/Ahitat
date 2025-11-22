@@ -19,9 +19,6 @@ allprojects {
     }
 }
 
-def register = tasks.register('clean', Delete) {
-
-    final def var = delete rootProject.buildDir
-    var
+tasks.register('clean', Delete) {
+    delete rootProject.layout.buildDirectory
 }
-register
