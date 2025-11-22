@@ -19,7 +19,8 @@
 
         <activity
             android:name=".MainAppActivity"
-            android:theme="@style/AppTheme.NoActionBar">
+            android:theme="@style/AppTheme.NoActionBar"
+            android:screenOrientation="fullSensor">
         </activity>
 
         <activity

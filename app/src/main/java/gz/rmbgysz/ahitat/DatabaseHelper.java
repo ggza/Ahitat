@@ -31,7 +31,7 @@ import java.util.ArrayList;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
 
-    private static final String DB_NAME = "devotional2025.sqlite";
+    private static final String DB_NAME = "devotional2026.sqlite";
     private static final String AHITATOK_TABLE_NAME = "ahitatok";
     private static final String AHITATOK_COLUMN_ID = "id";
     private static final String AHITATOK_COLUMN_DATE = "datum";

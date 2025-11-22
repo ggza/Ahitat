@@ -12,12 +12,13 @@
         <item name="android:windowFullscreen">true</item>
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:windowDisablePreview">true</item>
-
         <!-- For ripple effect -->
         <item name="android:colorControlHighlight" tools:targetApi="lollipop">@color/colorPrimary</item>
     </style>
 
-    <style name="MainAppTheme" parent="MainAppTheme.Base"></style>
+    <style name="MainAppTheme" parent="MainAppTheme.Base">
+        <item name="actionBarSize">54dp</item>
+    </style>
 
     <style name="MainAppTheme.Base" parent="Theme.AppCompat.Light.DarkActionBar">
         <item name="windowNoTitle">true</item>
@@ -33,7 +34,8 @@
         <item name="colorAccent">@color/colorAccent</item>
     </style>
 
-    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
+    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar">
+    </style> /style>
 
     <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
 

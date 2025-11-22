@@ -1,19 +1,22 @@
 package gz.rmbgysz.ahitat;
 
-import android.annotation.TargetApi;
 import android.app.DatePickerDialog;
 import android.app.Dialog;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Typeface;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
+
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
-import androidx.annotation.RequiresApi;
+
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.snackbar.Snackbar;
+
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.fragment.app.DialogFragment;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
@@ -25,7 +28,6 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.DatePicker;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -34,7 +36,11 @@ import com.getbase.floatingactionbutton.FloatingActionsMenu;
 
 import java.text.ParseException;
 import java.util.Locale;
-import java.util.Objects;
+
+import androidx.activity.EdgeToEdge;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 
 public class MainAppActivity extends AppCompatActivity
@@ -46,31 +52,48 @@ public class MainAppActivity extends AppCompatActivity
     public static final int AM_DAILYDEVOTION = 0;
     public static final int PM_DAILYDEVOTION = 1;
 
-    private int originalBibHeight;
-    private int originalImaHeight;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        // 1. Edge-to-Edge engedélyezése (Ez a kért javítás)
+        EdgeToEdge.enable(this);
+
+        setContentView(R.layout.activity_main_app); // Vagy ami a layoutod neve
+
+        // 2. Ha szabályozni akarod, hogy az ikonok sötétek vagy világosak legyenek
+        // (A setStatusBarColor helyett ezt használd)
+        WindowInsetsControllerCompat windowInsetsController =
+                WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+
+        // true = sötét ikonok (világos háttérhez), false = világos ikonok (sötét háttérhez)
+        windowInsetsController.setAppearanceLightStatusBars(true);
+        windowInsetsController.setAppearanceLightNavigationBars(true);
+
+        // 3. Padding beállítása, hogy a tartalom ne lógjon a system bar-ok alá
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.drawer_layout), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
         setTheme(R.style.MainAppTheme);
         setContentView(R.layout.activity_main_app);
         setTitle(R.string.main_app__activity_title);
-        getInitalHeights();
 
-        actual_date=(TextView)findViewById(R.id.actual_date);
-        delelott=(TextView)findViewById(R.id.delelott);
-        delutan=(TextView)findViewById(R.id.delutan);
-        amTitle=(TextView)findViewById(R.id.amTitle);
-        amVerse=(TextView)findViewById(R.id.amVerse);
-        amDailyDevotion=(TextView)findViewById(R.id.amDailyDevotion);
-        amDailyDevotionAuthor=(TextView)findViewById(R.id.amDailyDevotionAuthor);
-        bibleLecture=(TextView)findViewById(R.id.bibleLecture);
-        prayer=(TextView)findViewById(R.id.prayer);
-        pmTitle=(TextView)findViewById(R.id.pmTitle);
-        pmVerse=(TextView)findViewById(R.id.pmVerse);
-        pmDailyDevotion=(TextView)findViewById(R.id.pmDailyDevotion);
-        pmDailyDevotionAuthor=(TextView)findViewById(R.id.pmDailyDevotionAuthor);
+        actual_date= findViewById(R.id.actual_date);
+        delelott= findViewById(R.id.delelott);
+        delutan= findViewById(R.id.delutan);
+        amTitle= findViewById(R.id.amTitle);
+        amVerse= findViewById(R.id.amVerse);
+        amDailyDevotion= findViewById(R.id.amDailyDevotion);
+        amDailyDevotionAuthor= findViewById(R.id.amDailyDevotionAuthor);
+        bibleLecture= findViewById(R.id.bibleLecture);
+        prayer= findViewById(R.id.prayer);
+        pmTitle= findViewById(R.id.pmTitle);
+        pmVerse= findViewById(R.id.pmVerse);
+        pmDailyDevotion= findViewById(R.id.pmDailyDevotion);
+        pmDailyDevotionAuthor= findViewById(R.id.pmDailyDevotionAuthor);
 
         String m_REGULAR = "merriweather_regular.ttf";
         actual_date.setTypeface(Typeface.createFromAsset(getAssets(), m_REGULAR));
@@ -89,41 +112,50 @@ public class MainAppActivity extends AppCompatActivity
         pmDailyDevotion.setTypeface(Typeface.createFromAsset(getAssets(), m_REGULAR));
         pmDailyDevotionAuthor.setTypeface(Typeface.createFromAsset(getAssets(), m_ITALIC));
 
-        Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
+        Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
         initFloatingActionButtonMenu();
 
-        refresTextViews(DatabaseHelper.getInstance(this).
+        refreshTextViews(DatabaseHelper.getInstance(this).
                 getDailyDevotionByDate(DateManager.getInstance().getDateString()));
 
-        DrawerLayout mDrawerLayout = (DrawerLayout) findViewById(R.id.drawer_layout);
+        DrawerLayout mDrawerLayout = findViewById(R.id.drawer_layout);
 
         ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(
                 this, mDrawerLayout, toolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close);
         mDrawerLayout.addDrawerListener(toggle);
         toggle.syncState();
 
-        NavigationView navigationView = (NavigationView) findViewById(R.id.nav_view);
+        NavigationView navigationView = findViewById(R.id.nav_view);
         navigationView.setNavigationItemSelectedListener(this);
+
+        // Ezt másold be az onCreate() metódus végére:
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                DrawerLayout drawer = findViewById(R.id.drawer_layout);
+                if (drawer != null && drawer.isDrawerOpen(GravityCompat.START)) {
+                    // Ha a menü nyitva van, zárjuk be
+                    drawer.closeDrawer(GravityCompat.START);
+                } else {
+                    // Ha nincs nyitva, engedélyezzük az alapértelmezett visszalépést
+                    setEnabled(false);
+                    getOnBackPressedDispatcher().onBackPressed();
+                }
+            }
+        });
+
 
     }
 
     public void refreshActivity() {
-        refresTextViews(DatabaseHelper.getInstance(this).
+        refreshTextViews(DatabaseHelper.getInstance(this).
                 getDailyDevotionByDate(DateManager.getInstance().getDateString()));
     }
 
-    private void getInitalHeights() {
-        TextView bibleLecture = (TextView)findViewById(R.id.bibleLecture);
-        TextView prayerTemp = (TextView)findViewById(R.id.prayer);
-
-        originalBibHeight = bibleLecture.getLayoutParams().height;
-        originalImaHeight = prayerTemp.getLayoutParams().height;
-
-    }
-
-    private void refresTextViews(DailyDevotion devItem) {
+    private void refreshTextViews(DailyDevotion devItem) {
         if (devItem == null) {
             fillTextViewsWithEmptyText();
             Toast.makeText(this, getString(R.string.notfounddailydevotion) + " (" +
@@ -135,120 +167,108 @@ public class MainAppActivity extends AppCompatActivity
 
     private void setTextViews(String actualDateString, DailyDevotion item) {
 
-        TextView actualDate = (TextView)findViewById(R.id.actual_date);
+        TextView actualDate = findViewById(R.id.actual_date);
         actualDate.setText(actualDateString);
 
-        TextView amTitle = (TextView)findViewById(R.id.amTitle);
+        TextView amTitle = findViewById(R.id.amTitle);
         amTitle.setText(item.getAmTitle());
 
-        TextView amVerse = (TextView)findViewById(R.id.amVerse);
+        TextView amVerse = findViewById(R.id.amVerse);
         amVerse.setText(item.getAmVerse());
 
-        TextView amDailyDevotion = (TextView)findViewById(R.id.amDailyDevotion);
+        TextView amDailyDevotion = findViewById(R.id.amDailyDevotion);
         amDailyDevotion.setText(item.getAmDailyDevotion());
 
-        TextView amDailyDevotionAuthor = (TextView)findViewById(R.id.amDailyDevotionAuthor);
+        TextView amDailyDevotionAuthor = findViewById(R.id.amDailyDevotionAuthor);
         amDailyDevotionAuthor.setText(item.getAmDailyDevotionAuthor());
-        TextView bibleLecture = (TextView) findViewById(R.id.bibleLecture);
-        TextView prayer = (TextView) findViewById(R.id.prayer);
 
-        LinearLayout.LayoutParams bParams = (LinearLayout.LayoutParams) bibleLecture.getLayoutParams();
-        LinearLayout.LayoutParams iParams = (LinearLayout.LayoutParams) prayer.getLayoutParams();
+        // Itt változtattuk: Nem kérünk le LayoutParams-t
+        TextView bibleLecture = findViewById(R.id.bibleLecture);
+        TextView prayer = findViewById(R.id.prayer);
 
-        setMarginsByItemType(item, bibleLecture, prayer, bParams, iParams);
+        // Új metódus hívása a paraméterezés helyett
+        updateVisibilityBasedOnContent(item, bibleLecture, prayer);
 
         bibleLecture.setText(item.getBibleLecture());
         prayer.setText(item.getPrayer());
 
-        TextView pmTitle = (TextView)findViewById(R.id.pmTitle);
+        TextView pmTitle = findViewById(R.id.pmTitle);
         pmTitle.setText(item.getPmTitle());
 
-        TextView pmVerse = (TextView)findViewById(R.id.pmVerse);
+        TextView pmVerse = findViewById(R.id.pmVerse);
         pmVerse.setText(item.getPmVerse());
 
-        TextView pmDailyDevotion = (TextView)findViewById(R.id.pmDailyDevotion);
+        TextView pmDailyDevotion = findViewById(R.id.pmDailyDevotion);
         pmDailyDevotion.setText(item.getPmDailyDevotion());
 
-        TextView pmDailyDevotionAuthor = (TextView)findViewById(R.id.pmDailyDevotionAuthor);
+        TextView pmDailyDevotionAuthor = findViewById(R.id.pmDailyDevotionAuthor);
         pmDailyDevotionAuthor.setText(item.getPmDailyDevotionAuthor());
 
-        TextView am = (TextView)findViewById(R.id.delelott);
+        TextView am = findViewById(R.id.delelott);
         am.setVisibility(View.VISIBLE);
 
-        TextView pm = (TextView)findViewById(R.id.delutan);
+        TextView pm = findViewById(R.id.delutan);
         pm.setVisibility(View.VISIBLE);
-
     }
 
-    private void setMarginsByItemType(DailyDevotion item, TextView bibleLecture, TextView prayer, LinearLayout.LayoutParams bParams, LinearLayout.LayoutParams iParams) {
-        if (item.getBibleLecture().isEmpty() && (bibleLecture != null) && (prayer != null) && (bParams != null) && (iParams != null)) {
-            bParams.height = 0;
-            bParams.setMargins(0,0,0,0);
-            iParams.height = 0;
-            iParams.setMargins(0,0,0,0);
-        }
-        else {
-            assert bParams != null;
-            bParams.height = originalBibHeight;
-            // FIXME:egyelore nem talaltam meg  hogyan lehet lekerdezni,
-            // megneztem a designerben es ott 30-ra van beallitva ha ott valtozik itt is hozza kell nyulni
-            bParams.setMargins(0,30,0,30);
-            assert iParams != null;
-            iParams.height = originalImaHeight;
-            iParams.setMargins(0,30,0,30);
+    /**
+     * A fix magasságok és margók manuális állítása helyett (ami layout problémákat okoz
+     * nagy képernyőkön és forgatáskor), a View.GONE és View.VISIBLE tulajdonságokat használjuk.
+     * Ha GONE, a View és a margói teljesen eltűnnek a layoutból.
+     * Ha VISIBLE, az XML-ben beállított wrap_content és margók érvényesülnek.
+     */
+    private void updateVisibilityBasedOnContent(DailyDevotion item, TextView bibleLecture, TextView prayer) {
+        if (bibleLecture == null || prayer == null) return;
+
+        if (item.getBibleLecture().isEmpty()) {
+            bibleLecture.setVisibility(View.GONE);
+            prayer.setVisibility(View.GONE);
+        } else {
+            bibleLecture.setVisibility(View.VISIBLE);
+            prayer.setVisibility(View.VISIBLE);
         }
     }
 
     private void fillTextViewsWithEmptyText() {
-        TextView actualDate = (TextView)findViewById(R.id.actual_date);
+        TextView actualDate = findViewById(R.id.actual_date);
         actualDate.setText("");
 
-        TextView amTitle = (TextView)findViewById(R.id.amTitle);
+        TextView amTitle = findViewById(R.id.amTitle);
         amTitle.setText("");
 
-        TextView amVerse = (TextView)findViewById(R.id.amVerse);
+        TextView amVerse = findViewById(R.id.amVerse);
         amVerse.setText("");
 
-        TextView amDailyDevotion = (TextView)findViewById(R.id.amDailyDevotion);
+        TextView amDailyDevotion = findViewById(R.id.amDailyDevotion);
         amDailyDevotion.setText("");
 
-        TextView amDailyDevotionAuthor = (TextView)findViewById(R.id.amDailyDevotionAuthor);
+        TextView amDailyDevotionAuthor = findViewById(R.id.amDailyDevotionAuthor);
         amDailyDevotionAuthor.setText("");
 
-        TextView pmTitle = (TextView)findViewById(R.id.pmTitle);
+        TextView pmTitle = findViewById(R.id.pmTitle);
         pmTitle.setText("");
 
-        TextView pmVerse = (TextView)findViewById(R.id.pmVerse);
+        TextView pmVerse = findViewById(R.id.pmVerse);
         pmVerse.setText("");
 
-        TextView pmDailyDevotion = (TextView)findViewById(R.id.pmDailyDevotion);
+        TextView pmDailyDevotion = findViewById(R.id.pmDailyDevotion);
         pmDailyDevotion.setText("");
 
-        TextView pmDailyDevotionAuthor = (TextView)findViewById(R.id.pmDailyDevotionAuthor);
+        TextView pmDailyDevotionAuthor = findViewById(R.id.pmDailyDevotionAuthor);
         pmDailyDevotionAuthor.setText("");
 
-        TextView bibleLecture = (TextView)findViewById(R.id.bibleLecture);
+        TextView bibleLecture = findViewById(R.id.bibleLecture);
         bibleLecture.setVisibility(View.GONE);
 
-        TextView prayer = (TextView)findViewById(R.id.prayer);
+        TextView prayer = findViewById(R.id.prayer);
         prayer.setVisibility(View.GONE);
 
-        TextView am = (TextView)findViewById(R.id.delelott);
+        TextView am = findViewById(R.id.delelott);
         am.setVisibility(View.GONE);
 
-        TextView pm = (TextView)findViewById(R.id.delutan);
+        TextView pm = findViewById(R.id.delutan);
         pm.setVisibility(View.GONE);
 
-    }
-
-    @Override
-    public void onBackPressed() {
-        DrawerLayout drawer = (DrawerLayout) findViewById(R.id.drawer_layout);
-        if (drawer.isDrawerOpen(GravityCompat.START)) {
-            drawer.closeDrawer(GravityCompat.START);
-        } else {
-            super.onBackPressed();
-        }
     }
 
     @Override
@@ -306,7 +326,7 @@ public class MainAppActivity extends AppCompatActivity
 
         if (id == R.id.nav_actual_lecture) {
             DateManager.getInstance().setActualDate();
-            refresTextViews(DatabaseHelper.getInstance(this).
+            refreshTextViews(DatabaseHelper.getInstance(this).
                     getDailyDevotionByDate(DateManager.getInstance().getDateString()));
 
         } else if (id == R.id.nav_search_by_date) {
@@ -336,7 +356,7 @@ public class MainAppActivity extends AppCompatActivity
             startActivity(intent);
         }
 
-        DrawerLayout drawer = (DrawerLayout) findViewById(R.id.drawer_layout);
+        DrawerLayout drawer = findViewById(R.id.drawer_layout);
         drawer.closeDrawer(GravityCompat.START);
         return true;
     }
@@ -353,35 +373,24 @@ public class MainAppActivity extends AppCompatActivity
     }
 
     private void initFloatingActionButtonMenu() {
-        final FloatingActionsMenu floatingActionsMenu = (FloatingActionsMenu) findViewById(R.id.fab_menu);
-        final FloatingActionButton goBack = (FloatingActionButton) findViewById(R.id.action_go_back);
-        goBack.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                DateManager.getInstance().stepToPreviousDay();
-                refresTextViews(DatabaseHelper.getInstance(MainAppActivity.this).
-                        getDailyDevotionByDate(DateManager.getInstance().getDateString()));
-                floatingActionsMenu.collapse();
-            }
+        final FloatingActionsMenu floatingActionsMenu = findViewById(R.id.fab_menu);
+        final FloatingActionButton goBack = findViewById(R.id.action_go_back);
+        goBack.setOnClickListener(view -> {
+            DateManager.getInstance().stepToPreviousDay();
+            refreshTextViews(DatabaseHelper.getInstance(MainAppActivity.this).
+                    getDailyDevotionByDate(DateManager.getInstance().getDateString()));
+            floatingActionsMenu.collapse();
         });
-        final FloatingActionButton goForward = (FloatingActionButton) findViewById(R.id.action_go_forward);
-        goForward.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                DateManager.getInstance().stepToNextDay();
-                refresTextViews(DatabaseHelper.getInstance(MainAppActivity.this).
-                        getDailyDevotionByDate(DateManager.getInstance().getDateString()));
-                floatingActionsMenu.collapse();
-            }
+        final FloatingActionButton goForward = findViewById(R.id.action_go_forward);
+        goForward.setOnClickListener(view -> {
+            DateManager.getInstance().stepToNextDay();
+            refreshTextViews(DatabaseHelper.getInstance(MainAppActivity.this).
+                    getDailyDevotionByDate(DateManager.getInstance().getDateString()));
+            floatingActionsMenu.collapse();
         });
 
         final View floatingMenuBackground = findViewById(R.id.floating_menu_background);
-        floatingMenuBackground.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                floatingActionsMenu.collapse();
-            }
-        });
+        floatingMenuBackground.setOnClickListener(view -> floatingActionsMenu.collapse());
 
         floatingActionsMenu.setOnFloatingActionsMenuUpdateListener(new FloatingActionsMenu.OnFloatingActionsMenuUpdateListener() {
             @Override
@@ -401,7 +410,7 @@ public class MainAppActivity extends AppCompatActivity
         try {
             DateManager.getInstance().setDate(year, month , dayOfMonth);
             //getItemFromMap(texts_map);
-            refresTextViews(DatabaseHelper.getInstance(this).
+            refreshTextViews(DatabaseHelper.getInstance(this).
                     getDailyDevotionByDate(DateManager.getInstance().getDateString()));
         } catch (ParseException e) {
             Toast.makeText(view.getContext(), R.string.datesettingerror, Toast.LENGTH_SHORT).show();
@@ -410,9 +419,7 @@ public class MainAppActivity extends AppCompatActivity
 
 
     public static class DatePickerFragment extends DialogFragment {
-        @TargetApi(Build.VERSION_CODES.JELLY_BEAN_MR1)
         @NonNull
-        @RequiresApi(api = Build.VERSION_CODES.JELLY_BEAN)
         @Override
 
         public Dialog onCreateDialog(Bundle savedInstanceState) {
@@ -438,13 +445,11 @@ public class MainAppActivity extends AppCompatActivity
         }
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.JELLY_BEAN)
     @Override
     public void gotPositiveResultFromChoiceDialog(int choosedId) {
         prepareTextForSharing(choosedId);
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.JELLY_BEAN)
     private void prepareTextForSharing(int type) {
         //DailyDevotion actualItem = (DailyDevotion) texts_map.get(dateManager.getDateString());
         DailyDevotion actualItem = DatabaseHelper.getInstance(MainAppActivity.this).
@@ -455,11 +460,12 @@ public class MainAppActivity extends AppCompatActivity
             Intent sharingIntent = new Intent(Intent.ACTION_SEND);
             sharingIntent.setType("text/html");
 
-            sharingIntent.putExtra(android.content.Intent.EXTRA_TEXT, shareString);
+            sharingIntent.putExtra(Intent.EXTRA_TEXT, shareString);
 
-            if (sharingIntent.resolveActivity(getPackageManager()) != null)
+            try {
                 startActivity(Intent.createChooser(sharingIntent, getString(R.string.sharedtitle)));
-            else {
+            } catch (ActivityNotFoundException e) {
+                // Ha nincs telepítve alkalmazás, ami kezelni tudná a megosztást
                 Toast.makeText(this, getString(R.string.nosharedapp), Toast.LENGTH_SHORT).show();
             }
         }
@@ -488,17 +494,15 @@ public class MainAppActivity extends AppCompatActivity
     }
 
     public static class ChoiceDialogFragment extends DialogFragment {
-        @RequiresApi(api = Build.VERSION_CODES.JELLY_BEAN)
-
         ShareTypeListenerInterface mListener;
 
         @Override
-        public void onAttach(Context context) {
+        public void onAttach(@NonNull Context context) {
             super.onAttach(context);
             try {
                 mListener = (ShareTypeListenerInterface) getActivity();
             } catch (ClassCastException e) {
-                throw new ClassCastException(requireActivity().toString()
+                throw new ClassCastException(requireActivity()
                         + " must implement ShareTypeListenerInterface");
             }
         }
@@ -512,25 +516,12 @@ public class MainAppActivity extends AppCompatActivity
             builder.setTitle(R.string.sharetypetitle);
 
             builder.setSingleChoiceItems(R.array.daily_devotion_choice_items, choosed[0],
-                new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        choosed[0] = which;
-                    }
-            });
+                    (dialog, which) -> choosed[0] = which);
 
             // Set the action buttons
-            builder.setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialog, int id) {
-                    mListener.gotPositiveResultFromChoiceDialog(choosed[0]);
-                }
-            });
+            builder.setPositiveButton(R.string.ok, (dialog, id) -> mListener.gotPositiveResultFromChoiceDialog(choosed[0]));
 
-            builder.setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
-                @Override
-                public void onClick(DialogInterface dialog, int id) {
-                }
+            builder.setNegativeButton(R.string.cancel, (dialog, id) -> {
             });
 
             return builder.create();
