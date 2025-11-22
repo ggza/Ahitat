@@ -276,7 +276,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             res.moveToFirst();
 
             while (!res.isAfterLast()) {
-                Favorite k = new Favorite(res.getString(res.getColumnIndex(AHITATOK_COLUMN_DATE)),
+                @SuppressLint("Range") Favorite k = new Favorite(res.getString(res.getColumnIndex(AHITATOK_COLUMN_DATE)),
                     "d.e:    " + res.getString(res.getColumnIndex(AHITATOK_COLUMN_DE_CIM)),
                     "d.u.:   " + res.getString(res.getColumnIndex(AHITATOK_COLUMN_DU_CIM)));
 
