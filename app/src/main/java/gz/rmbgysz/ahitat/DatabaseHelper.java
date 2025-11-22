@@ -163,7 +163,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         // if the path doesn't exist first, create it
         File f = new File(DB_PATH);
         if (!f.exists()) {
-            boolean mkdir = f.mkdir();
+            f.mkdir()
         }
 
         //Open the empty db as the output stream
