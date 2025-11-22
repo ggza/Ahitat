@@ -4,11 +4,13 @@ package gz.rmbgysz.ahitat;
   Created by gz on 2017.02.07..
  */
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Objects;
 import java.util.TimeZone;
 
 
@@ -18,12 +20,12 @@ public class DateManager {
     private static final int maxDay = 31;
 
     private final String timezoneString = "Europe/Budapest";
-    private String maxDateString = "2027-01-02";
     private Calendar calendar;
-    private SimpleDateFormat simpleDateFormat;
+    private final SimpleDateFormat simpleDateFormat;
 
     private static DateManager instance = null;
 
+    @SuppressLint("SimpleDateFormat")
     private DateManager() {
         this.simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
         calendar = Calendar.getInstance(TimeZone.getTimeZone(timezoneString));
@@ -45,11 +47,12 @@ public class DateManager {
         //TODO: ezekkel lehet megadni, hogy a datepicker milyen tartományt jelenítsen meg most 2018 végére van állítva a vége,
         //TODO: ha kiadjuk a 2019-est akkor ezt át kell írni, esetleg valami konfigba ki lehet tenni
         String minDateString = "2019-01-01";
-        return simpleDateFormat.parse(minDateString).getTime();
+        return Objects.requireNonNull(simpleDateFormat.parse(minDateString)).getTime();
     }
 
     public long getMaxDate() throws ParseException {
-        return simpleDateFormat.parse(maxDateString).getTime();
+        String maxDateString = "2027-01-02";
+        return Objects.requireNonNull(simpleDateFormat.parse(maxDateString)).getTime();
     }
 
     public void setActualDate() {
@@ -59,9 +62,9 @@ public class DateManager {
     public void setDate(String dateString) throws ParseException {
 
         String[] result = dateString.split("-");
-        int year = Integer.valueOf(result[0]);
-        int month = Integer.valueOf(result[1]) - 1;
-        int day = Integer.valueOf(result[2]);
+        int year = Integer.parseInt(result[0]);
+        int month = Integer.parseInt(result[1]) - 1;
+        int day = Integer.parseInt(result[2]);
 
         if (isValidDate(year, month, day))
             this.setDate(year, month, day);
@@ -80,10 +83,10 @@ public class DateManager {
 
     public String getDateString() {
 
-        String formattedMonth = String.format("%02d",calendar.get(Calendar.MONTH) +1);
-        String formattedDay = String.format("%02d",calendar.get(Calendar.DAY_OF_MONTH));
+        @SuppressLint("DefaultLocale") String formattedMonth = String.format("%02d",calendar.get(Calendar.MONTH) +1);
+        @SuppressLint("DefaultLocale") String formattedDay = String.format("%02d",calendar.get(Calendar.DAY_OF_MONTH));
 
-        return String.valueOf(calendar.get(Calendar.YEAR)) + "-" +
+        return calendar.get(Calendar.YEAR) + "-" +
                 formattedMonth + "-" + formattedDay;
     }
 
@@ -96,11 +99,11 @@ public class DateManager {
     }
 
     public String getFormattedDateWithDayName(Context context) {
-        return String.valueOf(calendar.get(Calendar.YEAR)) + ". " +
+        return calendar.get(Calendar.YEAR) + ". " +
                 context.getResources()
                         .getStringArray(R.array.hungarian_month_names)
                         [calendar.get(Calendar.MONTH)] + " " +
-                String.valueOf(calendar.get(Calendar.DAY_OF_MONTH)) + "., " +
+                calendar.get(Calendar.DAY_OF_MONTH) + "., " +
                 context.getResources()
                 .getStringArray(R.array.hungarian_day_names)
                 [calendar.get(Calendar.DAY_OF_WEEK) - 1];
