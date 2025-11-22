@@ -5,6 +5,8 @@ http://stackoverflow.com/questions/513084/ship-an-application-with-a-database
 https://blog.reigndesign.com/blog/using-your-own-sqlite-database-in-android-applications/
 * */
 
+import static java.nio.file.Files.*;
+
 import android.annotation.SuppressLint;
 import android.content.ContentValues;
 import android.content.Context;
@@ -14,15 +16,16 @@ import android.database.SQLException;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteException;
 import android.database.sqlite.SQLiteOpenHelper;
+import android.os.Build;
 import android.util.Log;
-
-import com.getbase.floatingactionbutton.BuildConfig;
 
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 
 /**
@@ -50,17 +53,18 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String KEDVENCEK_COLUMN_DATE = "datum";
 
     private static final String TAG = "AhitatokDatabaseHelper";
-    private static int DATABASE_VERSION = 2;
+    private static final int DATABASE_VERSION = 2;
 
     //The Android's default system path of your application database.
-    private String DB_PATH = null;
+    private final String DB_PATH;
     private SQLiteDatabase myDataBase;
-    private Context myContext;
+    private final Context myContext;
 
     //for singleton instance
 
     private static DatabaseHelper instance = null;
 
+    @SuppressLint("SdCardPath")
     private DatabaseHelper(Context context) {
         super(context, DB_NAME, null, DATABASE_VERSION);
         myContext = context;
@@ -160,11 +164,15 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         // if the path doesn't exist first, create it
         File f = new File(DB_PATH);
-        if (!f.exists())
-            f.mkdir();
+        if (!f.exists()) {
+            boolean mkdir = f.mkdir();
+        }
 
         //Open the empty db as the output stream
-        OutputStream myOutput = new FileOutputStream(outFileName);
+        OutputStream myOutput = null;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            myOutput = newOutputStream(Paths.get(outFileName));
+        }
         Log.d(TAG, "copy database 3");
         //transfer bytes from the inputfile to the outputfile
         byte[] buffer = new byte[1024];
@@ -225,10 +233,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             new String[]{datum}, null, null, null, null);
 
 
-            if (res != null && (res.getCount() > 0)) {
+            if (res.getCount() > 0) {
                 res.moveToFirst();
             } else {
-                assert res != null;
                 res.close();
                 return null;
             }
@@ -295,7 +302,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     }
 
     public boolean insertFavoriteIfNotExist (String datum){
-        long count = 0;
+        long count;
         SQLiteDatabase myDatabase;
 
         try {
@@ -309,9 +316,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 myDatabase.insert(KEDVENCEK_TABLE_NAME, null, contentValues);
             }
 
-        }
-        catch (SQLException e) {
-            return false;
         }
         catch (Exception e) {
             return false;
@@ -327,7 +331,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                     KEDVENCEK_COLUMN_DATE + "= ? ",
                     new String[]{date});
         }
-        catch (SQLException ignored) {}
         catch (Exception ignored) {}
     }
 
