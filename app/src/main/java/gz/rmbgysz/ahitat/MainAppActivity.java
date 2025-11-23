@@ -24,15 +24,17 @@ import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+
+import android.view.GestureDetector;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
 import android.widget.DatePicker;
 import android.widget.TextView;
 import android.widget.Toast;
-
-import com.getbase.floatingactionbutton.FloatingActionButton;
-import com.getbase.floatingactionbutton.FloatingActionsMenu;
 
 import java.text.ParseException;
 import java.util.Locale;
@@ -48,6 +50,12 @@ public class MainAppActivity extends AppCompatActivity
 
     TextView actual_date, delelott, delutan, amTitle, amVerse, amDailyDevotion, amDailyDevotionAuthor, bibleLecture, prayer, pmTitle, pmVerse, pmDailyDevotion, pmDailyDevotionAuthor;
 
+    private GestureDetector mGestureDetector;
+
+    // Variables to track touch direction
+    private float x1;
+    private float y1;
+
     public static final int FAVORITES_REQUEST_CODE = 0xe23;
     public static final int AM_DAILYDEVOTION = 0;
     public static final int PM_DAILYDEVOTION = 1;
@@ -60,6 +68,8 @@ public class MainAppActivity extends AppCompatActivity
         EdgeToEdge.enable(this);
 
         setContentView(R.layout.activity_main_app); // Vagy ami a layoutod neve
+
+        initSwipeNavigation();
 
         // 2. Ha szabályozni akarod, hogy az ikonok sötétek vagy világosak legyenek
         // (A setStatusBarColor helyett ezt használd)
@@ -115,10 +125,8 @@ public class MainAppActivity extends AppCompatActivity
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
-        initFloatingActionButtonMenu();
-
         refreshTextViews(DatabaseHelper.getInstance(this).
-                getDailyDevotionByDate(DateManager.getInstance().getDateString()));
+        getDailyDevotionByDate(DateManager.getInstance().getDateString()));
 
         DrawerLayout mDrawerLayout = findViewById(R.id.drawer_layout);
 
@@ -147,6 +155,20 @@ public class MainAppActivity extends AppCompatActivity
             }
         });
 
+        // Initialize the swipe navigation
+        initSwipeNavigation();
+
+        // Show a tooltip hint for swiping (using Snackbar)
+        View parentLayout = findViewById(R.id.content_main_app);
+        if (parentLayout != null) {
+            Snackbar snackbar = Snackbar.make(parentLayout, "Húzd el jobbra vagy balra a lapozáshoz!", Snackbar.LENGTH_INDEFINITE);
+
+            // 1. Set the Action Button color to White
+            snackbar.setActionTextColor(getResources().getColor(R.color.white));
+
+            snackbar.setAction("OK", v -> snackbar.dismiss());
+            snackbar.show();
+        }
 
     }
 
@@ -287,7 +309,6 @@ public class MainAppActivity extends AppCompatActivity
         }
     }
 
-
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         // Handle action bar item clicks here. The action bar will
@@ -317,7 +338,6 @@ public class MainAppActivity extends AppCompatActivity
         }
         return super.onOptionsItemSelected(item);
     }
-
 
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
@@ -372,37 +392,119 @@ public class MainAppActivity extends AppCompatActivity
         return bundle;
     }
 
-    private void initFloatingActionButtonMenu() {
-        final FloatingActionsMenu floatingActionsMenu = findViewById(R.id.fab_menu);
-        final FloatingActionButton goBack = findViewById(R.id.action_go_back);
-        goBack.setOnClickListener(view -> {
-            DateManager.getInstance().stepToPreviousDay();
-            refreshTextViews(DatabaseHelper.getInstance(MainAppActivity.this).
-                    getDailyDevotionByDate(DateManager.getInstance().getDateString()));
-            floatingActionsMenu.collapse();
-        });
-        final FloatingActionButton goForward = findViewById(R.id.action_go_forward);
-        goForward.setOnClickListener(view -> {
-            DateManager.getInstance().stepToNextDay();
-            refreshTextViews(DatabaseHelper.getInstance(MainAppActivity.this).
-                    getDailyDevotionByDate(DateManager.getInstance().getDateString()));
-            floatingActionsMenu.collapse();
-        });
-
-        final View floatingMenuBackground = findViewById(R.id.floating_menu_background);
-        floatingMenuBackground.setOnClickListener(view -> floatingActionsMenu.collapse());
-
-        floatingActionsMenu.setOnFloatingActionsMenuUpdateListener(new FloatingActionsMenu.OnFloatingActionsMenuUpdateListener() {
+    private void initSwipeNavigation() {
+        mGestureDetector = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
             @Override
-            public void onMenuExpanded() {
-                floatingMenuBackground.setVisibility(View.VISIBLE);
+            public boolean onDown(@NonNull MotionEvent e) {
+                return true;
             }
 
             @Override
-            public void onMenuCollapsed() {
-                floatingMenuBackground.setVisibility(View.GONE);
+            public boolean onFling(MotionEvent e1, @NonNull MotionEvent e2, float velocityX, float velocityY) {
+                try {
+                    float diffY = e2.getY() - e1.getY();
+                    float diffX = e2.getX() - e1.getX();
+
+                    // Get the main content view to animate
+                    final View contentView = findViewById(R.id.content_main_app);
+
+                    // Check if swipe is horizontal (X difference > Y difference)
+                    if (Math.abs(diffX) > Math.abs(diffY)) {
+                        // SWIPE THRESHOLD: Distance must be > 100 and Velocity > 100
+                        if (Math.abs(diffX) > 100 && Math.abs(velocityX) > 100) {
+
+                            Animation animOut;
+                            final Animation animIn;
+                            final boolean isNextDay;
+
+                            if (diffX > 0) {
+                                // Swipe Right -> Previous Day (View slides out to right, comes in from left)
+                                isNextDay = false;
+                                animOut = AnimationUtils.loadAnimation(MainAppActivity.this, R.anim.slide_out_right);
+                                animIn = AnimationUtils.loadAnimation(MainAppActivity.this, R.anim.slide_in_left);
+                            } else {
+                                // Swipe Left -> Next Day (View slides out to left, comes in from right)
+                                isNextDay = true;
+                                animOut = AnimationUtils.loadAnimation(MainAppActivity.this, R.anim.slide_out_left);
+                                animIn = AnimationUtils.loadAnimation(MainAppActivity.this, R.anim.slide_in_right);
+                            }
+
+                            // Set listener to change data AFTER the view slides out (or halfway through)
+                            animOut.setAnimationListener(new Animation.AnimationListener() {
+                                @Override
+                                public void onAnimationStart(Animation animation) {}
+
+                                @Override
+                                public void onAnimationEnd(Animation animation) {
+                                    // 1. Change the date
+                                    if (isNextDay) {
+                                        DateManager.getInstance().stepToNextDay();
+                                    } else {
+                                        DateManager.getInstance().stepToPreviousDay();
+                                    }
+
+                                    // 2. Update the text
+                                    refreshTextViews(DatabaseHelper.getInstance(MainAppActivity.this).
+                                            getDailyDevotionByDate(DateManager.getInstance().getDateString()));
+
+                                    // 3. Slide the view back in with the new data
+                                    contentView.startAnimation(animIn);
+                                }
+
+                                @Override
+                                public void onAnimationRepeat(Animation animation) {}
+                            });
+
+                            // Start the animation
+                            contentView.startAnimation(animOut);
+
+                            return true;
+                        }
+                    }
+                } catch (Exception exception) {
+                    exception.printStackTrace();
+                }
+                return false;
             }
         });
+
+        // Inside initSwipeNavigation
+        final View contentView = findViewById(R.id.content_main_app);
+        contentView.setOverScrollMode(View.OVER_SCROLL_NEVER); // Disable bounce effect
+
+    }
+
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent ev) {
+        // 1. Handle Gesture Detector (for the swipe action)
+        if (mGestureDetector != null) {
+            mGestureDetector.onTouchEvent(ev);
+        }
+
+        // 2. Handle Scroll Blocking (prevent vertical scroll when swiping sideways)
+        switch (ev.getAction()) {
+            case MotionEvent.ACTION_DOWN:
+                x1 = ev.getX();
+                y1 = ev.getY();
+                break;
+            case MotionEvent.ACTION_MOVE:
+                float x2 = ev.getX();
+                float y2 = ev.getY();
+                float dx = x2 - x1;
+                float dy = y2 - y1;
+
+                // If movement is clearly horizontal (X > Y), block the ScrollView
+                if (Math.abs(dx) > Math.abs(dy)) {
+                    // Send the event ONLY to the GestureDetector (which we did above)
+                    // and return true to tell the system "We handled this, don't scroll"
+                    return true;
+                }
+                break;
+        }
+
+        // 3. Otherwise, allow normal scrolling/clicking
+        return super.dispatchTouchEvent(ev);
     }
 
     @Override
@@ -417,13 +519,12 @@ public class MainAppActivity extends AppCompatActivity
         }
     }
 
-
     public static class DatePickerFragment extends DialogFragment {
         @NonNull
         @Override
 
         public Dialog onCreateDialog(Bundle savedInstanceState) {
-            //lokalizacio
+            // lokalizacio
             Locale.setDefault(new Locale("HU"));
 
             assert getArguments() != null;

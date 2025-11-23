@@ -19,7 +19,7 @@ public class DateManager {
     private static final int minDay = 1;
     private static final int maxDay = 31;
 
-    private final String timezoneString = "Europe/Budapest";
+    private final String timezoneString = "Europe/Bucharest";
     private Calendar calendar;
     private final SimpleDateFormat simpleDateFormat;
 

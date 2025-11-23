@@ -6,7 +6,7 @@ import android.widget.ToggleButton;
 import gz.rmbgysz.ahitat.Iconify;
 import gz.rmbgysz.ahitat.internal.HasOnViewAttachListener;
 
-public class IconToggleButton extends ToggleButton implements HasOnViewAttachListener {
+public class IconToggleButton extends androidx.appcompat.widget.AppCompatToggleButton implements HasOnViewAttachListener {
 
     private HasOnViewAttachListenerDelegate delegate;
 

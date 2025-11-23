@@ -16,7 +16,7 @@
     <string name="previous">Előző nap</string>
     <string name="next">Következő nap</string>
     <string name="cancel">Mégse</string>
-    <string name="ok">Beállít</string>
+    <string name="ok">Kiválasztás</string>
     <string name="ok2">Igen</string>
     <string name="choice">Választ</string>
     <string name="datesettingerror">Hiba történt a dátum beállításnál!!!</string>
