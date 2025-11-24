@@ -1,7 +1,5 @@
 package gz.rmbgysz.ahitat;
 
-import android.content.DialogInterface;
-
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -9,8 +7,6 @@ import android.os.Bundle;
 import androidx.appcompat.widget.Toolbar;
 import android.view.Menu;
 import android.view.MenuItem;
-import android.view.View;
-import android.widget.AdapterView;
 import android.widget.ListView;
 import java.text.ParseException;
 
@@ -28,7 +24,7 @@ public class FavoritesActivity extends AppCompatActivity implements UpdateFavori
         setTheme(R.style.MainAppTheme);
         setContentView(R.layout.activity_favorites);
 
-        Toolbar favoritesToolbar = (Toolbar) findViewById(R.id.favorites_toolbar);
+        Toolbar favoritesToolbar = findViewById(R.id.favorites_toolbar);
         setSupportActionBar(favoritesToolbar);
 
         if (getSupportActionBar() != null) {
@@ -36,7 +32,7 @@ public class FavoritesActivity extends AppCompatActivity implements UpdateFavori
             getSupportActionBar().setDisplayShowHomeEnabled(true);
         }
 
-        listView = (ListView) findViewById(R.id.favorites_list);
+        listView = findViewById(R.id.favorites_list);
 
         adapter = new FavoritesAdapter(this);
 
@@ -44,23 +40,17 @@ public class FavoritesActivity extends AppCompatActivity implements UpdateFavori
         listView.setAdapter(adapter);
 
         // ListView Item Click Listener
-        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+        listView.setOnItemClickListener((parent, view, position, id) -> {
 
-            @Override
-            public void onItemClick(AdapterView<?> parent, View view,
-                                    int position, long id) {
+            // ListView Clicked item value
+            Favorite item = (Favorite) listView.getItemAtPosition(position);
 
-                // ListView Clicked item value
-                Favorite item = (Favorite) listView.getItemAtPosition(position);
-
-                try {
-                    DateManager.getInstance().setDate(item.getDate());
-                    finish();
-                } catch (ParseException e) {
-                    e.printStackTrace();
-                }
+            try {
+                DateManager.getInstance().setDate(item.getDate());
+                finish();
+            } catch (ParseException e) {
+                e.printStackTrace();
             }
-
         });
     }
 
@@ -111,22 +101,15 @@ public class FavoritesActivity extends AppCompatActivity implements UpdateFavori
         builder.setTitle(getString(R.string.deletetitle));
         builder.setMessage(getString(R.string.areyousure));
 
-        builder.setPositiveButton(getString(R.string.ok2), new DialogInterface.OnClickListener() {
-
-            public void onClick(DialogInterface dialog, int which) {
-                listener.gotPositiveResult();
-                dialog.dismiss();
-            }
+        builder.setPositiveButton(getString(R.string.ok2), (dialog, which) -> {
+            listener.gotPositiveResult();
+            dialog.dismiss();
         });
 
-        builder.setNegativeButton(getString(R.string.cancel), new DialogInterface.OnClickListener() {
-
-            @Override
-            public void onClick(DialogInterface dialog, int which) {
-                // Do nothing
-                listener.gotNegativeResult();
-                dialog.dismiss();
-            }
+        builder.setNegativeButton(getString(R.string.cancel), (dialog, which) -> {
+            // Do nothing
+            listener.gotNegativeResult();
+            dialog.dismiss();
         });
         builder.show();
     }

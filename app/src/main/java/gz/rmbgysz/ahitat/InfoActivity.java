@@ -13,9 +13,11 @@ public class InfoActivity extends AppCompatActivity {
 
     TextView info_title, info_title1, info_content, info_content1;
 
-    private String M_BOLD= "merriweather_bold.ttf";
-    private String M_REGULAR= "merriweather_regular.ttf";
-    private String M_ITALIC= "merriweather_italic.ttf";
+    private final String M_REGULAR;
+
+    {
+        M_REGULAR = "merriweather_regular.ttf";
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -23,16 +25,17 @@ public class InfoActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setTheme(R.style.MainAppTheme);
         setContentView(R.layout.activity_info);
-        Toolbar toolbar = (Toolbar) findViewById(R.id.info_toolbar);
+        Toolbar toolbar = findViewById(R.id.info_toolbar);
         setSupportActionBar(toolbar);
 
-        info_title=(TextView)findViewById(R.id.info_title);
-        info_title1=(TextView)findViewById(R.id.info_title1);
-        info_content=(TextView)findViewById(R.id.info_content);
-        info_content1=(TextView)findViewById(R.id.info_content1);
+        info_title= findViewById(R.id.info_title);
+        info_title1= findViewById(R.id.info_title1);
+        info_content= findViewById(R.id.info_content);
+        info_content1= findViewById(R.id.info_content1);
 
-        info_title.setTypeface(Typeface.createFromAsset(getAssets(), M_BOLD));
-        info_title1.setTypeface(Typeface.createFromAsset(getAssets(), M_BOLD));
+        String m_BOLD = "merriweather_bold.ttf";
+        info_title.setTypeface(Typeface.createFromAsset(getAssets(), m_BOLD));
+        info_title1.setTypeface(Typeface.createFromAsset(getAssets(), m_BOLD));
         info_content.setTypeface(Typeface.createFromAsset(getAssets(), M_REGULAR));
         info_content1.setTypeface(Typeface.createFromAsset(getAssets(), M_REGULAR));
 
@@ -43,18 +46,6 @@ public class InfoActivity extends AppCompatActivity {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             getSupportActionBar().setDisplayShowHomeEnabled(true);
         }
-
-        /*
-        FloatingActionButton fab = (FloatingActionButton) findViewById(R.id.fab);
-        fab.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
-                        .setAction("Action", null).show();
-            }
-        });
-        */
-
     }
 
     @Override
@@ -63,6 +54,5 @@ public class InfoActivity extends AppCompatActivity {
             finish();
         return super.onOptionsItemSelected(item);
     }
-
 
 }
