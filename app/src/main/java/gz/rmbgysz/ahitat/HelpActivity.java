@@ -53,8 +53,8 @@ public class HelpActivity extends AppCompatActivity {
         help_content7.setTypeface(Typeface.createFromAsset(getAssets(), m_REGULAR));
 
         if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setDisplayShowHomeEnabled(true);
+            getSupportActionBar().setDisplayHomeAsUpEnabled(false);
+            getSupportActionBar().setDisplayShowHomeEnabled(false);
         }
 
        Linkify.addLinks(help_content6_tv, Linkify.EMAIL_ADDRESSES);

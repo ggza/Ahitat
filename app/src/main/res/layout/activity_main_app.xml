@@ -9,17 +9,36 @@
     tools:openDrawer="start"
     app:layout_collapseParallaxMultiplier="1.0">
 
-    <include
-        layout="@layout/app_bar_main_app"
+    <!-- Wraps main content to allow floating button overlay -->
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="0dp" />
+        android:layout_height="match_parent">
+
+        <include
+            layout="@layout/app_bar_main_app"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_margin="0dp" />
+
+        <!-- Toggle Button at Bottom | Start -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fab_toggle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="120dp"
+            android:src="@android:drawable/ic_menu_sort_by_size"
+            android:contentDescription="@string/toggle_drawer"
+            app:backgroundTint="@color/colorAccent"
+            app:tint="@android:color/white"/>
+
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/nav_view"
-        android:layout_width="wrap_content"
-        android:layout_height="match_parent"
-        android:layout_gravity="start"
+        android:layout_width="230dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
         app:headerLayout="@layout/nav_header_main_app"
         app:itemTextAppearance="@style/NavDrawerTextStyle"
         app:menu="@menu/activity_main_app_drawer" />

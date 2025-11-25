@@ -11,13 +11,6 @@
             android:id="@+id/nav_search_by_date"
             android:icon="@drawable/ic_calendar"
             android:title="@string/searchbydate" />
-
-<!--FIXME: ezt egyelore nem valositjuk meg majd egy kovetkezo verzioban
-        <item
-            android:id="@+id/nav_search"
-            android:icon="@drawable/ic_search"
-            android:title="@string/kereses" />
--->
     </group>
 
     <group android:id="@+id/menu_bottom"
@@ -25,7 +18,7 @@
         <item
             android:id="@+id/nav_favorites"
             android:icon="@drawable/ic_heart"
-            android:title="@string/favorites" />
+            android:title="@string/title_activity_favorites" />
         <item
             android:id="@+id/nav_share"
             android:icon="@drawable/ic_my_share"

@@ -18,7 +18,8 @@
             android:layout_height="?attr/actionBarSize"
             android:background="?attr/colorPrimary"
             app:popupTheme="@style/AppTheme.PopupOverlay"
-            app:title="Az Áhítatról" />
+            app:title="Az Áhítatról"
+            app:titleTextAppearance="@style/GripenTitleStyle"/>
 
     </com.google.android.material.appbar.AppBarLayout>
 

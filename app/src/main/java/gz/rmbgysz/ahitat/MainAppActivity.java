@@ -89,7 +89,29 @@ public class MainAppActivity extends AppCompatActivity
 
         setTheme(R.style.MainAppTheme);
         setContentView(R.layout.activity_main_app);
-        setTitle(R.string.main_app__activity_title);
+
+        // Create a SpannableString to set a custom font and size on the Activity Title
+        Typeface titleFont = Typeface.createFromAsset(getAssets(), "gripen.ttf");
+        android.text.SpannableString titleSpannable = new android.text.SpannableString(getString(R.string.main_app__activity_title));
+
+        // Set Custom Font
+        titleSpannable.setSpan(new android.text.style.MetricAffectingSpan() {
+            @Override
+            public void updateMeasureState(@NonNull android.text.TextPaint p) {
+                p.setTypeface(titleFont);
+            }
+
+            @Override
+            public void updateDrawState(android.text.TextPaint tp) {
+                tp.setTypeface(titleFont);
+            }
+        }, 0, titleSpannable.length(), android.text.Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+
+        // Set Custom Size (1.5f makes it 1.5 times larger than default)
+        titleSpannable.setSpan(new android.text.style.RelativeSizeSpan(2f), 0, titleSpannable.length(), android.text.Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+
+        setTitle(titleSpannable);
+
 
         actual_date= findViewById(R.id.actual_date);
         delelott= findViewById(R.id.delelott);
@@ -125,15 +147,32 @@ public class MainAppActivity extends AppCompatActivity
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
+        // Assuming you have already set up the toolbar like: setSupportActionBar(toolbar);
+
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(false); // Hides the back/menu arrow
+            getSupportActionBar().setHomeButtonEnabled(false);      // Disables the click area
+        }
+
         refreshTextViews(DatabaseHelper.getInstance(this).
         getDailyDevotionByDate(DateManager.getInstance().getDateString()));
 
         DrawerLayout mDrawerLayout = findViewById(R.id.drawer_layout);
 
-        ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(
-                this, mDrawerLayout, toolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close);
-        mDrawerLayout.addDrawerListener(toggle);
-        toggle.syncState();
+        // --- Custom Bottom|Start Toggle Button Logic ---
+        // Ensure you have added a FloatingActionButton to activity_main_app.xml with:
+        // android:layout_gravity="bottom|start" and android:id="@+id/fab_toggle"
+
+        View fabToggle = findViewById(R.id.fab_toggle); // Replace 'fab_toggle' with your actual XML ID
+        if (fabToggle != null) {
+            fabToggle.setOnClickListener(view -> {
+                if (mDrawerLayout.isDrawerOpen(GravityCompat.START)) {
+                    mDrawerLayout.closeDrawer(GravityCompat.START);
+                } else {
+                    mDrawerLayout.openDrawer(GravityCompat.START);
+                }
+            });
+        }
 
         NavigationView navigationView = findViewById(R.id.nav_view);
         navigationView.setNavigationItemSelectedListener(this);
@@ -164,7 +203,7 @@ public class MainAppActivity extends AppCompatActivity
             Snackbar snackbar = Snackbar.make(parentLayout, "Húzd el jobbra vagy balra a lapozáshoz!", Snackbar.LENGTH_INDEFINITE);
 
             // 1. Set the Action Button color to White
-            snackbar.setActionTextColor(getResources().getColor(R.color.white));
+            snackbar.setActionTextColor(getResources().getColor(R.color.lightBlue));
 
             snackbar.setAction("OK", v -> snackbar.dismiss());
             snackbar.show();

@@ -1,5 +1,6 @@
 <resources>
     <string name="app_name">Áhítat</string>
+    <string name="app_year">2026</string>
 
     <string name="navigation_drawer_open">Főmenü kinyitása</string>
     <string name="navigation_drawer_close">Főmenü bezárása</string>
@@ -10,7 +11,7 @@
     <string name="menudescription">A Romániai Magyar Baptista Szövetség áhítata</string>
     <string name="searchbydate">Dátum szerint</string>
     <string name="search">Keresés</string>
-    <string name="favorites">Kedvencek</string>
+    <string name="title_activity_favorites">Kedvencek</string>
     <string name="share">Megosztás</string>
     <string name="logodescription">Áhítat logó</string>
     <string name="previous">Előző nap</string>
@@ -162,8 +163,11 @@
     <string name="help_content5"><b>MEGOSZTÁS</b>\n\nA \u00A0{ahitat-myshare 120%}\u00A0 MEGOSZTÁS menüpont az előzőleg kiválasztott áhítat <b>megosztását</b> teszi lehetővé az eszközre telepített - megosztásra alkalmas - applikációkkal. Megosztáskor meg lehet jelölni, hogy a délelőtti, vagy a délutáni sorozat áhítat-bejegyzését szeretné megosztani a felhasználó.\n</string>
     <string name="help_content6">Az applikációval kapcsolatos észrevételeket, hibabejelentéseket az <a href="mailto:ahitatapp@gmail.com">ahitatapp@gmail.com</a> email címre várjuk.\n</string>
     <string name="help_content7">A fejléc jobb felső sarkában látható \u00A0{ahitat-book 120%}\u00A0 ikont érintve a <b>bibliamindenkie.hu</b> internetoldalra navigál az alkalmazás, ahol két magyar <b>bibliafordítás</b> is elérhető. A mellette látható \u00A0{ahitat-heart 120%}\u00A0 ikonnal lehet az aktuális áhítatot <b>kedvencként</b> beállítani.\n</string>
-    <string name="info_title">KÖSZÖNETNYILVÁNÍTÁS</string>
+    <string name="info_title">ÚJDONSÁGOK</string>
     <string name="info_versiontitle">VERZIÓSZÁM:</string>
-    <string name="info_content">Az Áhítat-applikáció a Romániai Magyar Baptista Szövetség gondozásában megjelenő nyomtatott elmélkedések mobilváltozata.\n\nAz Áhítat szerzői erdélyi, valamint részben magyarországi és amerikai baptista lelkipásztorok és lelki munkások.\n</string>
-    <string name="info_content1">Köszönjük a <b><i>Hungarian Baptist Mission</i></b>-nek (HBM), és vezetőjének <b><i>Kui Barnabás</i></b>nak az anyagi támogatást!\n</string>
+    <string name="info_content">Az Áhítat-applikáció a Romániai Magyar Baptista Szövetség gondozásában megjelenő nyomtatott elmélkedések mobilváltozata.\n\nAz Áhítat szerzői erdélyi, magyarországi és észak-amerikai baptista lelkipásztorok és lelki munkások.\n</string>
+    <string name="info_content1">– kézenfekvőbb lapozás a napi elmélkedések között az kijelző elhúzásával\n\n– menüindító gomb alul, középen, ahol jobban kézre esik az egykezes használatnál\n</string>
+    <string name="toggle_drawer">Toggle Drawer</string>
+    <string name="start_app_button_description">kezdo_ikon</string>
+    <string name="evjarat_nev">Name</string>
 </resources>

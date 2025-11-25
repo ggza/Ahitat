@@ -28,8 +28,8 @@ public class FavoritesActivity extends AppCompatActivity implements UpdateFavori
         setSupportActionBar(favoritesToolbar);
 
         if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setDisplayShowHomeEnabled(true);
+            getSupportActionBar().setDisplayHomeAsUpEnabled(false);
+            getSupportActionBar().setDisplayShowHomeEnabled(false);
         }
 
         listView = findViewById(R.id.favorites_list);

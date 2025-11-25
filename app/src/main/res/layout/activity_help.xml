@@ -18,7 +18,8 @@
             android:layout_height="wrap_content"
             android:background="?attr/colorPrimary"
             app:popupTheme="@style/AppTheme.PopupOverlay"
-            app:title="Segítség" />
+            app:title="Segítség"
+            app:titleTextAppearance="@style/GripenTitleStyle"/>
 
     </com.google.android.material.appbar.AppBarLayout>
 

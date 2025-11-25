@@ -43,8 +43,8 @@ public class InfoActivity extends AppCompatActivity {
         info_title1.setText(String.format("%s %s", getString(R.string.info_versiontitle), BuildConfig.VERSION_NAME));
 
         if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setDisplayShowHomeEnabled(true);
+            getSupportActionBar().setDisplayHomeAsUpEnabled(false);
+            getSupportActionBar().setDisplayShowHomeEnabled(false);
         }
     }
 
