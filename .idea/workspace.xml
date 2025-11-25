@@ -130,7 +130,7 @@
   <component name="ClangdSettings">
     <option name="formatViaClangd" value="false" />
   </component>
-  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[DeviceId(pluginId=PhysicalDevice, isTemplate=false, identifier=serial=RZCY31K8RXH)]" />
+  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[]" />
   <component name="ExternalProjectsData">
     <projectState path="$PROJECT_DIR$">
       <ProjectState />
@@ -432,7 +432,15 @@
       <option name="project" value="LOCAL" />
       <updated>1764077260464</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="2026-os szöveg. Swipe lapozás. &#10;3-as verzió.">
+      <option name="closed" value="true" />
+      <created>1764090216800</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1764090216800</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -451,7 +459,8 @@
     <MESSAGE value="Database version update – ugy nez ki, mukszik" />
     <MESSAGE value="2026-os szöveg. Swipe lapozás." />
     <MESSAGE value="2026-os szöveg. Swipe lapozás. &#10;2-es verzió." />
-    <option name="LAST_COMMIT_MESSAGE" value="2026-os szöveg. Swipe lapozás. &#10;2-es verzió." />
+    <MESSAGE value="2026-os szöveg. Swipe lapozás. &#10;3-as verzió." />
+    <option name="LAST_COMMIT_MESSAGE" value="2026-os szöveg. Swipe lapozás. &#10;3-as verzió." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -459,7 +468,7 @@
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/app/src/main/java/gz/rmbgysz/ahitat/MainAppActivity.java</url>
           <line>652</line>
-          <properties class="gz.rmbgysz.ahitat.MainAppActivity.ChoiceDialogFragment">
+          <properties class="gz.rmbgysz.ahitat.MainAppActivity.ChoiceDialogFragment" method="onAttach">
             <option name="WATCH_EXIT" value="false" />
           </properties>
           <option name="timeStamp" value="2" />
