@@ -68,6 +68,29 @@ public class MainAppActivity extends AppCompatActivity
 
         setContentView(R.layout.activity_main_app); // Vagy ami a layoutod neve
 
+        // inside onCreate() method, after setContentView...
+
+        // 1. Find the TextView by the ID you added (textYear)
+        TextView textYear = findViewById(R.id.textYear);
+
+        if (textYear != null) {        // 2. Get the actual system year dynamically
+            int currentYear = java.util.Calendar.getInstance().get(java.util.Calendar.YEAR);
+
+            // 3. Set the TextView text to the current year (overriding the XML value)
+            textYear.setText(String.valueOf(currentYear));
+        }
+
+        // ... existing year code ...
+        if (textYear != null) {
+            int currentYear = java.util.Calendar.getInstance().get(java.util.Calendar.YEAR);
+            textYear.setText(String.valueOf(currentYear));
+        }// --- Pulse Animation for Start Button ---
+        View startButton = findViewById(R.id.start_button); // Ensure this ID matches your XML
+        if (startButton != null) {
+            android.view.animation.Animation pulse = android.view.animation.AnimationUtils.loadAnimation(this, R.anim.pulse_animation);
+            startButton.startAnimation(pulse);
+        }
+
         initSwipeNavigation();
 
         // 2. Ha szabályozni akarod, hogy az ikonok sötétek vagy világosak legyenek
@@ -270,13 +293,6 @@ public class MainAppActivity extends AppCompatActivity
         TextView pm = findViewById(R.id.delutan);
         pm.setVisibility(View.VISIBLE);
     }
-
-    /**
-     * A fix magasságok és margók manuális állítása helyett (ami layout problémákat okoz
-     * nagy képernyőkön és forgatáskor), a View.GONE és View.VISIBLE tulajdonságokat használjuk.
-     * Ha GONE, a View és a margói teljesen eltűnnek a layoutból.
-     * Ha VISIBLE, az XML-ben beállított wrap_content és margók érvényesülnek.
-     */
     private void updateVisibilityBasedOnContent(DailyDevotion item, TextView bibleLecture, TextView prayer) {
         if (bibleLecture == null || prayer == null) return;
 
@@ -509,9 +525,7 @@ public class MainAppActivity extends AppCompatActivity
         // Inside initSwipeNavigation
         final View contentView = findViewById(R.id.content_main_app);
         contentView.setOverScrollMode(View.OVER_SCROLL_NEVER); // Disable bounce effect
-
     }
-
 
     @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {
@@ -666,4 +680,5 @@ public class MainAppActivity extends AppCompatActivity
             return builder.create();
         }
     }
+
 }
