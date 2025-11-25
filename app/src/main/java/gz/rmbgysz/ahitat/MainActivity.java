@@ -46,13 +46,12 @@ public class MainActivity extends AppCompatActivity {
              startButton.startAnimation(pulse);
 
              // ... existing animation code ...
-             if (startButton != null) {startButton.startAnimation(pulse);
+             startButton.startAnimation(pulse);
 
-                 // Handle Click manually so it doesn't block Swipe gestures
-                 startButton.setOnClickListener(v -> startMainApp(v));
-             }
+             // Handle Click manually so it doesn't block Swipe gestures
+             startButton.setOnClickListener(this::startMainApp);
 
-          }
+         }
 
 
         GestureDetector gestureDetector = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
@@ -67,7 +66,7 @@ public class MainActivity extends AppCompatActivity {
                 final int SWIPE_THRESHOLD = 25;
                 final int SWIPE_VELOCITY_THRESHOLD = 25;
 
-                if (e1 == null || e2 == null) return false;
+                if (e1 == null) return false;
 
                 float diffY = e2.getY() - e1.getY();
                 float diffX = e2.getX() - e1.getX();
