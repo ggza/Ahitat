@@ -20,18 +20,105 @@
             android:layout_height="match_parent"
             android:layout_margin="0dp" />
 
-        <!-- Toggle Button at Bottom | Start -->
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:id="@+id/fab_toggle"
+        <com.getbase.floatingactionbutton.FloatingActionsMenu
+            android:id="@+id/fab_menu"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom|start"
-            android:layout_marginBottom="120dp"
-            android:layout_marginLeft="20dp"
-            android:src="@android:drawable/ic_menu_sort_by_size"
-            android:contentDescription="@string/toggle_drawer"
-            app:backgroundTint="@color/colorAccent"
-            app:tint="@android:color/white"/>
+            android:layout_marginBottom="100dp"
+            app:fab_addButtonColorNormal="@color/colorAccent"
+            app:fab_addButtonColorPressed="@color/colorPrimaryDark"
+            app:fab_labelStyle="@style/menu_labels_style"
+            app:fab_labelsPosition="right">
+
+            <!-- Go to Bible Button -->
+            <com.getbase.floatingactionbutton.FloatingActionButton
+                android:id="@+id/fab_bible"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:fab_colorNormal="@color/colorPrimary"
+                app:fab_title="Biblia"
+                app:fab_icon="@drawable/ic_bible_white"
+                android:tint="@android:color/white" />
+
+            <!-- Favorites Button -->
+            <com.getbase.floatingactionbutton.FloatingActionButton
+                android:id="@+id/fab_favorites"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:fab_colorNormal="@color/colorPrimary"
+                app:fab_title="Kedvelem"
+                app:fab_icon="@drawable/ic_add_white_24dp"/>
+
+            <!-- Share Button -->
+            <com.getbase.floatingactionbutton.FloatingActionButton
+                android:id="@+id/fab_share"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:fab_colorNormal="@color/colorPrimary"
+                app:fab_title="@string/share"
+                app:fab_icon="@drawable/ic_share_white" />
+
+            <!-- Drawer Toggle Button -->
+            <com.getbase.floatingactionbutton.FloatingActionButton
+                android:id="@+id/fab_toggle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:fab_colorNormal="@color/colorPrimary"
+                app:fab_title="Menü"
+                app:fab_icon="@android:drawable/ic_menu_sort_by_size"/>
+
+        </com.getbase.floatingactionbutton.FloatingActionsMenu>
+
+        <!--        <LinearLayout-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_gravity="bottom|center"-->
+<!--            android:layout_marginBottom="120dp"-->
+<!--            android:layout_marginStart="20dp"-->
+<!--            android:orientation="horizontal">-->
+
+<!--            <com.google.android.material.floatingactionbutton.FloatingActionButton-->
+<!--                android:id="@+id/fab_toggle"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_marginEnd="16dp"-->
+<!--                android:contentDescription="@string/toggle_drawer"-->
+<!--                android:src="@android:drawable/ic_menu_sort_by_size"-->
+<!--                app:backgroundTint="@color/colorAccent"-->
+<!--                app:tint="@android:color/white" />-->
+
+<!--            <com.google.android.material.floatingactionbutton.FloatingActionButton-->
+<!--                android:id="@+id/fab_favorites"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_marginEnd="16dp"-->
+<!--                android:contentDescription="@string/addtofavorites"-->
+<!--                app:srcCompat="@drawable/ic_favorite_white_24dp"-->
+<!--                app:backgroundTint="@color/colorAccent"-->
+<!--                app:tint="@android:color/white" />-->
+
+<!--            <com.google.android.material.floatingactionbutton.FloatingActionButton-->
+<!--                android:id="@+id/fab_bible"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_marginEnd="16dp"-->
+<!--                android:contentDescription="@string/biblia"-->
+<!--                app:srcCompat="@drawable/ic_book_open_page_variant"-->
+<!--                app:backgroundTint="@color/colorAccent"-->
+<!--                app:tint="@android:color/white" />-->
+
+<!--            <com.google.android.material.floatingactionbutton.FloatingActionButton-->
+<!--                android:id="@+id/fab_share"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_marginEnd="16dp"-->
+<!--                android:contentDescription="@string/biblia"-->
+<!--                app:srcCompat="@drawable/ic_my_share"-->
+<!--                app:backgroundTint="@color/colorAccent"-->
+<!--                app:tint="@android:color/white" />-->
+
+<!--        </LinearLayout>-->
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 

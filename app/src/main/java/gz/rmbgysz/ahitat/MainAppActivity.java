@@ -20,7 +20,6 @@ import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.fragment.app.DialogFragment;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
-import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -68,6 +67,53 @@ public class MainAppActivity extends AppCompatActivity
         EdgeToEdge.enable(this);
 
         setContentView(R.layout.activity_main_app); // Vagy ami a layoutod neve
+
+        // --- Floating Action Menu Logic ---
+
+        // 1. Add to Favorites FAB
+        com.getbase.floatingactionbutton.FloatingActionButton fabFavorites = findViewById(R.id.fab_favorites);
+        if (fabFavorites != null) {
+            fabFavorites.setOnClickListener(v -> {
+                addToFavorites(); // Uses your existing helper method
+                // Collapse the menu after clicking
+                ((com.getbase.floatingactionbutton.FloatingActionsMenu) findViewById(R.id.fab_menu)).collapse();
+            });
+        }
+
+        // 2. Go to Bible FAB
+        com.getbase.floatingactionbutton.FloatingActionButton fabBible = findViewById(R.id.fab_bible);
+        if (fabBible != null) {
+            fabBible.setOnClickListener(v -> {
+                Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("http://www.abibliamindenkie.hu"));
+                startActivity(browserIntent);
+                ((com.getbase.floatingactionbutton.FloatingActionsMenu) findViewById(R.id.fab_menu)).collapse();
+            });
+        }
+
+        // 3. Share FAB
+        com.getbase.floatingactionbutton.FloatingActionButton fabShare = findViewById(R.id.fab_share);
+        if (fabShare != null) {
+            fabShare.setOnClickListener(v -> {
+                DialogFragment newChoice = new ChoiceDialogFragment();
+                newChoice.show(getSupportFragmentManager(), "choseDailyDevotionType");
+                ((com.getbase.floatingactionbutton.FloatingActionsMenu) findViewById(R.id.fab_menu)).collapse();
+            });
+        }
+
+        // 4. Drawer Toggle FAB (Existing)
+        com.getbase.floatingactionbutton.FloatingActionButton fabToggle = findViewById(R.id.fab_toggle);
+        if (fabToggle != null) {
+            fabToggle.setOnClickListener(view -> {
+                DrawerLayout drawer = findViewById(R.id.drawer_layout);
+                if (drawer.isDrawerOpen(GravityCompat.START)) {
+                    drawer.closeDrawer(GravityCompat.START);
+                } else {
+                    drawer.openDrawer(GravityCompat.START);
+                }
+                ((com.getbase.floatingactionbutton.FloatingActionsMenu) findViewById(R.id.fab_menu)).collapse();
+            });
+        }
+
 
         initSwipeNavigation();
 
@@ -163,7 +209,7 @@ public class MainAppActivity extends AppCompatActivity
         // Ensure you have added a FloatingActionButton to activity_main_app.xml with:
         // android:layout_gravity="bottom|start" and android:id="@+id/fab_toggle"
 
-        View fabToggle = findViewById(R.id.fab_toggle); // Replace 'fab_toggle' with your actual XML ID
+//        View fabToggle = findViewById(R.id.fab_toggle);
         if (fabToggle != null) {
             fabToggle.setOnClickListener(view -> {
                 if (mDrawerLayout.isDrawerOpen(GravityCompat.START)) {
@@ -203,11 +249,13 @@ public class MainAppActivity extends AppCompatActivity
             Snackbar snackbar = Snackbar.make(parentLayout, "Húzd el jobbra vagy balra a lapozáshoz!", Snackbar.LENGTH_INDEFINITE);
 
             // 1. Set the Action Button color to White
-            Snackbar snackbar1 = snackbar.setActionTextColor(getResources().getColor(R.color.lightBlue));
+            snackbar.setActionTextColor(getResources().getColor(R.color.lightBlue));
 
             snackbar.setAction("OK", v -> snackbar.dismiss());
             snackbar.show();
         }
+
+        setupFloatingActionMenu();
 
     }
 
@@ -349,32 +397,8 @@ public class MainAppActivity extends AppCompatActivity
     }
 
     @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        // Handle action bar item clicks here. The action bar will
-        // automatically handle clicks on the Home/Up button, so long
-        // as you specify a parent activity in AndroidManifest.xml.
-        int id = item.getItemId();
-
-        if (id == R.id.go_to_bible) {
-            Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("http://www.abibliamindenkie.hu"));
-            startActivity(browserIntent);
-            return true;
-        }
-
-        if (DatabaseHelper.getInstance(this).getDailyDevotionByDate(DateManager.getInstance().getDateString()) != null) {
-            boolean ret = DatabaseHelper.getInstance(this).
-                    insertFavoriteIfNotExist(DateManager.getInstance().getDateString());
-
-            if (ret) {
-                if (id == R.id.add_to_favorites) {
-                    Snackbar.make(findViewById(R.id.content_main_app), "Kedvencekhez hozzáadva: " + DateManager.getInstance().getFormattedDateWithDayName(this), Snackbar.LENGTH_LONG)
-                            .setAction("clicked", null)
-                            .show();
-                }
-        }
-
-            return true;
-        }
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        // Old logic removed as it is now handled by FABs
         return super.onOptionsItemSelected(item);
     }
 
@@ -389,7 +413,6 @@ public class MainAppActivity extends AppCompatActivity
                     getDailyDevotionByDate(DateManager.getInstance().getDateString()));
 
         } else if (id == R.id.nav_search_by_date) {
-
             DialogFragment newFragment = new DatePickerFragment();
             Bundle bundle = null;
             try {
@@ -398,18 +421,19 @@ public class MainAppActivity extends AppCompatActivity
                 e.printStackTrace();
             }
 
-            newFragment.setArguments(bundle);
-            newFragment.show(getSupportFragmentManager(), "datePicker");
+            if (bundle != null) {
+                newFragment.setArguments(bundle);
+                newFragment.show(getSupportFragmentManager(), "datePicker");
+            }
 
         } else if (id == R.id.nav_favorites) {
             Intent intent = new Intent(this, FavoritesActivity.class);
             startActivityForResult(intent, FAVORITES_REQUEST_CODE);
-        } else if (id == R.id.nav_share) {
-            DialogFragment newChoice = new ChoiceDialogFragment();
-            newChoice.show(getSupportFragmentManager(), "choseDailyDevotionType");
+
         } else if (id == R.id.nav_help) {
             Intent intent = new Intent(this, HelpActivity.class);
             startActivity(intent);
+
         } else if (id == R.id.nav_info) {
             Intent intent = new Intent(this, InfoActivity.class);
             startActivity(intent);
@@ -418,6 +442,66 @@ public class MainAppActivity extends AppCompatActivity
         DrawerLayout drawer = findViewById(R.id.drawer_layout);
         drawer.closeDrawer(GravityCompat.START);
         return true;
+    }
+
+    private void setupFloatingActionMenu() {
+        // 1. Add to Favorites FAB
+        com.getbase.floatingactionbutton.FloatingActionButton fabFavorites = findViewById(R.id.fab_favorites);
+        if (fabFavorites != null) {
+            fabFavorites.setOnClickListener(v -> {
+                addToFavorites();
+                // Collapse menu after action
+                ((com.getbase.floatingactionbutton.FloatingActionsMenu) findViewById(R.id.fab_menu)).collapse();
+            });
+        }
+
+        // 2. Go to Bible FAB
+        com.getbase.floatingactionbutton.FloatingActionButton fabBible = findViewById(R.id.fab_bible);
+        if (fabBible != null) {
+            fabBible.setOnClickListener(v -> {
+                Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("http://www.abibliamindenkie.hu"));
+                startActivity(browserIntent);
+                ((com.getbase.floatingactionbutton.FloatingActionsMenu) findViewById(R.id.fab_menu)).collapse();
+            });
+        }
+
+        // 3. Share FAB
+        com.getbase.floatingactionbutton.FloatingActionButton fabShare = findViewById(R.id.fab_share);
+        if (fabShare != null) {
+            fabShare.setOnClickListener(v -> {
+                DialogFragment newChoice = new ChoiceDialogFragment();
+                newChoice.show(getSupportFragmentManager(), "choseDailyDevotionType");
+                ((com.getbase.floatingactionbutton.FloatingActionsMenu) findViewById(R.id.fab_menu)).collapse();
+            });
+        }
+
+        // 4. Drawer Toggle FAB
+        com.getbase.floatingactionbutton.FloatingActionButton fabToggle = findViewById(R.id.fab_toggle);
+        if (fabToggle != null) {
+            fabToggle.setOnClickListener(view -> {
+                DrawerLayout drawer = findViewById(R.id.drawer_layout);
+                if (drawer.isDrawerOpen(GravityCompat.START)) {
+                    drawer.closeDrawer(GravityCompat.START);
+                } else {
+                    drawer.openDrawer(GravityCompat.START);
+                }
+                ((com.getbase.floatingactionbutton.FloatingActionsMenu) findViewById(R.id.fab_menu)).collapse();
+            });
+        }
+    }
+
+    private void addToFavorites() {
+        if (DatabaseHelper.getInstance(this).getDailyDevotionByDate(DateManager.getInstance().getDateString()) != null) {
+            boolean inserted = DatabaseHelper.getInstance(this).insertFavoriteIfNotExist(DateManager.getInstance().getDateString());
+
+            if (inserted) {
+                com.google.android.material.snackbar.Snackbar.make(findViewById(R.id.content_main_app),
+                        "Kedvencekhez hozzáadva: " + DateManager.getInstance().getFormattedDateWithDayName(this),
+                        com.google.android.material.snackbar.Snackbar.LENGTH_LONG).setAction("OK", null).show();
+            } else {
+                com.google.android.material.snackbar.Snackbar.make(findViewById(R.id.content_main_app), "Már szerepel a kedvencekben.", com.google.android.material.snackbar.Snackbar.LENGTH_SHORT).show();
+            }
+        }
     }
 
     @NonNull
