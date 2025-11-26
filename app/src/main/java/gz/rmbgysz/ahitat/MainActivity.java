@@ -37,22 +37,12 @@ public class MainActivity extends AppCompatActivity {
         if (textYear != null) {
             int currentYear = java.util.Calendar.getInstance().get(java.util.Calendar.YEAR);
             textYear.setText(String.valueOf(currentYear));
+        }// --- Pulse Animation for Start Button ---
+        View startButton = findViewById(R.id.start_button); // Ensure this ID matches your XML
+        if (startButton != null) {
+            android.view.animation.Animation pulse = android.view.animation.AnimationUtils.loadAnimation(this, R.anim.pulse_animation);
+            startButton.startAnimation(pulse);
         }
-
-        // --- Pulse Animation for Start Button ---
-         View startButton = findViewById(R.id.start_button); // Ensure this ID matches your XML
-         if (startButton != null) {
-             android.view.animation.Animation pulse = android.view.animation.AnimationUtils.loadAnimation(this, R.anim.pulse_animation);
-             startButton.startAnimation(pulse);
-
-             // ... existing animation code ...
-             startButton.startAnimation(pulse);
-
-             // Handle Click manually so it doesn't block Swipe gestures
-             startButton.setOnClickListener(this::startMainApp);
-
-         }
-
 
         GestureDetector gestureDetector = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
             @Override
@@ -63,8 +53,8 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public boolean onFling(MotionEvent e1, @NonNull MotionEvent e2, float velocityX, float velocityY) {
                 // Reduced thresholds for faster response
-                final int SWIPE_THRESHOLD = 25;
-                final int SWIPE_VELOCITY_THRESHOLD = 25;
+                final int SWIPE_THRESHOLD = 50;
+                final int SWIPE_VELOCITY_THRESHOLD = 50;
 
                 if (e1 == null) return false;
 
@@ -92,27 +82,19 @@ public class MainActivity extends AppCompatActivity {
         if (rootView != null) {
             rootView.setOnTouchListener((v, event) -> gestureDetector.onTouchEvent(event));
         }
-
-        // Fix for bottom swipe: Attach gesture listener to the start button too
-        findViewById(R.id.start_button).setOnTouchListener((v, event) -> {
-            gestureDetector.onTouchEvent(event);
-            // Return false so the normal click listener (if any) can still trigger on tap
-            return false;
-        });
-
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        // Restart the pulse animation every time the activity comes to the foreground
+        // Restart the pulse animation when returning to this screen
         View startButton = findViewById(R.id.start_button);
         if (startButton != null) {
-            // Re-load the animation to ensure it starts fresh
             android.view.animation.Animation pulse = android.view.animation.AnimationUtils.loadAnimation(this, R.anim.pulse_animation);
             startButton.startAnimation(pulse);
         }
     }
+
 
     @Override
     public void onDestroy() {
@@ -122,17 +104,18 @@ public class MainActivity extends AppCompatActivity {
 
     public void startMainApp(View view) {
         if (view != null) {
-            view.clearAnimation(); // Stop pulse immediately for visual feedback
+            view.clearAnimation();
         }
 
-        // Launch Activity immediately
+        // 1. Start the new Activity IMMEDIATELY
         Intent intent = new Intent(this, MainAppActivity.class);
         startActivity(intent);
 
-        // Initialize DB in background so it doesn't freeze the UI launch
+        // 2. Initialize Database in a background thread so it doesn't freeze the UI
         new Thread(() -> {
             try {
-                DatabaseHelper.getInstance(MainActivity.this).init();
+                // This might take 1-2 seconds, but the UI won't freeze now
+                DatabaseHelper.getInstance(getApplicationContext()).init();
             } catch (IOException e) {
                 e.printStackTrace();
             }
