@@ -28,12 +28,14 @@
             android:layout_marginBottom="100dp"
             app:fab_addButtonColorNormal="@color/colorAccent"
             app:fab_addButtonColorPressed="@color/colorPrimaryDark"
+            app:fab_addButtonSize="mini"
             app:fab_labelStyle="@style/menu_labels_style"
             app:fab_labelsPosition="right">
 
             <!-- Go to Bible Button -->
             <com.getbase.floatingactionbutton.FloatingActionButton
                 android:id="@+id/fab_bible"
+                app:fab_size="mini"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 app:fab_colorNormal="@color/colorPrimary"
@@ -44,6 +46,7 @@
             <!-- Favorites Button -->
             <com.getbase.floatingactionbutton.FloatingActionButton
                 android:id="@+id/fab_favorites"
+                app:fab_size="mini"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 app:fab_colorNormal="@color/colorPrimary"
@@ -53,6 +56,7 @@
             <!-- Share Button -->
             <com.getbase.floatingactionbutton.FloatingActionButton
                 android:id="@+id/fab_share"
+                app:fab_size="mini"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 app:fab_colorNormal="@color/colorPrimary"
@@ -62,6 +66,7 @@
             <!-- Drawer Toggle Button -->
             <com.getbase.floatingactionbutton.FloatingActionButton
                 android:id="@+id/fab_toggle"
+                app:fab_size="mini"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 app:fab_colorNormal="@color/colorPrimary"

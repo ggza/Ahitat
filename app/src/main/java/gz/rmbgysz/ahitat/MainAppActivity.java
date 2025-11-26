@@ -247,6 +247,19 @@ public class MainAppActivity extends AppCompatActivity
         if (parentLayout != null) {
             Snackbar snackbar = Snackbar.make(parentLayout, "Húzd el jobbra vagy balra a lapozáshoz!", Snackbar.LENGTH_INDEFINITE);
 
+            snackbar.addCallback(new com.google.android.material.snackbar.Snackbar.Callback() {@Override
+            public void onDismissed(com.google.android.material.snackbar.Snackbar transientBottomBar, int event) {
+                super.onDismissed(transientBottomBar, event);
+                // Move FAB menu down when Snackbar closes
+                View fabMenu = findViewById(R.id.fab_menu);
+                if (fabMenu != null) {
+                    android.view.ViewGroup.MarginLayoutParams params = (android.view.ViewGroup.MarginLayoutParams) fabMenu.getLayoutParams();
+                    params.setMargins(params.leftMargin, params.topMargin, params.rightMargin, (int) (50 * getResources().getDisplayMetrics().density)); // Set to standard 20dp
+                    fabMenu.setLayoutParams(params);
+                }
+            }
+            });
+
             // 1. Set the Action Button color to White
             snackbar.setActionTextColor(getResources().getColor(R.color.lightBlue));
 
