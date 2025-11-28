@@ -16,9 +16,9 @@ import java.util.ArrayList;
 
 public class FavoritesAdapter extends BaseAdapter{
 
-    private Context mContext;
+    private final Context mContext;
     private final UpdateFavoritesInterface listener;
-    private LayoutInflater mInflater;
+    private final LayoutInflater mInflater;
     private ArrayList<Favorite> mDataSource;
     private final ArrayList<String> mSelectedForDelete;
 
@@ -49,40 +49,34 @@ public class FavoritesAdapter extends BaseAdapter{
     public View getView(int position, View convertView, ViewGroup parent) {
 
         View rowView = mInflater.inflate(R.layout.list_item, parent, false);
-        CheckBox selectedForDelete = (CheckBox) rowView.findViewById(R.id.deleteCheckBox);
+        CheckBox selectedForDelete = rowView.findViewById(R.id.deleteCheckBox);
 
         final Favorite favorite = (Favorite) getItem(position);
-        selectedForDelete.setOnClickListener(new View.OnClickListener() {
+        selectedForDelete.setOnClickListener(v -> {
+            CheckBox cb = (CheckBox) v;
 
-            @Override
-            public void onClick(View v) {
-                CheckBox cb = (CheckBox) v;
-
-                if (cb.isChecked()) {
-                    if (!mSelectedForDelete.contains(favorite.getDate())) {
-                        mSelectedForDelete.add(favorite.getDate());
-                    }
+            if (cb.isChecked()) {
+                if (!mSelectedForDelete.contains(favorite.getDate())) {
+                    mSelectedForDelete.add(favorite.getDate());
                 }
-
-                else {
-                    if (mSelectedForDelete.contains(favorite.getDate())) {
-                        mSelectedForDelete.remove(favorite.getDate());
-                    }
-                }
-
-                try {
-                    listener.updateMenu(mSelectedForDelete.size());
-                }
-                catch (ClassCastException exception) {
-                    exception.printStackTrace();
-                }
-
             }
+
+            else {
+                mSelectedForDelete.remove(favorite.getDate());
+            }
+
+            try {
+                listener.updateMenu(mSelectedForDelete.size());
+            }
+            catch (ClassCastException exception) {
+                exception.printStackTrace();
+            }
+
         });
 
-        TextView datum = (TextView) rowView.findViewById(R.id.dailyDevotionDate);
-        TextView de_cim = (TextView) rowView.findViewById(R.id.amTitle);
-        TextView du_cim = (TextView) rowView.findViewById(R.id.pmTitle);
+        TextView datum = rowView.findViewById(R.id.dailyDevotionDate);
+        TextView de_cim = rowView.findViewById(R.id.amTitle);
+        TextView du_cim = rowView.findViewById(R.id.pmTitle);
 
         datum.setText(favorite.getFormattedDatum());
         de_cim.setText(favorite.getAmTitle());

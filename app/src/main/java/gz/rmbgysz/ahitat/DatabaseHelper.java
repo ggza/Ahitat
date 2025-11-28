@@ -9,16 +9,16 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.DatabaseUtils;
-import android.database.SQLException;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.util.Log;
 
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 
 /**
@@ -135,7 +135,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         String outFileName = myContext.getDatabasePath(DB_NAME).getPath();
 
         //Open the empty db as the output stream
-        OutputStream myOutput = new FileOutputStream(outFileName);
+        OutputStream myOutput = Files.newOutputStream(Paths.get(outFileName));
 
         //transfer bytes from the inputfile to the outputfile
         byte[] buffer = new byte[1024];
@@ -178,7 +178,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                     AHITATOK_COLUMN_IMAORA}, AHITATOK_COLUMN_DATE + "=?",
             new String[]{datum}, null, null, null, null);
 
-            if (res != null && res.moveToFirst()) {
+            if (res.moveToFirst()) {
                  returnValue = new DailyDevotion(res.getInt(res.getColumnIndexOrThrow(AHITATOK_COLUMN_ID)),
                     res.getString(res.getColumnIndexOrThrow(AHITATOK_COLUMN_DATE)),
                     res.getString(res.getColumnIndexOrThrow(AHITATOK_COLUMN_DE_CIM)),
@@ -257,17 +257,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return success;
     }
 
-    public void deleteFavorite(String date) {
-        SQLiteDatabase db = this.getWritableDatabase();
-        try {
-            db.delete(KEDVENCEK_TABLE_NAME,
-                    KEDVENCEK_COLUMN_DATE + "= ? ",
-                    new String[]{date});
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-    
     /**
      * Deletes multiple favorites in a single transaction.
      * @param dates List of dates to remove from favorites
