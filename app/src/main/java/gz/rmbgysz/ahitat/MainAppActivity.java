@@ -9,17 +9,13 @@ import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
 
-import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 
-import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.snackbar.Snackbar;
 
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.fragment.app.DialogFragment;
-import androidx.core.view.GravityCompat;
-import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -38,13 +34,18 @@ import java.text.ParseException;
 import java.util.Locale;
 
 import androidx.activity.EdgeToEdge;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 
 public class MainAppActivity extends AppCompatActivity
-        implements NavigationView.OnNavigationItemSelectedListener, DatePickerDialog.OnDateSetListener, ShareTypeListenerInterface {
+        implements DatePickerDialog.OnDateSetListener, ShareTypeListenerInterface {
+
+    // Define the Activity Result Launcher
+    private final androidx.activity.result.ActivityResultLauncher<Intent> favoritesLauncher = registerForActivityResult(
+            new androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                // This code runs when FavoritesActivity closes
+                refreshActivity();
+            });
 
     TextView actual_date, delelott, delutan, amTitle, amVerse, amDailyDevotion, amDailyDevotionAuthor, bibleLecture, prayer, pmTitle, pmVerse, pmDailyDevotion, pmDailyDevotionAuthor;
 
@@ -67,54 +68,7 @@ public class MainAppActivity extends AppCompatActivity
 
         setContentView(R.layout.activity_main_app); // Vagy ami a layoutod neve
 
-        // --- Floating Action Menu Logic ---
-
-        // 1. Add to Favorites FAB
-        com.getbase.floatingactionbutton.FloatingActionButton fabFavorites = findViewById(R.id.fab_favorites);
-        if (fabFavorites != null) {
-            fabFavorites.setOnClickListener(v -> {
-                addToFavorites(); // Uses your existing helper method
-                // Collapse the menu after clicking
-                ((com.getbase.floatingactionbutton.FloatingActionsMenu) findViewById(R.id.fab_menu)).collapse();
-            });
-        }
-
-        // 2. Go to Bible FAB
-        com.getbase.floatingactionbutton.FloatingActionButton fabBible = findViewById(R.id.fab_bible);
-        if (fabBible != null) {
-            fabBible.setOnClickListener(v -> {
-                Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("http://www.abibliamindenkie.hu"));
-                startActivity(browserIntent);
-                ((com.getbase.floatingactionbutton.FloatingActionsMenu) findViewById(R.id.fab_menu)).collapse();
-            });
-        }
-
-        // 3. Share FAB
-        com.getbase.floatingactionbutton.FloatingActionButton fabShare = findViewById(R.id.fab_share);
-        if (fabShare != null) {
-            fabShare.setOnClickListener(v -> {
-                DialogFragment newChoice = new ChoiceDialogFragment();
-                newChoice.show(getSupportFragmentManager(), "choseDailyDevotionType");
-                ((com.getbase.floatingactionbutton.FloatingActionsMenu) findViewById(R.id.fab_menu)).collapse();
-            });
-        }
-
-        // 4. Drawer Toggle FAB (Existing)
-        com.getbase.floatingactionbutton.FloatingActionButton fabToggle = findViewById(R.id.fab_toggle);
-        if (fabToggle != null) {
-            fabToggle.setOnClickListener(view -> {
-                DrawerLayout drawer = findViewById(R.id.drawer_layout);
-                if (drawer.isDrawerOpen(GravityCompat.START)) {
-                    drawer.closeDrawer(GravityCompat.START);
-                } else {
-                    drawer.openDrawer(GravityCompat.START);
-                }
-                ((com.getbase.floatingactionbutton.FloatingActionsMenu) findViewById(R.id.fab_menu)).collapse();
-            });
-        }
-
-
-        initSwipeNavigation();
+               initSwipeNavigation();
 
         // 2. Ha szabályozni akarod, hogy az ikonok sötétek vagy világosak legyenek
         // (A setStatusBarColor helyett ezt használd)
@@ -125,22 +79,17 @@ public class MainAppActivity extends AppCompatActivity
         windowInsetsController.setAppearanceLightStatusBars(true);
         windowInsetsController.setAppearanceLightNavigationBars(true);
 
-        // 3. Padding beállítása, hogy a tartalom ne lógjon a system bar-ok alá
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.drawer_layout), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
-
         setTheme(R.style.MainAppTheme);
         setContentView(R.layout.activity_main_app);
 
-        // Create a SpannableString to set a custom font and size on the Activity Title
+        // Create a SpannableStringBuilder to set custom font, size, and add an icon
         Typeface titleFont = Typeface.createFromAsset(getAssets(), "gripen.ttf");
-        android.text.SpannableString titleSpannable = new android.text.SpannableString(getString(R.string.main_app__activity_title));
+        String titleText = getString(R.string.main_app__activity_title);
 
-        // Set Custom Font
-        titleSpannable.setSpan(new android.text.style.MetricAffectingSpan() {
+        android.text.SpannableStringBuilder builder = new android.text.SpannableStringBuilder(titleText);
+
+        // 1. Set Custom Font
+        builder.setSpan(new android.text.style.MetricAffectingSpan() {
             @Override
             public void updateMeasureState(@NonNull android.text.TextPaint p) {
                 p.setTypeface(titleFont);
@@ -150,13 +99,38 @@ public class MainAppActivity extends AppCompatActivity
             public void updateDrawState(android.text.TextPaint tp) {
                 tp.setTypeface(titleFont);
             }
-        }, 0, titleSpannable.length(), android.text.Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }, 0, titleText.length(), android.text.Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
 
-        // Set Custom Size (1.5f makes it 1.5 times larger than default)
-        titleSpannable.setSpan(new android.text.style.RelativeSizeSpan(2f), 0, titleSpannable.length(), android.text.Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+        // 2. Set Custom Size (40dp)
+        builder.setSpan(new android.text.style.AbsoluteSizeSpan(40, true), 0, titleText.length(), android.text.Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
 
-        setTitle(titleSpannable);
+        // Set the title (Text only)
+        setTitle(builder);
 
+        // 3. Add Floating Icon to the Right of the Toolbar
+        Toolbar toolbarView = findViewById(R.id.toolbar);
+        if (toolbarView != null) {
+            android.widget.ImageView iconView = new android.widget.ImageView(this);
+            iconView.setImageResource(R.drawable.ahitat_logo); // Ensure this resource exists
+            iconView.setColorFilter(android.graphics.Color.WHITE); // Ensure tint is white
+
+            // CALCULATE SIZE: Convert 32dp (standard icon size) to Pixels
+            int iconSizeInDp = 36;
+            int sizeInPixels = (int) (iconSizeInDp * getResources().getDisplayMetrics().density);
+
+            // Set layout params with Gravity.END
+            androidx.appcompat.widget.Toolbar.LayoutParams params = new androidx.appcompat.widget.Toolbar.LayoutParams(
+                    sizeInPixels,
+                    sizeInPixels,
+                    android.view.Gravity.END | android.view.Gravity.CENTER_VERTICAL
+            );
+
+            // Add 16dp margin from the right edge
+            int marginInPixels = (int) (16 * getResources().getDisplayMetrics().density);
+            params.setMarginEnd(marginInPixels);
+
+            toolbarView.addView(iconView, params);
+        }
 
         actual_date= findViewById(R.id.actual_date);
         delelott= findViewById(R.id.delelott);
@@ -202,43 +176,6 @@ public class MainAppActivity extends AppCompatActivity
         refreshTextViews(DatabaseHelper.getInstance(this).
         getDailyDevotionByDate(DateManager.getInstance().getDateString()));
 
-        DrawerLayout mDrawerLayout = findViewById(R.id.drawer_layout);
-
-        // --- Custom Bottom|Start Toggle Button Logic ---
-        // Ensure you have added a FloatingActionButton to activity_main_app.xml with:
-        // android:layout_gravity="bottom|start" and android:id="@+id/fab_toggle"
-
-//        View fabToggle = findViewById(R.id.fab_toggle);
-        if (fabToggle != null) {
-            fabToggle.setOnClickListener(view -> {
-                if (mDrawerLayout.isDrawerOpen(GravityCompat.START)) {
-                    mDrawerLayout.closeDrawer(GravityCompat.START);
-                } else {
-                    mDrawerLayout.openDrawer(GravityCompat.START);
-                }
-            });
-        }
-
-        NavigationView navigationView = findViewById(R.id.nav_view);
-        navigationView.setNavigationItemSelectedListener(this);
-
-        // Ezt másold be az onCreate() metódus végére:
-
-        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
-            @Override
-            public void handleOnBackPressed() {
-                DrawerLayout drawer = findViewById(R.id.drawer_layout);
-                if (drawer != null && drawer.isDrawerOpen(GravityCompat.START)) {
-                    // Ha a menü nyitva van, zárjuk be
-                    drawer.closeDrawer(GravityCompat.START);
-                } else {
-                    // Ha nincs nyitva, engedélyezzük az alapértelmezett visszalépést
-                    setEnabled(false);
-                    getOnBackPressedDispatcher().onBackPressed();
-                }
-            }
-        });
-
         // Initialize the swipe navigation
         initSwipeNavigation();
 
@@ -246,28 +183,72 @@ public class MainAppActivity extends AppCompatActivity
         View parentLayout = findViewById(R.id.content_main_app);
         if (parentLayout != null) {
             Snackbar snackbar = Snackbar.make(parentLayout, "Húzd el jobbra vagy balra a lapozáshoz!", Snackbar.LENGTH_INDEFINITE);
+            snackbar.addCallback(new com.google.android.material.snackbar.Snackbar.Callback() {
+                // This MUST match the android:layout_marginBottom="110dp" in your XML
+                final int ORIGINAL_BOTTOM_MARGIN_DP = 55;
 
-            snackbar.addCallback(new com.google.android.material.snackbar.Snackbar.Callback() {@Override
-            public void onDismissed(com.google.android.material.snackbar.Snackbar transientBottomBar, int event) {
-                super.onDismissed(transientBottomBar, event);
-                // Move FAB menu down when Snackbar closes
-                View fabMenu = findViewById(R.id.fab_menu);
-                if (fabMenu != null) {
-                    android.view.ViewGroup.MarginLayoutParams params = (android.view.ViewGroup.MarginLayoutParams) fabMenu.getLayoutParams();
-                    params.setMargins(params.leftMargin, params.topMargin, params.rightMargin, (int) (50 * getResources().getDisplayMetrics().density)); // Set to standard 20dp
-                    fabMenu.setLayoutParams(params);
+                @Override
+                public void onShown(com.google.android.material.snackbar.Snackbar sb) {
+                    super.onShown(sb);
+                    // Find the parent LinearLayout container of the FAB menu
+                    View fabMenu = findViewById(R.id.fab_menu);
+                    if (fabMenu != null && fabMenu.getParent() instanceof View) {
+                        View container = (View) fabMenu.getParent();
+
+                        if (container.getLayoutParams() instanceof android.view.ViewGroup.MarginLayoutParams) {
+                            android.view.ViewGroup.MarginLayoutParams params =
+                                    (android.view.ViewGroup.MarginLayoutParams) container.getLayoutParams();
+
+                            // Move UP: Original Margin + Snackbar Height
+                            int originalPx = (int) (ORIGINAL_BOTTOM_MARGIN_DP * getResources().getDisplayMetrics().density);
+                            params.bottomMargin = originalPx + sb.getView().getHeight();
+                            container.setLayoutParams(params);
+                        }
+                    }
                 }
-            }
+
+                @Override
+                public void onDismissed(com.google.android.material.snackbar.Snackbar sb, int event) {
+                    super.onDismissed(sb, event);
+                    // Find the parent LinearLayout container again
+                    View fabMenu = findViewById(R.id.fab_menu);
+                    if (fabMenu != null && fabMenu.getParent() instanceof View) {
+                        View container = (View) fabMenu.getParent();
+
+                        if (container.getLayoutParams() instanceof android.view.ViewGroup.MarginLayoutParams) {
+                            android.view.ViewGroup.MarginLayoutParams params =
+                                    (android.view.ViewGroup.MarginLayoutParams) container.getLayoutParams();
+
+                            // Move DOWN: Reset exactly to the XML value (110dp)
+                            params.bottomMargin = (int) (ORIGINAL_BOTTOM_MARGIN_DP * getResources().getDisplayMetrics().density);
+                            container.setLayoutParams(params);
+                        }
+                    }
+                }
             });
 
             // 1. Set the Action Button color to White
-            snackbar.setActionTextColor(getResources().getColor(R.color.lightBlue));
+        snackbar.setActionTextColor(androidx.core.content.ContextCompat.getColor(this, R.color.lightBlue));
+        snackbar.setAction("OK", v -> snackbar.dismiss());
+        snackbar.show();
 
-            snackbar.setAction("OK", v -> snackbar.dismiss());
-            snackbar.show();
         }
 
         setupFloatingActionMenu();
+
+        // Handle System Back Press
+        getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {
+            @Override            public void handleOnBackPressed() {
+                com.getbase.floatingactionbutton.FloatingActionsMenu fabMenu = findViewById(R.id.fab_menu);
+
+                if (fabMenu != null && fabMenu.isExpanded()) {
+                    fabMenu.collapse(); // Close menu if open
+                } else {
+                    setEnabled(false); // Disable callback to let default behavior happen
+                    getOnBackPressedDispatcher().onBackPressed(); // Exit app
+                }
+            }
+        });
 
     }
 
@@ -392,13 +373,6 @@ public class MainAppActivity extends AppCompatActivity
 
     }
 
-//    @Override
-//    public boolean onCreateOptionsMenu(Menu menu) {
-//        // Inflate the menu; this adds items to the action bar if it is present.
-//        getMenuInflater().inflate(R.menu.main_app, menu);
-//        return true;
-//    }
-
     @Override
     protected void onActivityResult( int requestCode, int resultCode, Intent data) {
      super.onActivityResult(requestCode, resultCode, data);
@@ -413,66 +387,34 @@ public class MainAppActivity extends AppCompatActivity
         // Old logic removed as it is now handled by FABs
         return super.onOptionsItemSelected(item);
     }
-
-    @Override
-    public boolean onNavigationItemSelected(@NonNull MenuItem item) {
-        // Handle navigation view item clicks here.
-        int id = item.getItemId();
-
-        if (id == R.id.nav_actual_lecture) {
-            DateManager.getInstance().setActualDate();
-            refreshTextViews(DatabaseHelper.getInstance(this).
-                    getDailyDevotionByDate(DateManager.getInstance().getDateString()));
-
-        } else if (id == R.id.nav_search_by_date) {
-            DialogFragment newFragment = new DatePickerFragment();
-            Bundle bundle = null;
-            try {
-                bundle = getBundleForDatePicker();
-            } catch (ParseException e) {
-                e.printStackTrace();
-            }
-
-            if (bundle != null) {
-                newFragment.setArguments(bundle);
-                newFragment.show(getSupportFragmentManager(), "datePicker");
-            }
-
-        } else if (id == R.id.nav_favorites) {
-            Intent intent = new Intent(this, FavoritesActivity.class);
-            startActivityForResult(intent, FAVORITES_REQUEST_CODE);
-
-        } else if (id == R.id.nav_help) {
-            Intent intent = new Intent(this, HelpActivity.class);
-            startActivity(intent);
-
-        } else if (id == R.id.nav_info) {
-            Intent intent = new Intent(this, InfoActivity.class);
-            startActivity(intent);
-        }
-
-        DrawerLayout drawer = findViewById(R.id.drawer_layout);
-        drawer.closeDrawer(GravityCompat.START);
-        return true;
-    }
-
     private void setupFloatingActionMenu() {
-        // 1. Add to Favorites FAB
-        com.getbase.floatingactionbutton.FloatingActionButton fabFavorites = findViewById(R.id.fab_favorites);
-        if (fabFavorites != null) {
-            fabFavorites.setOnClickListener(v -> {
-                addToFavorites();
-                // Collapse menu after action
+        // 1. Daily Devotion FAB (nav_actual_lecture functionality)
+        com.getbase.floatingactionbutton.FloatingActionButton fabLecture = findViewById(R.id.fab_actual_lecture);
+        if (fabLecture != null) {
+            fabLecture.setOnClickListener(v -> {
+                DateManager.getInstance().setActualDate();
+                refreshTextViews(DatabaseHelper.getInstance(this).
+                        getDailyDevotionByDate(DateManager.getInstance().getDateString()));
                 ((com.getbase.floatingactionbutton.FloatingActionsMenu) findViewById(R.id.fab_menu)).collapse();
             });
         }
 
-        // 2. Go to Bible FAB
-        com.getbase.floatingactionbutton.FloatingActionButton fabBible = findViewById(R.id.fab_bible);
-        if (fabBible != null) {
-            fabBible.setOnClickListener(v -> {
-                Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("http://www.abibliamindenkie.hu"));
-                startActivity(browserIntent);
+        // 2. Search by Date FAB (nav_search_by_date functionality)
+        com.getbase.floatingactionbutton.FloatingActionButton fabSearch = findViewById(R.id.fab_search_date);
+        if (fabSearch != null) {
+            fabSearch.setOnClickListener(v -> {
+                DialogFragment newFragment = new DatePickerFragment();
+                Bundle bundle = null;
+                try {
+                    bundle = getBundleForDatePicker();
+                } catch (ParseException e) {
+                    e.printStackTrace();
+                }
+
+                if (bundle != null) {
+                    newFragment.setArguments(bundle);
+                    newFragment.show(getSupportFragmentManager(), "datePicker");
+                }
                 ((com.getbase.floatingactionbutton.FloatingActionsMenu) findViewById(R.id.fab_menu)).collapse();
             });
         }
@@ -487,34 +429,99 @@ public class MainAppActivity extends AppCompatActivity
             });
         }
 
-        // 4. Drawer Toggle FAB
-        com.getbase.floatingactionbutton.FloatingActionButton fabToggle = findViewById(R.id.fab_toggle);
-        if (fabToggle != null) {
-            fabToggle.setOnClickListener(view -> {
-                DrawerLayout drawer = findViewById(R.id.drawer_layout);
-                if (drawer.isDrawerOpen(GravityCompat.START)) {
-                    drawer.closeDrawer(GravityCompat.START);
-                } else {
-                    drawer.openDrawer(GravityCompat.START);
-                }
+        // 4. Open Favorites Activity (Inside Menu)
+        com.getbase.floatingactionbutton.FloatingActionButton fabOpenFavorites = findViewById(R.id.fab_open_favorites);
+        if (fabOpenFavorites != null) {
+            fabOpenFavorites.setOnClickListener(v -> {
+                Intent intent = new Intent(this, FavoritesActivity.class);
+                favoritesLauncher.launch(intent);
                 ((com.getbase.floatingactionbutton.FloatingActionsMenu) findViewById(R.id.fab_menu)).collapse();
             });
+        }
+        
+        // 5. Bible Link FAB
+        com.getbase.floatingactionbutton.FloatingActionButton fabBibleLink = findViewById(R.id.fab_bible_link);
+        if (fabBibleLink != null) {
+            fabBibleLink.setOnClickListener(v -> {
+                Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://bible.com"));
+                startActivity(browserIntent);
+                ((com.getbase.floatingactionbutton.FloatingActionsMenu) findViewById(R.id.fab_menu)).collapse();
+            });
+        }
+
+        // ... existing buttons ...
+
+        // Back / Exit FAB
+        com.getbase.floatingactionbutton.FloatingActionButton fabBack = findViewById(R.id.fab_back);
+        if (fabBack != null) {
+            fabBack.setOnClickListener(v -> {
+                // Collapse the menu
+                ((com.getbase.floatingactionbutton.FloatingActionsMenu) findViewById(R.id.fab_menu)).collapse();
+
+                // Trigger the standard back press behavior
+                getOnBackPressedDispatcher().onBackPressed();
+            });
+        }
+
+        // 5. Standalone "Add to Favorites" FAB (Next to Menu)
+        // This handles the click for the button next to the menu toggle
+        View fabStandalone = findViewById(R.id.fab_add_to_favorites_standalone);
+        if (fabStandalone != null) {
+            fabStandalone.setOnClickListener(v -> addToFavorites());
         }
     }
 
     private void addToFavorites() {
-        if (DatabaseHelper.getInstance(this).getDailyDevotionByDate(DateManager.getInstance().getDateString()) != null) {
-            boolean inserted = DatabaseHelper.getInstance(this).insertFavoriteIfNotExist(DateManager.getInstance().getDateString());
+        String dateString = DateManager.getInstance().getDateString();
+
+        // Check if there is valid content for the current date
+        if (DatabaseHelper.getInstance(this).getDailyDevotionByDate(dateString) != null) {
+
+            // Attempt to insert into favorites
+            boolean inserted = DatabaseHelper.getInstance(this).insertFavoriteIfNotExist(dateString);
+
+            // Create a custom layout for the Toast
+            android.widget.LinearLayout toastLayout = new android.widget.LinearLayout(this);
+            toastLayout.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+            toastLayout.setPadding(32, 24, 32, 24);
+            toastLayout.setGravity(android.view.Gravity.CENTER_VERTICAL);
+
+            // Create background shape programmatically (Dark gray rounded rect)
+            android.graphics.drawable.GradientDrawable shape = new android.graphics.drawable.GradientDrawable();
+            shape.setColor(android.graphics.Color.parseColor("#CC444444")); // Semi-transparent dark gray
+            shape.setCornerRadius(48);
+            toastLayout.setBackground(shape);
+
+            // Add Icon
+            android.widget.ImageView iconView = new android.widget.ImageView(this);
+            // Use your heart icon or fallback to standard info icon
+            int iconRes = inserted ? R.drawable.ahitat_logo: android.R.drawable.ic_dialog_info;
+            iconView.setImageResource(iconRes);
+            iconView.setColorFilter(android.graphics.Color.WHITE); // Tint white
+            toastLayout.addView(iconView);
+
+            // Add Text
+            android.widget.TextView textView = new android.widget.TextView(this);
+            textView.setTextColor(android.graphics.Color.WHITE);
+            textView.setTextSize(16);
+            textView.setPadding(24, 0, 0, 0); // Margin left
 
             if (inserted) {
-                com.google.android.material.snackbar.Snackbar.make(findViewById(R.id.content_main_app),
-                        "Kedvencekhez hozzáadva: " + DateManager.getInstance().getFormattedDateWithDayName(this),
-                        com.google.android.material.snackbar.Snackbar.LENGTH_LONG).setAction("OK", null).show();
+                textView.setText("Kedvencekhez hozzáadva:\n" + DateManager.getInstance().getFormattedDateWithDayName(this));
             } else {
-                com.google.android.material.snackbar.Snackbar.make(findViewById(R.id.content_main_app), "Már szerepel a kedvencekben.", com.google.android.material.snackbar.Snackbar.LENGTH_SHORT).show();
+                textView.setText("Már szerepel a kedvencekben.");
             }
+            toastLayout.addView(textView);
+
+            // Create and Show the Toast
+            android.widget.Toast toast = new android.widget.Toast(getApplicationContext());
+            toast.setGravity(android.view.Gravity.CENTER, 0, 0); // Center on screen
+            toast.setDuration(android.widget.Toast.LENGTH_SHORT);
+            toast.setView(toastLayout);
+            toast.show();
         }
     }
+
 
     @NonNull
     private Bundle getBundleForDatePicker() throws ParseException {
@@ -609,7 +616,6 @@ public class MainAppActivity extends AppCompatActivity
 
     }
 
-
     @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {
         // 1. Handle Gesture Detector (for the swipe action)
@@ -660,7 +666,8 @@ public class MainAppActivity extends AppCompatActivity
 
         public Dialog onCreateDialog(Bundle savedInstanceState) {
 
-            Locale.setDefault(new Locale("HU"));
+            Locale.setDefault(java.util.Locale.forLanguageTag("hu")
+            );
 
             assert getArguments() != null;
             int year = getArguments().getInt("year");

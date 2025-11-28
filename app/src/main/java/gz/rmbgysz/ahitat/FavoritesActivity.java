@@ -8,14 +8,15 @@ import androidx.appcompat.widget.Toolbar;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.ListView;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import java.text.ParseException;
 
 public class FavoritesActivity extends AppCompatActivity implements UpdateFavoritesInterface {
 
     private int selectedForDeleteCount = 0;
-    private Menu optionsMenu = null;
     private ListView listView;
     private FavoritesAdapter adapter;
+    private FloatingActionButton fabDelete;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,6 +34,7 @@ public class FavoritesActivity extends AppCompatActivity implements UpdateFavori
         }
 
         listView = findViewById(R.id.favorites_list);
+        fabDelete = findViewById(R.id.fab_delete_favorites);
 
         adapter = new FavoritesAdapter(this);
 
@@ -52,38 +54,48 @@ public class FavoritesActivity extends AppCompatActivity implements UpdateFavori
                 e.printStackTrace();
             }
         });
+
+        // Initialize Back FAB
+        FloatingActionButton fabBack = findViewById(R.id.fab_back_favorites);
+        if (fabBack != null) {
+            fabBack.setOnClickListener(view -> {
+                // This closes the FavoritesActivity and returns to the previous screen
+                getOnBackPressedDispatcher().onBackPressed();
+            });
+        }
+        
+        // Initialize Delete FAB
+        if (fabDelete != null) {
+            fabDelete.setOnClickListener(view -> showAlertDialog());
+        }
     }
 
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        // Inflate the menu; this adds items to the action bar if it is present.
-        getMenuInflater().inflate(R.menu.favorite_app , menu);
-        optionsMenu = menu;
         return true;
     }
 
     @Override
     public boolean onPrepareOptionsMenu (Menu menu) {
-            menu.getItem(0).setVisible(this.selectedForDeleteCount > 0);
         return true;
     }
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == R.id.delete_from_favorites) {
-            showAlertDialog();
-        }
-        else if (item.getItemId() == android.R.id.home)
+        if (item.getItemId() == android.R.id.home)
             finish();
-        //setResult when returning: http://stackoverflow.com/questions/20700805/go-back-to-main-activity-on-menu-item-click
         return super.onOptionsItemSelected(item);
     }
 
     public void updateMenu(int count) {
         this.selectedForDeleteCount = count;
-        if (optionsMenu != null) {
-            onPrepareOptionsMenu(optionsMenu);
+        if (fabDelete != null) {
+            if (count > 0) {
+                fabDelete.show();
+            } else {
+                fabDelete.hide();
+            }
         }
     }
 

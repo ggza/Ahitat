@@ -10,7 +10,7 @@
         <item
             android:id="@+id/nav_search_by_date"
             android:icon="@drawable/ic_calendar"
-            android:title="@string/searchbydate" />
+            android:title="@string/search_by_date" />
     </group>
 
     <group android:id="@+id/menu_bottom"

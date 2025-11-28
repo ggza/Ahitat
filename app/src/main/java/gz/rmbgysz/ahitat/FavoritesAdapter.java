@@ -19,7 +19,6 @@ public class FavoritesAdapter extends BaseAdapter{
     private Context mContext;
     private final UpdateFavoritesInterface listener;
     private LayoutInflater mInflater;
-    private DatabaseHelper mydb;
     private ArrayList<Favorite> mDataSource;
     private final ArrayList<String> mSelectedForDelete;
 
@@ -93,15 +92,16 @@ public class FavoritesAdapter extends BaseAdapter{
     }
 
     public void deleteItemsAndRefresh() {
-
-        for (int j=0; j < mSelectedForDelete.size(); j ++) {
-            DatabaseHelper.getInstance(this.mContext).deleteFavorite(mSelectedForDelete.get(j));
+        // Use the new batch delete method for better performance
+        if (!mSelectedForDelete.isEmpty()) {
+            DatabaseHelper.getInstance(this.mContext).deleteFavorites(mSelectedForDelete);
+            mSelectedForDelete.clear();
+            
+            // Refresh the list
+            mDataSource = DatabaseHelper.getInstance(mContext).getAllFavoritesWithTitles();
+            this.notifyDataSetChanged();
+            listener.updateMenu(mSelectedForDelete.size());
         }
-        mSelectedForDelete.clear();
-        mDataSource = DatabaseHelper.getInstance(mContext).getAllFavoritesWithTitles();
-        this.notifyDataSetChanged();
-        listener.updateMenu(mSelectedForDelete.size());
     }
 
 }
-

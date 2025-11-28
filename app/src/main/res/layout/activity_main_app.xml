@@ -1,139 +1,118 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.drawerlayout.widget.DrawerLayout
+<!-- Root changed to CoordinatorLayout. DrawerLayout and NavigationView removed. -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/drawer_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:openDrawer="start"
-    app:layout_collapseParallaxMultiplier="1.0">
+    tools:context=".MainAppActivity">
 
-    <!-- Wraps main content to allow floating button overlay -->
-    <androidx.coordinatorlayout.widget.CoordinatorLayout
+    <!-- Main Content -->
+    <include
+        layout="@layout/app_bar_main_app"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:layout_margin="0dp" />
 
-        <include
-            layout="@layout/app_bar_main_app"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_margin="0dp" />
+    <!-- Wrapper for FAB Menu & Favorites Button -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:gravity="center_horizontal"
+        android:orientation="horizontal"
+        android:clipChildren="false"
+        android:clipToPadding="false">
 
+        <!-- 1. The Menu -->
         <com.getbase.floatingactionbutton.FloatingActionsMenu
             android:id="@+id/fab_menu"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="bottom|start"
-            android:layout_marginBottom="100dp"
             app:fab_addButtonColorNormal="@color/colorAccent"
             app:fab_addButtonColorPressed="@color/colorPrimaryDark"
-            app:fab_addButtonSize="mini"
             app:fab_labelStyle="@style/menu_labels_style"
             app:fab_labelsPosition="right">
 
-            <!-- Go to Bible Button -->
+            <!-- Favorites List Button -->
             <com.getbase.floatingactionbutton.FloatingActionButton
-                android:id="@+id/fab_bible"
-                app:fab_size="mini"
+                android:id="@+id/fab_open_favorites"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:fab_colorNormal="@color/colorPrimary"
-                app:fab_title="Biblia"
-                app:fab_icon="@drawable/ic_bible_white"
+                app:fab_colorNormal="@color/colorAccent"
+                app:fab_title="Kedvencek"
+                app:fab_icon="@drawable/ic_add_to_favorites_white"
                 android:tint="@android:color/white" />
 
-            <!-- Favorites Button -->
+            <!-- Daily Devotion Button -->
             <com.getbase.floatingactionbutton.FloatingActionButton
-                android:id="@+id/fab_favorites"
-                app:fab_size="mini"
+                android:id="@+id/fab_actual_lecture"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:fab_colorNormal="@color/colorPrimary"
-                app:fab_title="Kedvelem"
-                app:fab_icon="@drawable/ic_add_white_24dp"/>
+                app:fab_colorNormal="@color/colorAccent"
+                app:fab_title="@string/dailydevotion"
+                app:fab_icon="@drawable/ic_actual_lecture_white"
+                android:tint="@android:color/white" />
+
+            <!-- Search by Date Button -->
+            <com.getbase.floatingactionbutton.FloatingActionButton
+                android:id="@+id/fab_search_date"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:fab_colorNormal="@color/colorAccent"
+                app:fab_title="@string/search_by_date"
+                app:fab_icon="@drawable/ic_search_date"
+                android:tint="@android:color/white" />
 
             <!-- Share Button -->
             <com.getbase.floatingactionbutton.FloatingActionButton
                 android:id="@+id/fab_share"
-                app:fab_size="mini"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:fab_colorNormal="@color/colorPrimary"
+                app:fab_colorNormal="@color/colorAccent"
                 app:fab_title="@string/share"
-                app:fab_icon="@drawable/ic_share_white" />
-
-            <!-- Drawer Toggle Button -->
-            <com.getbase.floatingactionbutton.FloatingActionButton
-                android:id="@+id/fab_toggle"
-                app:fab_size="mini"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:fab_colorNormal="@color/colorPrimary"
-                app:fab_title="Menü"
-                app:fab_icon="@android:drawable/ic_menu_sort_by_size"/>
+                app:fab_icon="@drawable/ic_share_white"
+                android:tint="@android:color/white" />
 
         </com.getbase.floatingactionbutton.FloatingActionsMenu>
 
-        <!--        <LinearLayout-->
-<!--            android:layout_width="wrap_content"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:layout_gravity="bottom|center"-->
-<!--            android:layout_marginBottom="120dp"-->
-<!--            android:layout_marginStart="20dp"-->
-<!--            android:orientation="horizontal">-->
+        <!-- Back / Exit Button -->
+        <com.getbase.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fab_back"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:layout_marginStart="-65dp"
+            android:padding="6dp"
+            app:fab_colorNormal="@color/colorPrimary"
+            app:fab_icon="@drawable/ic_arrow_back_white_24dp"
+            android:contentDescription="@string/vissza" />
 
-<!--            <com.google.android.material.floatingactionbutton.FloatingActionButton-->
-<!--                android:id="@+id/fab_toggle"-->
-<!--                android:layout_width="wrap_content"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:layout_marginEnd="16dp"-->
-<!--                android:contentDescription="@string/toggle_drawer"-->
-<!--                android:src="@android:drawable/ic_menu_sort_by_size"-->
-<!--                app:backgroundTint="@color/colorAccent"-->
-<!--                app:tint="@android:color/white" />-->
+        <!-- Bible Link Button -->
+        <com.getbase.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fab_bible_link"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:layout_marginStart="-5dp"
+            android:padding="6dp"
+            app:fab_colorNormal="@color/colorPrimary"
+            app:fab_icon="@drawable/ic_actual_lecture_white"
+            android:contentDescription="@string/link_a_biblia_com_oldalra" />
 
-<!--            <com.google.android.material.floatingactionbutton.FloatingActionButton-->
-<!--                android:id="@+id/fab_favorites"-->
-<!--                android:layout_width="wrap_content"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:layout_marginEnd="16dp"-->
-<!--                android:contentDescription="@string/addtofavorites"-->
-<!--                app:srcCompat="@drawable/ic_favorite_white_24dp"-->
-<!--                app:backgroundTint="@color/colorAccent"-->
-<!--                app:tint="@android:color/white" />-->
+        <!-- 2. Add to Favorites Button (Standalone) -->
+        <com.getbase.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fab_add_to_favorites_standalone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:layout_marginStart="-5dp"
+            android:padding="6dp"
+            app:fab_colorNormal="@color/colorPrimary"
+            app:fab_icon="@drawable/ic_add_to_favorites_white"
+            android:contentDescription="@string/hozz_ad_s_a_kedvencekhez" />
 
-<!--            <com.google.android.material.floatingactionbutton.FloatingActionButton-->
-<!--                android:id="@+id/fab_bible"-->
-<!--                android:layout_width="wrap_content"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:layout_marginEnd="16dp"-->
-<!--                android:contentDescription="@string/biblia"-->
-<!--                app:srcCompat="@drawable/ic_book_open_page_variant"-->
-<!--                app:backgroundTint="@color/colorAccent"-->
-<!--                app:tint="@android:color/white" />-->
+    </LinearLayout>
 
-<!--            <com.google.android.material.floatingactionbutton.FloatingActionButton-->
-<!--                android:id="@+id/fab_share"-->
-<!--                android:layout_width="wrap_content"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:layout_marginEnd="16dp"-->
-<!--                android:contentDescription="@string/biblia"-->
-<!--                app:srcCompat="@drawable/ic_my_share"-->
-<!--                app:backgroundTint="@color/colorAccent"-->
-<!--                app:tint="@android:color/white" />-->
-
-<!--        </LinearLayout>-->
-
-    </androidx.coordinatorlayout.widget.CoordinatorLayout>
-
-    <com.google.android.material.navigation.NavigationView
-        android:id="@+id/nav_view"
-        android:layout_width="230dp"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|start"
-        app:headerLayout="@layout/nav_header_main_app"
-        app:itemTextAppearance="@style/NavDrawerTextStyle"
-        app:menu="@menu/activity_main_app_drawer" />
-
-</androidx.drawerlayout.widget.DrawerLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

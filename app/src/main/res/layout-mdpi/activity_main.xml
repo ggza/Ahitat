@@ -55,34 +55,19 @@
         android:layout_height="0dp"
         android:layout_weight="1.5">
 
-        <com.google.android.material.button.MaterialButton
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/start_button"
-            android:theme="@style/Theme.MaterialComponents"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:backgroundTint="@color/colorPrimary"
             android:onClick="startMainApp"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:minHeight="0dp"
-            android:minWidth="0dp"
-            android:paddingStart="82dp"
-            android:paddingEnd="82dp"
-            android:paddingLeft="20dp"
-            android:paddingRight="20dp"
-            android:fontFamily="@font/gripenb"
-            android:letterSpacing="0"
-            android:text="@string/appstart_olvasas"
-            android:textColor="@android:color/white"
-            android:textSize="30sp"
-            app:cornerRadius="30dp"
-            app:icon="@drawable/ic_arrow_forward_white_24dp"
-            app:iconGravity="textEnd"
-            app:iconPadding="5dp"
-            app:iconSize="18dp"
-            app:iconTint="@android:color/white"
-            android:textAllCaps="false"
+            android:contentDescription="@string/appstart_olvasas"
+            app:srcCompat="@drawable/ic_arrow_forward_white_24dp"
+            app:backgroundTint="@color/colorPrimary"
+            app:tint="@android:color/white"
+            app:fabCustomSize="70dp"
+            app:maxImageSize="26dp"
+            app:fabSize="normal"
             tools:ignore="UsingOnClickInXml" />
 
     </FrameLayout>

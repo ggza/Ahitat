@@ -103,23 +103,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void startMainApp(View view) {
-        if (view != null) {
-            view.clearAnimation();
-        }
-
-        // 1. Start the new Activity IMMEDIATELY
+        DatabaseHelper.getInstance(this).init();
         Intent intent = new Intent(this, MainAppActivity.class);
         startActivity(intent);
-
-        // 2. Initialize Database in a background thread so it doesn't freeze the UI
-        new Thread(() -> {
-            try {
-                // This might take 1-2 seconds, but the UI won't freeze now
-                DatabaseHelper.getInstance(getApplicationContext()).init();
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }).start();
     }
-
 }

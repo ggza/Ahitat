@@ -5,30 +5,25 @@ http://stackoverflow.com/questions/513084/ship-an-application-with-a-database
 https://blog.reigndesign.com/blog/using-your-own-sqlite-database-in-android-applications/
 * */
 
-import static java.nio.file.Files.*;
-
-import android.annotation.SuppressLint;
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.DatabaseUtils;
 import android.database.SQLException;
 import android.database.sqlite.SQLiteDatabase;
-import android.database.sqlite.SQLiteException;
 import android.database.sqlite.SQLiteOpenHelper;
-import android.os.Build;
 import android.util.Log;
 
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 
 /**
  * Created by gz on 2017.02.09..
- * TODO: majd ezt is angolosítani kell
+ * Optimized database handling.
  */
 
 public class DatabaseHelper extends SQLiteOpenHelper {
@@ -53,72 +48,69 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String TAG = "AhitatokDatabaseHelper";
     private static final int DATABASE_VERSION = 2;
 
-    //The Android's default system path of your application database.
-    private final String DB_PATH;
-    private SQLiteDatabase myDataBase;
     private final Context myContext;
 
     //for singleton instance
+    private static volatile DatabaseHelper instance = null;
 
-    private static DatabaseHelper instance = null;
-
-    @SuppressLint("SdCardPath")
     private DatabaseHelper(Context context) {
         super(context, DB_NAME, null, DATABASE_VERSION);
-        myContext = context;
-        DB_PATH = "/data/data/"+context.getPackageName()+"/databases/";
+        this.myContext = context;
     }
 
-    public static synchronized DatabaseHelper getInstance(Context context) {
-        if (instance == null)
-            instance = new DatabaseHelper(context.getApplicationContext());
+    public static DatabaseHelper getInstance(Context context) {
+        if (instance == null) {
+            synchronized (DatabaseHelper.class) {
+                if (instance == null) {
+                    instance = new DatabaseHelper(context.getApplicationContext());
+                    try {
+                        instance.createDataBase();
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                        throw new Error("Unable to create database");
+                    }
+                }
+            }
+        }
         return instance;
     }
 
     @Override
-    public void onCreate(SQLiteDatabase db) {}
+    public void onCreate(SQLiteDatabase db) {
+        // Database is pre-populated, so we don't need to create tables here
+    }
 
     @Override
-    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {}
-
-    public void init() throws IOException {
-
-        try {
-            instance.createDataBase();
-        } catch (IOException ioe) {
-            throw  new Error("Unable to create database");
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+         if (newVersion > oldVersion) {
+            try {
+                copyDataBase();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
-
-        try {
-            instance.openDataBase();
-        } catch (SQLException ignored) {}
     }
 
     /**
      * Creates a empty database on the system and rewrites it with your own database.
      * */
     public void createDataBase() throws IOException {
-
-        Log.d(TAG, "createDatabase start");
-
         boolean dbExist = checkDataBase();
 
-        if ( dbExist ) {
-            Log.d(TAG, "database exist");
-            // Toast.makeText( myContext,"database exist", Toast.LENGTH_SHORT).show();
+        if (dbExist) {
+            // do nothing - database already exist
+            Log.d(TAG, "Database already exists.");
         } else {
             // By calling this method and empty database will be created into the default system path
             // of your application so we are gonna be able to overwrite that database with our database.
-            Log.d(TAG, "creating database from assets");
-            this.getWritableDatabase();
+            this.getReadableDatabase();
+            this.close(); // Close the empty db helper created
             try {
                 copyDataBase();
             } catch (IOException e) {
-                Log.d(TAG, "Error copying database");
                 throw new Error("Error copying database");
             }
         }
-
     }
 
     /**
@@ -126,24 +118,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
      * @return true if it exists, false if it doesn't
      */
     private boolean checkDataBase(){
-
-        SQLiteDatabase checkDB = null;
-
-        Log.d(TAG, "checkDataBase start");
-
-        try {
-            String myPath = DB_PATH + DB_NAME;
-            checkDB = SQLiteDatabase.openDatabase(myPath, null, SQLiteDatabase.OPEN_READONLY);
-
-        } catch (SQLiteException e){
-            Log.d(TAG, "checkDataBase cannot find database");
-            e.printStackTrace();
-        }
-
-        if (checkDB != null){
-            checkDB.close();
-        }
-        return checkDB != null;
+        File dbFile = myContext.getDatabasePath(DB_NAME);
+        return dbFile.exists();
     }
 
     /**
@@ -152,52 +128,26 @@ public class DatabaseHelper extends SQLiteOpenHelper {
      * This is done by transfering bytestream.
      * */
     private void copyDataBase() throws IOException{
-
-        Log.d(TAG, "copy database 1");
         //Open your local db as the input stream
         InputStream myInput = myContext.getAssets().open(DB_NAME);
-        Log.d(TAG, "copy database 2");
-        // Path to the just created empty db
-        String outFileName = DB_PATH + DB_NAME;
 
-        // if the path doesn't exist first, create it
-        File f = new File(DB_PATH);
-        if (!f.exists()) {
-            boolean mkdir = f.mkdir();
-        }
+        // Path to the just created empty db
+        String outFileName = myContext.getDatabasePath(DB_NAME).getPath();
 
         //Open the empty db as the output stream
-        OutputStream myOutput = null;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            myOutput = newOutputStream(Paths.get(outFileName));
-        }
-        Log.d(TAG, "copy database 3");
+        OutputStream myOutput = new FileOutputStream(outFileName);
+
         //transfer bytes from the inputfile to the outputfile
         byte[] buffer = new byte[1024];
         int length;
         while ((length = myInput.read(buffer))>0){
-            assert myOutput != null;
             myOutput.write(buffer, 0, length);
         }
 
         //Close the streams
-        assert myOutput != null;
         myOutput.flush();
         myOutput.close();
         myInput.close();
-    }
-
-    public void openDataBase() throws SQLException {
-        //Open the database
-        String myPath = DB_PATH + DB_NAME;
-        myDataBase = SQLiteDatabase.openDatabase(myPath, null, SQLiteDatabase.OPEN_READONLY);
-    }
-
-    @Override
-    public synchronized void close() {
-        if(myDataBase != null)
-            myDataBase.close();
-        super.close();
     }
 
     //https://stackoverflow.com/questions/50476782/android-p-sqlite-no-such-table-error-after-copying-database-from-assets
@@ -208,15 +158,11 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     }
 
     public DailyDevotion getDailyDevotionByDate(String datum) {
-        SQLiteDatabase db;
-        try {
-            db = this.getReadableDatabase();
-        }
-        catch (SQLException e) {
-            return null;
-        }
-
+        SQLiteDatabase db = this.getReadableDatabase();
+        
         Cursor res = null;
+        DailyDevotion returnValue = null;
+        
         try {
             res = db.query(AHITATOK_TABLE_NAME, new String[]
                 {AHITATOK_COLUMN_ID, AHITATOK_COLUMN_DATE,
@@ -232,113 +178,123 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                     AHITATOK_COLUMN_IMAORA}, AHITATOK_COLUMN_DATE + "=?",
             new String[]{datum}, null, null, null, null);
 
-
-            if (res.getCount() > 0) {
-                res.moveToFirst();
-            } else {
+            if (res != null && res.moveToFirst()) {
+                 returnValue = new DailyDevotion(res.getInt(res.getColumnIndexOrThrow(AHITATOK_COLUMN_ID)),
+                    res.getString(res.getColumnIndexOrThrow(AHITATOK_COLUMN_DATE)),
+                    res.getString(res.getColumnIndexOrThrow(AHITATOK_COLUMN_DE_CIM)),
+                    res.getString(res.getColumnIndexOrThrow(AHITATOK_COLUMN_DE_IGE)),
+                    res.getString(res.getColumnIndexOrThrow(AHITATOK_COLUMN_DE_SZOVEG)),
+                    res.getString(res.getColumnIndexOrThrow(AHITATOK_COLUMN_DE_SZERZO)),
+                    res.getString(res.getColumnIndexOrThrow(AHITATOK_COLUMN_DU_CIM)),
+                    res.getString(res.getColumnIndexOrThrow(AHITATOK_COLUMN_DU_IGE)),
+                    res.getString(res.getColumnIndexOrThrow(AHITATOK_COLUMN_DU_SZOVEG)),
+                    res.getString(res.getColumnIndexOrThrow(AHITATOK_COLUMN_DU_SZERZO)),
+                    res.getString(res.getColumnIndexOrThrow(AHITATOK_COLUMN_BIBLIAORA)),
+                    res.getString(res.getColumnIndexOrThrow(AHITATOK_COLUMN_IMAORA)));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            if (res != null) {
                 res.close();
-                return null;
             }
         }
-        catch (Exception e) {
-            if (res != null)
-                res.close();
-            return null;
-        }
-
-        @SuppressLint("Range") DailyDevotion returnValue = new DailyDevotion(res.getInt(res.getColumnIndex(AHITATOK_COLUMN_ID)),
-            res.getString(res.getColumnIndex(AHITATOK_COLUMN_DATE)),
-            res.getString(res.getColumnIndex(AHITATOK_COLUMN_DE_CIM)),
-            res.getString(res.getColumnIndex(AHITATOK_COLUMN_DE_IGE)),
-            res.getString(res.getColumnIndex(AHITATOK_COLUMN_DE_SZOVEG)),
-            res.getString(res.getColumnIndex(AHITATOK_COLUMN_DE_SZERZO)),
-            res.getString(res.getColumnIndex(AHITATOK_COLUMN_DU_CIM)),
-            res.getString(res.getColumnIndex(AHITATOK_COLUMN_DU_IGE)),
-            res.getString(res.getColumnIndex(AHITATOK_COLUMN_DU_SZOVEG)),
-            res.getString(res.getColumnIndex(AHITATOK_COLUMN_DU_SZERZO)),
-            res.getString(res.getColumnIndex(AHITATOK_COLUMN_BIBLIAORA)),
-            res.getString(res.getColumnIndex(AHITATOK_COLUMN_IMAORA)));
-
-        res.close();
-
         return returnValue;
     }
 
 
     public ArrayList<Favorite> getAllFavoritesWithTitles() {
         ArrayList<Favorite> array_list = new ArrayList<>();
-        SQLiteDatabase db;
-
+        SQLiteDatabase db = this.getReadableDatabase();
+        
+        Cursor res = null;
         try {
-            db = this.getReadableDatabase();
-        }
-        catch (SQLException e) {
-            return array_list;
-        }
-
-        Cursor res =  null;
-        try {
-            res = db.rawQuery("select t.datum as datum, a.de_cim as de_cim, " +
-                "a.du_cim as du_cim from kedvencek t, ahitatok a where a.datum=t.datum order by t.datum", null);
-            res.moveToFirst();
-
-            while (!res.isAfterLast()) {
-                @SuppressLint("Range") Favorite k = new Favorite(res.getString(res.getColumnIndex(AHITATOK_COLUMN_DATE)),
-                    "d.e:    " + res.getString(res.getColumnIndex(AHITATOK_COLUMN_DE_CIM)),
-                    "d.u.:   " + res.getString(res.getColumnIndex(AHITATOK_COLUMN_DU_CIM)));
-
-                array_list.add(k);
-                res.moveToNext();
+            String query = "select t.datum as datum, a.de_cim as de_cim, " +
+                "a.du_cim as du_cim from kedvencek t, ahitatok a where a.datum=t.datum order by t.datum";
+            
+            res = db.rawQuery(query, null);
+            
+            if (res.moveToFirst()) {
+                do {
+                     Favorite k = new Favorite(res.getString(res.getColumnIndexOrThrow(AHITATOK_COLUMN_DATE)),
+                        "d.e:    " + res.getString(res.getColumnIndexOrThrow(AHITATOK_COLUMN_DE_CIM)),
+                        "d.u.:   " + res.getString(res.getColumnIndexOrThrow(AHITATOK_COLUMN_DU_CIM)));
+                    array_list.add(k);
+                } while (res.moveToNext());
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+             if (res != null) {
+                res.close();
             }
         }
-        catch (Exception e) {
-            if (res != null)
-                res.close();
-            return array_list;
-        }
-
-        res.close();
         return array_list;
     }
 
     public boolean insertFavoriteIfNotExist (String datum){
-        long count;
-        SQLiteDatabase myDatabase;
-
+        SQLiteDatabase db = this.getWritableDatabase();
+        boolean success = false;
+        
+        db.beginTransaction();
         try {
-            myDatabase = this.getWritableDatabase();
-            count = DatabaseUtils.queryNumEntries(myDatabase, KEDVENCEK_TABLE_NAME,
+            long count = DatabaseUtils.queryNumEntries(db, KEDVENCEK_TABLE_NAME,
                     KEDVENCEK_COLUMN_DATE+"=? ", new String[] {datum});
 
             if (count == 0) {
                 ContentValues contentValues = new ContentValues();
                 contentValues.put(KEDVENCEK_COLUMN_DATE, datum);
-                myDatabase.insert(KEDVENCEK_TABLE_NAME, null, contentValues);
+                db.insert(KEDVENCEK_TABLE_NAME, null, contentValues);
+                success = true;
             }
-
+            db.setTransactionSuccessful();
+        } catch (Exception e) {
+            e.printStackTrace();
+            success = false;
+        } finally {
+            db.endTransaction();
         }
-        catch (Exception e) {
-            return false;
-        }
-        return (count == 0);
-
+        return success;
     }
 
     public void deleteFavorite(String date) {
+        SQLiteDatabase db = this.getWritableDatabase();
         try {
-            SQLiteDatabase db = this.getWritableDatabase();
             db.delete(KEDVENCEK_TABLE_NAME,
                     KEDVENCEK_COLUMN_DATE + "= ? ",
                     new String[]{date});
+        } catch (Exception e) {
+            e.printStackTrace();
         }
-        catch (Exception ignored) {}
+    }
+    
+    /**
+     * Deletes multiple favorites in a single transaction.
+     * @param dates List of dates to remove from favorites
+     */
+    public void deleteFavorites(ArrayList<String> dates) {
+        if (dates == null || dates.isEmpty()) return;
+        
+        SQLiteDatabase db = this.getWritableDatabase();
+        db.beginTransaction();
+        try {
+            for (String date : dates) {
+                db.delete(KEDVENCEK_TABLE_NAME,
+                        KEDVENCEK_COLUMN_DATE + "= ? ",
+                        new String[]{date});
+            }
+            db.setTransactionSuccessful();
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            db.endTransaction();
+        }
     }
 
-    // closing database
     public void closeDB() {
-        SQLiteDatabase db = this.getReadableDatabase();
-        if (db != null && db.isOpen()) {
-            db.close();
-        }
+    }
+
+    public void init() {
+
     }
 }

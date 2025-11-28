@@ -9,7 +9,7 @@
 
     <string name="main_app__activity_title">Napi áhítatok</string>
     <string name="menudescription">A Romániai Magyar Baptista Szövetség áhítata</string>
-    <string name="searchbydate">Dátum szerint</string>
+    <string name="search_by_date">Keresés</string>
     <string name="search">Keresés</string>
     <string name="title_activity_favorites">Kedvencek</string>
     <string name="share">Megosztás</string>
@@ -170,5 +170,9 @@
     <string name="toggle_drawer">Toggle Drawer</string>
     <string name="start_app_button_description">kezdo_ikon</string>
     <string name="evjarat_nev">Name</string>
-    <string name="appstart_olvasas">Olvass igét!</string>
+    <string name="appstart_olvasas">Olvasás</string>
+    <string name="back">on_bakc_press</string>
+    <string name="link_a_biblia_com_oldalra">Link a Biblia.com oldalra</string>
+    <string name="hozz_ad_s_a_kedvencekhez">Hozzáadás a kedvencekhez</string>
+    <string name="vissza">Vissza</string>
 </resources>
