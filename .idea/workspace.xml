@@ -5,109 +5,7 @@
       <config />
     </shared>
     <layouts>
-      <layout url="file://$PROJECT_DIR$/app/src/main/res/drawable/chevron_double_right.xml">
-        <config>
-          <theme>@style/AppTheme</theme>
-        </config>
-      </layout>
-      <layout url="file://$PROJECT_DIR$/app/src/main/res/drawable/hatter.xml">
-        <config>
-          <theme>@style/AppTheme</theme>
-        </config>
-      </layout>
-      <layout url="file://$PROJECT_DIR$/app/src/main/res/drawable/ic_arrow_forward_white_24dp.xml">
-        <config>
-          <theme>@style/AppTheme</theme>
-        </config>
-      </layout>
-      <layout url="file://$PROJECT_DIR$/app/src/main/res/drawable/ic_menu_white_24dp.xml">
-        <config>
-          <theme>@style/AppTheme</theme>
-        </config>
-      </layout>
-      <layout url="file://$PROJECT_DIR$/app/src/main/res/layout-mdpi/activity_main.xml">
-        <config>
-          <theme>@style/AppTheme</theme>
-        </config>
-      </layout>
-      <layout url="file://$PROJECT_DIR$/app/src/main/res/layout-xhdpi/activity_main.xml">
-        <config>
-          <state>Portrait</state>
-          <theme>@style/AppTheme</theme>
-        </config>
-      </layout>
       <layout url="file://$PROJECT_DIR$/app/src/main/res/layout-xxhdpi/activity_main.xml">
-        <config>
-          <theme>@style/AppTheme</theme>
-        </config>
-      </layout>
-      <layout url="file://$PROJECT_DIR$/app/src/main/res/layout/activity_favorites.xml">
-        <config>
-          <theme>@style/AppTheme</theme>
-        </config>
-      </layout>
-      <layout url="file://$PROJECT_DIR$/app/src/main/res/layout/activity_help.xml">
-        <config>
-          <theme>@style/AppTheme</theme>
-        </config>
-      </layout>
-      <layout url="file://$PROJECT_DIR$/app/src/main/res/layout/activity_info.xml">
-        <config>
-          <theme>@style/AppTheme</theme>
-        </config>
-      </layout>
-      <layout url="file://$PROJECT_DIR$/app/src/main/res/layout/activity_main.xml">
-        <config>
-          <theme>@style/AppTheme</theme>
-        </config>
-      </layout>
-      <layout url="file://$PROJECT_DIR$/app/src/main/res/layout/activity_main_app.xml">
-        <config>
-          <theme>@style/AppTheme</theme>
-        </config>
-      </layout>
-      <layout url="file://$PROJECT_DIR$/app/src/main/res/layout/app_bar_main_app.xml">
-        <config>
-          <theme>@style/AppTheme</theme>
-        </config>
-      </layout>
-      <layout url="file://$PROJECT_DIR$/app/src/main/res/layout/content_help.xml">
-        <config>
-          <theme>@style/AppTheme</theme>
-        </config>
-      </layout>
-      <layout url="file://$PROJECT_DIR$/app/src/main/res/layout/content_main_app.xml">
-        <config>
-          <theme>@style/AppTheme.NoActionBar</theme>
-        </config>
-      </layout>
-      <layout url="file://$PROJECT_DIR$/app/src/main/res/layout/favorites_toolbar.xml">
-        <config>
-          <theme>@style/AppTheme</theme>
-        </config>
-      </layout>
-      <layout url="file://$PROJECT_DIR$/app/src/main/res/layout/floating_menu.xml">
-        <config>
-          <theme>@style/AppTheme</theme>
-        </config>
-      </layout>
-      <layout url="file://$PROJECT_DIR$/app/src/main/res/layout/nav_header_main_app.xml">
-        <config>
-          <theme>@style/AppTheme</theme>
-        </config>
-      </layout>
-      <layout url="file://$PROJECT_DIR$/app/src/main/res/menu-large/activity_main_app_drawer.xml">
-        <config>
-          <state>Portrait</state>
-          <theme>@style/AppTheme</theme>
-        </config>
-      </layout>
-      <layout url="file://$PROJECT_DIR$/app/src/main/res/menu/activity_main_app_drawer.xml">
-        <config>
-          <theme>@style/AppTheme</theme>
-        </config>
-      </layout>
-      <layout url="file://$PROJECT_DIR$/app/src/main/res/menu/favorite_app.xml">
         <config>
           <theme>@style/AppTheme</theme>
         </config>
@@ -118,13 +16,101 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9353d36f-f02d-4dbf-8bdd-c15d699e91e2" name="Default Changelist" comment="Dataase optimized. Fab menu implemented.">
+    <list default="true" id="838629d9-9677-4d0b-8975-63e02c9c8727" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/app/release/app-release.aab" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/res/drawable/szov_logo_feher.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/res/drawable/szov_logo_kek.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.13/checksums/checksums.lock" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.13/checksums/md5-checksums.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.13/checksums/sha1-checksums.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.13/executionHistory/executionHistory.lock" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.13/fileChanges/last-build.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.13/fileHashes/fileHashes.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.13/fileHashes/fileHashes.lock" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.13/fileHashes/resourceHashesCache.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.13/gc.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.14.3/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.14.3/executionHistory/executionHistory.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.14.3/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.14.3/executionHistory/executionHistory.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.14.3/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.14.3/fileHashes/fileHashes.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.14.3/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.14.3/fileHashes/fileHashes.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.14.3/fileHashes/resourceHashesCache.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.14.3/fileHashes/resourceHashesCache.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.9/checksums/checksums.lock" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.9/checksums/md5-checksums.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.9/checksums/sha1-checksums.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.9/dependencies-accessors/gc.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.9/executionHistory/executionHistory.lock" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.9/fileChanges/last-build.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.9/fileHashes/fileHashes.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.9/fileHashes/fileHashes.lock" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.9/fileHashes/resourceHashesCache.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.9/gc.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/outputFiles.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/outputFiles.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/config.properties" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/config.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/configuration-cache/1kovgzze2kb6w1urwrk0gcy0d/candidates.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/configuration-cache/1kovgzze2kb6w1urwrk0gcy0d/candidates.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/configuration-cache/5530b416-ea0d-4a70-8ed3-c61e382950b4/.globals.work.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/configuration-cache/5530b416-ea0d-4a70-8ed3-c61e382950b4/.strings.work.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/configuration-cache/5530b416-ea0d-4a70-8ed3-c61e382950b4/_app.work.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/configuration-cache/5530b416-ea0d-4a70-8ed3-c61e382950b4/buildfingerprint.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/configuration-cache/5530b416-ea0d-4a70-8ed3-c61e382950b4/entry.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/configuration-cache/5530b416-ea0d-4a70-8ed3-c61e382950b4/projectfingerprint.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/configuration-cache/5530b416-ea0d-4a70-8ed3-c61e382950b4/work.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/configuration-cache/9e95f051-ae17-42d3-b023-6f4864069f8d/.globals.work.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/configuration-cache/9e95f051-ae17-42d3-b023-6f4864069f8d/.strings.work.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/configuration-cache/9e95f051-ae17-42d3-b023-6f4864069f8d/_.work.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/configuration-cache/9e95f051-ae17-42d3-b023-6f4864069f8d/_app.work.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/configuration-cache/9e95f051-ae17-42d3-b023-6f4864069f8d/buildfingerprint.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/configuration-cache/9e95f051-ae17-42d3-b023-6f4864069f8d/entry.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/configuration-cache/9e95f051-ae17-42d3-b023-6f4864069f8d/projectfingerprint.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/configuration-cache/9e95f051-ae17-42d3-b023-6f4864069f8d/work.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/configuration-cache/cp8v4gj432oqaxlv49fluc3ud/candidates.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/configuration-cache/cp8v4gj432oqaxlv49fluc3ud/candidates.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/configuration-cache/d5d6d7e3-57b5-4c73-86e4-2837ecc3199c/.globals.work.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/configuration-cache/d5d6d7e3-57b5-4c73-86e4-2837ecc3199c/.strings.work.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/configuration-cache/d5d6d7e3-57b5-4c73-86e4-2837ecc3199c/_app.work.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/configuration-cache/d5d6d7e3-57b5-4c73-86e4-2837ecc3199c/buildfingerprint.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/configuration-cache/d5d6d7e3-57b5-4c73-86e4-2837ecc3199c/entry.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/configuration-cache/d5d6d7e3-57b5-4c73-86e4-2837ecc3199c/projectfingerprint.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/configuration-cache/d5d6d7e3-57b5-4c73-86e4-2837ecc3199c/work.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/configuration-cache/e1v1gbvic997c3wtmrz1jqnvi/candidates.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/configuration-cache/e1v1gbvic997c3wtmrz1jqnvi/candidates.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea/.idea.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea/caches/deviceStreaming.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/assetWizardSettings.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/deploymentTargetSelector.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/deploymentTargetSelector.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dictionaries/project.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2025__11__22__23_14_[Changes]/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2025__11__22__23_14_[Changes]1/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2025__11__22__23_14__Changes_.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2025__11__22__23_16_[Default_Changelist]/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2025__11__22__23_16__Default_Changelist_.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/gz/rmbgysz/ahitat/DatabaseHelper.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/gz/rmbgysz/ahitat/DatabaseHelper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/gz/rmbgysz/ahitat/FavoritesAdapter.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/gz/rmbgysz/ahitat/FavoritesAdapter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/app/build.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/release/AhitatAppV135.aab" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/release/AhitatAppV136.aab" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/release/AhitatAppV137.aab" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/assets/devotional2026.sqlite" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/assets/devotional2026.sqlite" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/gz/rmbgysz/ahitat/DailyDevotion.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/gz/rmbgysz/ahitat/DailyDevotion.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/gz/rmbgysz/ahitat/FavoritesActivity.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/gz/rmbgysz/ahitat/FavoritesActivity.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/gz/rmbgysz/ahitat/MainActivity.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/gz/rmbgysz/ahitat/MainActivity.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/res/menu/favorite_app.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/menu/favorite_app.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/reports/configuration-cache/cp8v4gj432oqaxlv49fluc3ud/9qcfiia1ic5vr4wodzcipvlga/configuration-cache-report.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/gz/rmbgysz/ahitat/MainAppActivity.java" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/gz/rmbgysz/ahitat/MainAppActivity.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/res/anim/pulse_animation.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/anim/pulse_animation.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/res/anim/slide_in_right.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/anim/slide_in_right.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/res/anim/slide_out_left.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/anim/slide_out_left.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/res/layout-mdpi/activity_main.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/layout-mdpi/activity_main.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/res/layout-xhdpi/activity_main.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/layout-xhdpi/activity_main.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/res/layout-xxhdpi/activity_main.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/layout-xxhdpi/activity_main.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/res/layout/activity_favorites.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/layout/activity_favorites.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/res/layout/activity_main.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/layout/activity_main.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/res/layout/activity_main_app.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/layout/activity_main_app.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/res/values/strings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/values/strings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/configuration-cache/e1v1gbvic997c3wtmrz1jqnvi/cfxqb2k14zg8sm9bkscwm22mi/configuration-cache-report.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/reports/problems/problems-report.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/reports/problems/problems-report.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -143,78 +129,27 @@
   <component name="ExternalProjectsManager">
     <system id="GRADLE">
       <state>
-        <projects_view />
+        <projects_view>
+          <tree_state>
+            <expand>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="AhitatApp2026floatmenu" type="f1a62948:ProjectNode" />
+              </path>
+            </expand>
+            <select />
+          </tree_state>
+        </projects_view>
       </state>
     </system>
   </component>
-  <component name="FileTemplateManagerImpl">
-    <option name="RECENT_TEMPLATES">
-      <list>
-        <option value="layoutResourceFile" />
-        <option value="resourceFile" />
-        <option value="Class" />
-        <option value="valueResourceFile" />
-      </list>
-    </option>
-  </component>
-  <component name="GenerateSignedApkSettings">
-    <option name="KEY_STORE_PATH" value="C:\Users\Geza\AhitatApp2026\ahitat_private_key.keystore" />
-    <option name="KEY_ALIAS" value="release_key" />
-    <option name="REMEMBER_PASSWORDS" value="true" />
-  </component>
   <component name="Git.Settings">
-    <excluded-from-favorite>
-      <branch-storage>
-        <map>
-          <entry type="LOCAL">
-            <value>
-              <list>
-                <branch-info repo="$PROJECT_DIR$" source="master" />
-              </list>
-            </value>
-          </entry>
-        </map>
-      </branch-storage>
-    </excluded-from-favorite>
-    <favorite-branches>
-      <branch-storage>
-        <map>
-          <entry type="LOCAL">
-            <value>
-              <list>
-                <branch-info repo="$PROJECT_DIR$" source="master_geza" />
-              </list>
-            </value>
-          </entry>
-        </map>
-      </branch-storage>
-    </favorite-branches>
-    <option name="RECENT_BRANCH_BY_REPOSITORY">
-      <map>
-        <entry key="$PROJECT_DIR$" value="master_geza_swipe_paging" />
-      </map>
-    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory">{
-  &quot;lastFilter&quot;: {
-    &quot;state&quot;: &quot;OPEN&quot;,
-    &quot;assignee&quot;: &quot;ggza&quot;
-  }
-}</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/ggza/Ahitat.git&quot;,
-    &quot;accountId&quot;: &quot;407d1dcb-b6a7-4402-ab10-40adbd850176&quot;
-  }
-}</component>
-  <component name="ProblemsViewState">
-    <option name="selectedTabId" value="CurrentFile" />
-  </component>
   <component name="ProjectColorInfo">{
-  &quot;associatedIndex&quot;: 5
+  &quot;associatedIndex&quot;: 0
 }</component>
-  <component name="ProjectId" id="1bLY54A58hb7iOfprDyNTOpZryv" />
+  <component name="ProjectId" id="36DRPYbOElXDpFlucEYvP309QjM" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -222,56 +157,26 @@
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
     &quot;Android App.app.executor&quot;: &quot;Run&quot;,
-    &quot;BundleExportedModule&quot;: &quot;AhitatApp2026sfloatmenu.app&quot;,
-    &quot;ExportBundle.BundlePathForAhitatApp2026.app&quot;: &quot;C:\\Users\\Geza\\AhitatApp2026\\app&quot;,
-    &quot;ExportBundle.BundlePathForAhitatApp2026sfloatmenu.app&quot;: &quot;C:\\Users\\Geza\\AhitatApp2026sfloatmenu\\app&quot;,
-    &quot;ExportBundle.BundlePathForAhitatApp2026swipe.app&quot;: &quot;C:\\Users\\Geza\\AhitatApp2026swipe\\app&quot;,
-    &quot;Gradle.Download Sources.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
     &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
     &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;swipe__paging__float__menu&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/Geza/AhitatApp2026sfloatmenu/app/src/main/res/font&quot;,
-    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;com.android.studio.ml.templates&quot;
-  },
-  &quot;keyToStringList&quot;: {
-    &quot;ExportApk.BuildVariants&quot;: [
-      &quot;release&quot;
-    ]
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Geza/AhitatApp2026floatmenu/app/src/main/res/drawable&quot;
   }
 }</component>
   <component name="RecentsManager">
-    <key name="CreateClassDialog.RecentsKey">
-      <recent name="gz.rmbgysz.ahitat" />
-    </key>
     <key name="CopyFile.RECENT_KEYS">
-      <recent name="C:\Users\Geza\AhitatApp2026sfloatmenu\app\src\main\res\font" />
-    </key>
-    <key name="MoveFile.RECENT_KEYS">
-      <recent name="C:\Users\Geza\AhitatApp2026sfloatmenu\app\src\main\res\anim\" />
-    </key>
-    <key name="ExtractSuperBase.RECENT_KEYS">
-      <recent name="gz.rmbgysz.ahitat" />
+      <recent name="C:\Users\Geza\AhitatApp2026floatmenu\app\src\main\res\drawable" />
     </key>
   </component>
   <component name="RunManager">
-    <configuration default="true" type="AndroidJUnit" factoryName="Android JUnit">
-      <option name="TEST_OBJECT" value="class" />
-      <option name="WORKING_DIRECTORY" value="$MODULE_DIR$" />
-      <method v="2">
-        <option name="Android.Gradle.BeforeRunTask" enabled="true" />
-      </method>
-    </configuration>
     <configuration name="app" type="AndroidRunConfigurationType" factoryName="Android App" activateToolWindowBeforeRun="false">
-      <module name="AhitatApp2026sfloatmenu.app" />
+      <module name="AhitatApp2026floatmenu.app" />
       <option name="ANDROID_RUN_CONFIGURATION_SCHEMA_VERSION" value="1" />
       <option name="DEPLOY" value="true" />
       <option name="DEPLOY_APK_FROM_BUNDLE" value="false" />
@@ -343,270 +248,27 @@
       </method>
     </configuration>
   </component>
-  <component name="SvnConfiguration">
-    <configuration />
-  </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="9353d36f-f02d-4dbf-8bdd-c15d699e91e2" name="Default Changelist" comment="" />
-      <created>1588412655155</created>
+      <changelist id="838629d9-9677-4d0b-8975-63e02c9c8727" name="Changes" comment="" />
+      <created>1764539131775</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1588412655155</updated>
+      <updated>1764539131775</updated>
     </task>
-    <task id="LOCAL-00001" summary="Database version update – ugy nez ki, mukszik">
-      <created>1588581234484</created>
-      <option name="number" value="00001" />
-      <option name="presentableId" value="LOCAL-00001" />
-      <option name="project" value="LOCAL" />
-      <updated>1588581234484</updated>
-    </task>
-    <task id="LOCAL-00002" summary="Database version update – ugy nez ki, mukszik">
-      <created>1588581471979</created>
-      <option name="number" value="00002" />
-      <option name="presentableId" value="LOCAL-00002" />
-      <option name="project" value="LOCAL" />
-      <updated>1588581471979</updated>
-    </task>
-    <task id="LOCAL-00003" summary="Database version update – ugy nez ki, mukszik">
-      <created>1588581652529</created>
-      <option name="number" value="00003" />
-      <option name="presentableId" value="LOCAL-00003" />
-      <option name="project" value="LOCAL" />
-      <updated>1588581652529</updated>
-    </task>
-    <task id="LOCAL-00004" summary="2026-os szöveg. Swipe lapozás.">
-      <option name="closed" value="true" />
-      <created>1763912533309</created>
-      <option name="number" value="00004" />
-      <option name="presentableId" value="LOCAL-00004" />
-      <option name="project" value="LOCAL" />
-      <updated>1763912533309</updated>
-    </task>
-    <task id="LOCAL-00005" summary="2026-os szöveg. Swipe lapozás.">
-      <option name="closed" value="true" />
-      <created>1763912655060</created>
-      <option name="number" value="00005" />
-      <option name="presentableId" value="LOCAL-00005" />
-      <option name="project" value="LOCAL" />
-      <updated>1763912655060</updated>
-    </task>
-    <task id="LOCAL-00006" summary="2026-os szöveg. Swipe lapozás. &#10;2-es verzió.">
-      <option name="closed" value="true" />
-      <created>1763952270497</created>
-      <option name="number" value="00006" />
-      <option name="presentableId" value="LOCAL-00006" />
-      <option name="project" value="LOCAL" />
-      <updated>1763952270497</updated>
-    </task>
-    <task id="LOCAL-00007" summary="2026-os szöveg. Swipe lapozás. &#10;2-es verzió.">
-      <option name="closed" value="true" />
-      <created>1763953811868</created>
-      <option name="number" value="00007" />
-      <option name="presentableId" value="LOCAL-00007" />
-      <option name="project" value="LOCAL" />
-      <updated>1763953811868</updated>
-    </task>
-    <task id="LOCAL-00008" summary="2026-os szöveg. Swipe lapozás. &#10;2-es verzió.">
-      <option name="closed" value="true" />
-      <created>1763954403947</created>
-      <option name="number" value="00008" />
-      <option name="presentableId" value="LOCAL-00008" />
-      <option name="project" value="LOCAL" />
-      <updated>1763954403947</updated>
-    </task>
-    <task id="LOCAL-00009" summary="2026-os szöveg. Swipe lapozás. &#10;2-es verzió.">
-      <option name="closed" value="true" />
-      <created>1764048139930</created>
-      <option name="number" value="00009" />
-      <option name="presentableId" value="LOCAL-00009" />
-      <option name="project" value="LOCAL" />
-      <updated>1764048139930</updated>
-    </task>
-    <task id="LOCAL-00010" summary="2026-os szöveg. Swipe lapozás. &#10;2-es verzió.">
-      <option name="closed" value="true" />
-      <created>1764048857468</created>
-      <option name="number" value="00010" />
-      <option name="presentableId" value="LOCAL-00010" />
-      <option name="project" value="LOCAL" />
-      <updated>1764048857468</updated>
-    </task>
-    <task id="LOCAL-00011" summary="2026-os szöveg. Swipe lapozás. &#10;2-es verzió.">
-      <option name="closed" value="true" />
-      <created>1764076701791</created>
-      <option name="number" value="00011" />
-      <option name="presentableId" value="LOCAL-00011" />
-      <option name="project" value="LOCAL" />
-      <updated>1764076701791</updated>
-    </task>
-    <task id="LOCAL-00012" summary="2026-os szöveg. Swipe lapozás. &#10;2-es verzió.">
-      <option name="closed" value="true" />
-      <created>1764077260464</created>
-      <option name="number" value="00012" />
-      <option name="presentableId" value="LOCAL-00012" />
-      <option name="project" value="LOCAL" />
-      <updated>1764077260464</updated>
-    </task>
-    <task id="LOCAL-00013" summary="2026-os szöveg. Swipe lapozás. &#10;3-as verzió.">
-      <option name="closed" value="true" />
-      <created>1764090216800</created>
-      <option name="number" value="00013" />
-      <option name="presentableId" value="LOCAL-00013" />
-      <option name="project" value="LOCAL" />
-      <updated>1764090216800</updated>
-    </task>
-    <task id="LOCAL-00014" summary="2026-os szöveg. Swipe lapozás. &#10;3-as verzió.">
-      <option name="closed" value="true" />
-      <created>1764090434068</created>
-      <option name="number" value="00014" />
-      <option name="presentableId" value="LOCAL-00014" />
-      <option name="project" value="LOCAL" />
-      <updated>1764090434068</updated>
-    </task>
-    <task id="LOCAL-00015" summary="Optimize startMainApp and add swipe gestures">
-      <option name="closed" value="true" />
-      <created>1764118003338</created>
-      <option name="number" value="00015" />
-      <option name="presentableId" value="LOCAL-00015" />
-      <option name="project" value="LOCAL" />
-      <updated>1764118003338</updated>
-    </task>
-    <task id="LOCAL-00016" summary="Optimize startMainApp and add swipe gestures">
-      <option name="closed" value="true" />
-      <created>1764118025371</created>
-      <option name="number" value="00016" />
-      <option name="presentableId" value="LOCAL-00016" />
-      <option name="project" value="LOCAL" />
-      <updated>1764118025371</updated>
-    </task>
-    <task id="LOCAL-00017" summary="Optimize startMainApp and add swipe gestures">
-      <option name="closed" value="true" />
-      <created>1764119315073</created>
-      <option name="number" value="00017" />
-      <option name="presentableId" value="LOCAL-00017" />
-      <option name="project" value="LOCAL" />
-      <updated>1764119315073</updated>
-    </task>
-    <task id="LOCAL-00018" summary="Optimize startMainApp and add swipe gestures">
-      <option name="closed" value="true" />
-      <created>1764119407670</created>
-      <option name="number" value="00018" />
-      <option name="presentableId" value="LOCAL-00018" />
-      <option name="project" value="LOCAL" />
-      <updated>1764119407670</updated>
-    </task>
-    <task id="LOCAL-00019" summary="Optimize startMainApp and add swipe gestures">
-      <option name="closed" value="true" />
-      <created>1764119776532</created>
-      <option name="number" value="00019" />
-      <option name="presentableId" value="LOCAL-00019" />
-      <option name="project" value="LOCAL" />
-      <updated>1764119776532</updated>
-    </task>
-    <task id="LOCAL-00020" summary="Optimize startMainApp and add swipe gestures">
-      <option name="closed" value="true" />
-      <created>1764138453647</created>
-      <option name="number" value="00020" />
-      <option name="presentableId" value="LOCAL-00020" />
-      <option name="project" value="LOCAL" />
-      <updated>1764138453647</updated>
-    </task>
-    <task id="LOCAL-00021" summary="Optimize startMainApp and add swipe gestures">
-      <option name="closed" value="true" />
-      <created>1764138975464</created>
-      <option name="number" value="00021" />
-      <option name="presentableId" value="LOCAL-00021" />
-      <option name="project" value="LOCAL" />
-      <updated>1764138975464</updated>
-    </task>
-    <task id="LOCAL-00022" summary="Optimize startMainApp and add swipe gestures">
-      <option name="closed" value="true" />
-      <created>1764139252341</created>
-      <option name="number" value="00022" />
-      <option name="presentableId" value="LOCAL-00022" />
-      <option name="project" value="LOCAL" />
-      <updated>1764139252341</updated>
-    </task>
-    <task id="LOCAL-00023" summary="Optimize startMainApp and add swipe gestures">
-      <option name="closed" value="true" />
-      <created>1764139623255</created>
-      <option name="number" value="00023" />
-      <option name="presentableId" value="LOCAL-00023" />
-      <option name="project" value="LOCAL" />
-      <updated>1764139623255</updated>
-    </task>
-    <task id="LOCAL-00024" summary="Optimize startMainApp and add swipe gestures&#10;Float menu implemented.">
-      <option name="closed" value="true" />
-      <created>1764141790529</created>
-      <option name="number" value="00024" />
-      <option name="presentableId" value="LOCAL-00024" />
-      <option name="project" value="LOCAL" />
-      <updated>1764141790529</updated>
-    </task>
-    <task id="LOCAL-00025" summary="Optimize startMainApp and add swipe gestures&#10;Float menu implemented.">
-      <option name="closed" value="true" />
-      <created>1764142035042</created>
-      <option name="number" value="00025" />
-      <option name="presentableId" value="LOCAL-00025" />
-      <option name="project" value="LOCAL" />
-      <updated>1764142035042</updated>
-    </task>
-    <task id="LOCAL-00026" summary="Dataase optimized. Fab menu implemented.">
-      <option name="closed" value="true" />
-      <created>1764313497119</created>
-      <option name="number" value="00026" />
-      <option name="presentableId" value="LOCAL-00026" />
-      <option name="project" value="LOCAL" />
-      <updated>1764313497119</updated>
-    </task>
-    <option name="localTasksCounter" value="27" />
     <servers />
-  </component>
-  <component name="Vcs.Log.Tabs.Properties">
-    <option name="TAB_STATES">
-      <map>
-        <entry key="MAIN">
-          <value>
-            <State>
-              <option name="FILTERS">
-                <map>
-                  <entry key="branch">
-                    <value>
-                      <list>
-                        <option value="swipe_paging_float_menu" />
-                      </list>
-                    </value>
-                  </entry>
-                </map>
-              </option>
-            </State>
-          </value>
-        </entry>
-      </map>
-    </option>
-  </component>
-  <component name="VcsManagerConfiguration">
-    <MESSAGE value="Database version update proba" />
-    <MESSAGE value="Database version update – ugy nez ki, mukszik" />
-    <MESSAGE value="2026-os szöveg. Swipe lapozás." />
-    <MESSAGE value="2026-os szöveg. Swipe lapozás. &#10;2-es verzió." />
-    <MESSAGE value="2026-os szöveg. Swipe lapozás. &#10;3-as verzió." />
-    <MESSAGE value="Optimize startMainApp and add swipe gestures" />
-    <MESSAGE value="Optimize startMainApp and add swipe gestures&#10;Float menu implemented." />
-    <MESSAGE value="Dataase optimized. Fab menu implemented." />
-    <option name="LAST_COMMIT_MESSAGE" value="Dataase optimized. Fab menu implemented." />
   </component>
   <component name="play_dynamic_filters_status">
     <option name="appIdToCheckInfo">
       <map>
         <entry key="gz.rmbgysz.ahitat">
           <value>
-            <CheckInfo lastCheckTimestamp="1764294233986" />
+            <CheckInfo lastCheckTimestamp="1764539420198" />
           </value>
         </entry>
         <entry key="gz.rmbgysz.ahitat.test">
           <value>
-            <CheckInfo lastCheckTimestamp="1764294233986" />
+            <CheckInfo lastCheckTimestamp="1764539420198" />
           </value>
         </entry>
       </map>

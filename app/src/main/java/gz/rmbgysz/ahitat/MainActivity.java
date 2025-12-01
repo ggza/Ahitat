@@ -3,19 +3,26 @@ package gz.rmbgysz.ahitat;
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
+import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import android.os.Bundle;
 import androidx.appcompat.app.AppCompatDelegate;
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.TextView;
-
 public class MainActivity extends AppCompatActivity {
+
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private final Runnable slideOutRunnable = () -> startMainApp(null);
 
     @SuppressLint("ClickableViewAccessibility")
     @Override
@@ -25,27 +32,30 @@ public class MainActivity extends AppCompatActivity {
         AppCompatDelegate.setCompatVectorFromResourcesEnabled(true);
         setContentView(R.layout.activity_main);
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
+
+        ImageView startButton = findViewById(R.id.start_button);
+//        if (startButton != null) {
+//            Animation pulse = AnimationUtils.loadAnimation(this, R.anim.pulse_animation);
+//            startButton.startAnimation(pulse);
+//        }
+
         TextView textYear = findViewById(R.id.textYear);
         if (textYear != null) { // 2. Get the actual system year dynamically
             int currentYear = java.util.Calendar.getInstance().get(java.util.Calendar.YEAR);
             // 3. Set the TextView text to the current year (overriding the XML value)
-            textYear.setText(String.valueOf(currentYear));
-        }
-        // ... existing year code ...
-        if (textYear != null) {
-            int currentYear = java.util.Calendar.getInstance().get(java.util.Calendar.YEAR);
-            textYear.setText(String.valueOf(currentYear));
-        }// --- Pulse Animation for Start Button ---
-        View startButton = findViewById(R.id.start_button); // Ensure this ID matches your XML
-        if (startButton != null) {
-            android.view.animation.Animation pulse = android.view.animation.AnimationUtils.loadAnimation(this, R.anim.pulse_animation);
-            startButton.startAnimation(pulse);
+            textYear.setText("\u00A9 " + currentYear);
         }
 
         GestureDetector gestureDetector = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
             @Override
             public boolean onDown(@NonNull MotionEvent e) {
                 return true; // Required to detect flings!
+            }
+
+            @Override
+            public boolean onSingleTapUp(@NonNull MotionEvent e) {
+                startMainApp(null);
+                return true;
             }
 
             @Override
@@ -85,24 +95,29 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        // Restart the pulse animation when returning to this screen
-        View startButton = findViewById(R.id.start_button);
-        if (startButton != null) {
-            android.view.animation.Animation pulse = android.view.animation.AnimationUtils.loadAnimation(this, R.anim.pulse_animation);
-            startButton.startAnimation(pulse);
-        }
+        // Start/Restart the timer when the activity becomes visible
+        handler.postDelayed(slideOutRunnable, 5000);
     }
 
+    @Override
+    protected void onPause() {
+        super.onPause();
+        // Stop the timer if the activity is no longer in the foreground
+        handler.removeCallbacks(slideOutRunnable);
+    }
 
     @Override
     public void onDestroy() {
+        handler.removeCallbacks(slideOutRunnable);
         DatabaseHelper.getInstance(this).closeDB();
         super.onDestroy();
     }
 
     public void startMainApp(View view) {
+        handler.removeCallbacks(slideOutRunnable);
         DatabaseHelper.getInstance(this).init();
         Intent intent = new Intent(this, MainAppActivity.class);
         startActivity(intent);
+        overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
     }
 }

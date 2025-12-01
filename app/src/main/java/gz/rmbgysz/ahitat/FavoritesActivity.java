@@ -13,7 +13,6 @@ import java.text.ParseException;
 
 public class FavoritesActivity extends AppCompatActivity implements UpdateFavoritesInterface {
 
-    private int selectedForDeleteCount = 0;
     private ListView listView;
     private FavoritesAdapter adapter;
     private FloatingActionButton fabDelete;
@@ -89,7 +88,6 @@ public class FavoritesActivity extends AppCompatActivity implements UpdateFavori
     }
 
     public void updateMenu(int count) {
-        this.selectedForDeleteCount = count;
         if (fabDelete != null) {
             if (count > 0) {
                 fabDelete.show();

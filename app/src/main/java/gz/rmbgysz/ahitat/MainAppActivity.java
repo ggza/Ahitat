@@ -182,7 +182,7 @@ public class MainAppActivity extends AppCompatActivity
         // Show a tooltip hint for swiping (using Snackbar)
         View parentLayout = findViewById(R.id.content_main_app);
         if (parentLayout != null) {
-            Snackbar snackbar = Snackbar.make(parentLayout, "Húzd el jobbra vagy balra a lapozáshoz!", Snackbar.LENGTH_INDEFINITE);
+            Snackbar snackbar = Snackbar.make(parentLayout, "Húzd el jobbra vagy balra a lapozáshoz!", Snackbar.LENGTH_SHORT);
             snackbar.addCallback(new com.google.android.material.snackbar.Snackbar.Callback() {
                 // This MUST match the android:layout_marginBottom="110dp" in your XML
                 final int ORIGINAL_BOTTOM_MARGIN_DP = 55;

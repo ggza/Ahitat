@@ -36,18 +36,6 @@
             app:srcCompat="@drawable/ahitat_borito_2017a"
             android:contentDescription="@string/description" />
 
-        <TextView
-            android:id="@+id/textYear"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="bottom|center_horizontal"
-            android:layout_marginBottom="10dp"
-            android:elevation="10dp"
-            android:fontFamily="@font/merriweather_regular"
-            android:text="@string/app_year"
-            android:textColor="@android:color/white"
-            android:textSize="40sp"
-            tools:text="2026" />
     </FrameLayout>
 
     <FrameLayout
@@ -62,13 +50,40 @@
             android:layout_gravity="center"
             android:onClick="startMainApp"
             android:contentDescription="@string/appstart_olvasas"
-            app:srcCompat="@drawable/ic_arrow_forward_white_24dp"
+            app:srcCompat="@drawable/szov_logo_feher"
             app:backgroundTint="@color/colorPrimary"
-            app:tint="@android:color/white"
             app:fabCustomSize="70dp"
-            app:maxImageSize="26dp"
-            app:fabSize="normal"
+            app:maxImageSize="50dp"
+            app:tint="@null"
             tools:ignore="UsingOnClickInXml" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:fontFamily="@font/merriweather_regular"
+                android:text="@string/organization_title"
+                android:textColor="@color/colorPrimary"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/textYear"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:elevation="10dp"
+                android:fontFamily="@font/merriweather_regular"
+                android:text="@string/copyright_year"
+                android:textColor="@color/colorPrimary"
+                android:textSize="14sp"
+                tools:text="\u00A9 2026" />
+        </LinearLayout>
 
     </FrameLayout>
 

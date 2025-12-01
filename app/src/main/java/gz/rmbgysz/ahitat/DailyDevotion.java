@@ -59,35 +59,27 @@ public class DailyDevotion {
     public String getAmTitle() {
         return changeLineBreak(amTitle);
     }
-
     public String getAmVerse() {
         return changeLineBreak(amVerse);
     }
-
     public String getAmDailyDevotion() {
         return changeLineBreak(amDailyDevotion);
     }
-
     public String getAmDailyDevotionAuthor() {
         return changeLineBreak(amDailyDevotionAuthor);
     }
-
     public String getPmTitle() {
         return changeLineBreak(pmTitle);
     }
-
     public String getPmVerse() {
         return changeLineBreak(pmVerse);
     }
-
     public String getPmDailyDevotion() {
         return changeLineBreak(pmDailyDevotion);
     }
-
     public String getPmDailyDevotionAuthor() {
         return changeLineBreak(pmDailyDevotionAuthor);
     }
-
     public String getBibleLecture() {
         return changeLineBreak(bibleLecture);
     }
