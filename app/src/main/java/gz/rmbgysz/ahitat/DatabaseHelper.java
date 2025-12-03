@@ -5,6 +5,7 @@ http://stackoverflow.com/questions/513084/ship-an-application-with-a-database
 https://blog.reigndesign.com/blog/using-your-own-sqlite-database-in-android-applications/
 * */
 
+import android.annotation.SuppressLint;
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
@@ -50,6 +51,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private final Context myContext;
 
     //for singleton instance
+    @SuppressLint("StaticFieldLeak")
     private static volatile DatabaseHelper instance = null;
 
     private DatabaseHelper(Context context) {
