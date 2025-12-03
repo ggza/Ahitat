@@ -68,7 +68,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         instance.checkAndForceUpgrade();
                         instance.createDataBase();
                     } catch (IOException e) {
-                        e.printStackTrace();
+                        Log.e(TAG, "Error initializing database", e);
                         // Removed throw Error to prevent crash.
                     }
                 }
@@ -86,21 +86,11 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         File dbFile = myContext.getDatabasePath(DB_NAME);
         if (dbFile.exists()) {
             int version = -1;
-            SQLiteDatabase db = null;
-            try {
-                db = SQLiteDatabase.openDatabase(dbFile.getPath(), null, SQLiteDatabase.OPEN_READONLY);
+            try (SQLiteDatabase db = SQLiteDatabase.openDatabase(dbFile.getPath(), null, SQLiteDatabase.OPEN_READONLY)) {
                 version = db.getVersion();
             } catch (Exception e) {
-                e.printStackTrace();
+                Log.e(TAG, "Error checking database version", e);
                 // If we can't open it, it might be corrupted.
-            } finally {
-                if (db != null) {
-                    try {
-                        db.close();
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                    }
-                }
             }
 
             if (version < DATABASE_VERSION) {
@@ -121,7 +111,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             try {
                 copyDataBase();
             } catch (IOException e) {
-                e.printStackTrace();
+                Log.e(TAG, "Error copying database", e);
             }
         }
     }
@@ -143,7 +133,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             try {
                 copyDataBase();
             } catch (IOException e) {
-                 e.printStackTrace();
+                 Log.e(TAG, "Error copying database", e);
             }
         }
     }
@@ -228,7 +218,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                     res.getString(res.getColumnIndexOrThrow(AHITATOK_COLUMN_IMAORA)));
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.e(TAG, "Error querying daily devotion", e);
         } finally {
             if (res != null) {
                 res.close();
@@ -258,7 +248,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 } while (res.moveToNext());
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.e(TAG, "Error querying favorites", e);
         } finally {
              if (res != null) {
                 res.close();
@@ -274,7 +264,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                     KEDVENCEK_COLUMN_DATE + "=? ", new String[]{datum});
             return count > 0;
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.e(TAG, "Error checking favorite", e);
             return false;
         }
     }
@@ -284,7 +274,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             SQLiteDatabase db = this.getWritableDatabase();
             db.delete(KEDVENCEK_TABLE_NAME, KEDVENCEK_COLUMN_DATE + "=? ", new String[]{datum});
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.e(TAG, "Error deleting favorite", e);
         }
     }
 
@@ -305,7 +295,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             }
             db.setTransactionSuccessful();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.e(TAG, "Error inserting favorite", e);
             success = false;
         } finally {
             db.endTransaction();
@@ -330,7 +320,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             }
             db.setTransactionSuccessful();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.e(TAG, "Error deleting favorites", e);
         } finally {
             db.endTransaction();
         }
