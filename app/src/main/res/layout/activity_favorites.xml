@@ -58,6 +58,7 @@
         android:layout_height="match_parent"
         android:layout_marginTop="80dp"
         android:orientation="vertical"
+        android:gravity="center"
         tools:ignore="UselessParent">
 
             <ListView

@@ -258,6 +258,7 @@ public class MainAppActivity extends AppCompatActivity
     }
 
     private void refreshTextViews(DailyDevotion devItem) {
+        updateFavoritesIcon();
         if (devItem == null) {
             fillTextViewsWithEmptyText();
             Toast.makeText(this, getString(R.string.notfounddailydevotion) + " (" +
@@ -473,12 +474,18 @@ public class MainAppActivity extends AppCompatActivity
 
     private void addToFavorites() {
         String dateString = DateManager.getInstance().getDateString();
-
         // Check if there is valid content for the current date
         if (DatabaseHelper.getInstance(this).getDailyDevotionByDate(dateString) != null) {
 
-            // Attempt to insert into favorites
-            boolean inserted = DatabaseHelper.getInstance(this).insertFavoriteIfNotExist(dateString);
+            boolean isFavorite = DatabaseHelper.getInstance(this).isFavorite(dateString);
+            boolean inserted;
+
+            if (isFavorite) {
+                DatabaseHelper.getInstance(this).deleteFavorite(dateString);
+                inserted = false;
+            } else {
+                inserted = DatabaseHelper.getInstance(this).insertFavoriteIfNotExist(dateString);
+            }
 
             // Create a custom layout for the Toast
             android.widget.LinearLayout toastLayout = new android.widget.LinearLayout(this);
@@ -509,7 +516,7 @@ public class MainAppActivity extends AppCompatActivity
             if (inserted) {
                 textView.setText("Kedvencekhez hozzáadva:\n" + DateManager.getInstance().getFormattedDateWithDayName(this));
             } else {
-                textView.setText("Már szerepel a kedvencekben.");
+                textView.setText("Eltávolítva a kedvencek közül.");
             }
             toastLayout.addView(textView);
 
@@ -519,6 +526,21 @@ public class MainAppActivity extends AppCompatActivity
             toast.setDuration(android.widget.Toast.LENGTH_SHORT);
             toast.setView(toastLayout);
             toast.show();
+
+            updateFavoritesIcon();
+        }
+    }
+
+    private void updateFavoritesIcon() {
+        String dateString = DateManager.getInstance().getDateString();
+        boolean isFavorite = DatabaseHelper.getInstance(this).isFavorite(dateString);
+        com.getbase.floatingactionbutton.FloatingActionButton fabStandalone = findViewById(R.id.fab_add_to_favorites_standalone);
+        if (fabStandalone != null) {
+            if (isFavorite) {
+                fabStandalone.setIcon(R.drawable.ic_heart_filled_white);
+            } else {
+                fabStandalone.setIcon(R.drawable.ic_heart_linear_white);
+            }
         }
     }
 

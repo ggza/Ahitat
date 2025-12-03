@@ -14,11 +14,10 @@ import android.database.sqlite.SQLiteOpenHelper;
 import android.util.Log;
 
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 
 /**
@@ -28,7 +27,7 @@ import java.util.ArrayList;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
 
-    private static final String DB_NAME = "devotional2026.sqlite";
+    private static final String DB_NAME = "devotional2026a.sqlite";
     private static final String AHITATOK_TABLE_NAME = "ahitatok";
     private static final String AHITATOK_COLUMN_ID = "id";
     private static final String AHITATOK_COLUMN_DATE = "datum";
@@ -46,7 +45,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String KEDVENCEK_COLUMN_DATE = "datum";
 
     private static final String TAG = "AhitatokDatabaseHelper";
-    private static final int DATABASE_VERSION = 2;
+    private static final int DATABASE_VERSION = 22;
 
     private final Context myContext;
 
@@ -64,15 +63,49 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 if (instance == null) {
                     instance = new DatabaseHelper(context.getApplicationContext());
                     try {
+                        instance.checkAndForceUpgrade();
                         instance.createDataBase();
                     } catch (IOException e) {
                         e.printStackTrace();
-                        throw new Error("Unable to create database");
+                        // Removed throw Error to prevent crash.
                     }
                 }
             }
         }
         return instance;
+    }
+
+    /**
+     * Checks if the database file exists and if its version is older than the current DATABASE_VERSION.
+     * If so, it deletes the file to force a fresh copy from assets in createDataBase().
+     * This avoids issues with onUpgrade failing to copy over an open database connection.
+     */
+    private void checkAndForceUpgrade() {
+        File dbFile = myContext.getDatabasePath(DB_NAME);
+        if (dbFile.exists()) {
+            int version = -1;
+            SQLiteDatabase db = null;
+            try {
+                db = SQLiteDatabase.openDatabase(dbFile.getPath(), null, SQLiteDatabase.OPEN_READONLY);
+                version = db.getVersion();
+            } catch (Exception e) {
+                e.printStackTrace();
+                // If we can't open it, it might be corrupted.
+            } finally {
+                if (db != null) {
+                    try {
+                        db.close();
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                }
+            }
+
+            if (version < DATABASE_VERSION) {
+                boolean deleted = dbFile.delete();
+                Log.d(TAG, "Old database version found (" + version + "). Deleted to force update: " + deleted);
+            }
+        }
     }
 
     @Override
@@ -108,7 +141,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             try {
                 copyDataBase();
             } catch (IOException e) {
-                throw new Error("Error copying database");
+                 e.printStackTrace();
             }
         }
     }
@@ -135,7 +168,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         String outFileName = myContext.getDatabasePath(DB_NAME).getPath();
 
         //Open the empty db as the output stream
-        OutputStream myOutput = Files.newOutputStream(Paths.get(outFileName));
+        OutputStream myOutput = new FileOutputStream(outFileName);
 
         //transfer bytes from the inputfile to the outputfile
         byte[] buffer = new byte[1024];
@@ -232,6 +265,27 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return array_list;
     }
 
+    public boolean isFavorite(String datum) {
+        try {
+            SQLiteDatabase db = this.getReadableDatabase();
+            long count = DatabaseUtils.queryNumEntries(db, KEDVENCEK_TABLE_NAME,
+                    KEDVENCEK_COLUMN_DATE + "=? ", new String[]{datum});
+            return count > 0;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public void deleteFavorite(String datum) {
+        try {
+            SQLiteDatabase db = this.getWritableDatabase();
+            db.delete(KEDVENCEK_TABLE_NAME, KEDVENCEK_COLUMN_DATE + "=? ", new String[]{datum});
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     public boolean insertFavoriteIfNotExist (String datum){
         SQLiteDatabase db = this.getWritableDatabase();
         boolean success = false;
@@ -263,7 +317,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
      */
     public void deleteFavorites(ArrayList<String> dates) {
         if (dates == null || dates.isEmpty()) return;
-        
+
         SQLiteDatabase db = this.getWritableDatabase();
         db.beginTransaction();
         try {
