@@ -46,9 +46,10 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String KEDVENCEK_COLUMN_DATE = "datum";
 
     private static final String TAG = "AhitatokDatabaseHelper";
-    private static final int DATABASE_VERSION = 22;
+    private static final int DATABASE_VERSION = 25;
 
     private final Context myContext;
+    private ArrayList<String> preservedFavorites = null;
 
     //for singleton instance
     @SuppressLint("StaticFieldLeak")
@@ -88,6 +89,18 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             int version = -1;
             try (SQLiteDatabase db = SQLiteDatabase.openDatabase(dbFile.getPath(), null, SQLiteDatabase.OPEN_READONLY)) {
                 version = db.getVersion();
+                if (version < DATABASE_VERSION) {
+                    try {
+                        Cursor cursor = db.query(KEDVENCEK_TABLE_NAME, new String[]{KEDVENCEK_COLUMN_DATE}, null, null, null, null, null);
+                        preservedFavorites = new ArrayList<>();
+                        while (cursor.moveToNext()) {
+                            preservedFavorites.add(cursor.getString(0));
+                        }
+                        cursor.close();
+                    } catch (Exception e) {
+                        Log.e(TAG, "Error saving favorites before upgrade", e);
+                    }
+                }
             } catch (Exception e) {
                 Log.e(TAG, "Error checking database version", e);
                 // If we can't open it, it might be corrupted.
@@ -132,6 +145,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             this.close(); // Close the empty db helper created
             try {
                 copyDataBase();
+                restoreFavorites();
             } catch (IOException e) {
                  Log.e(TAG, "Error copying database", e);
             }
@@ -173,6 +187,27 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         myOutput.flush();
         myOutput.close();
         myInput.close();
+    }
+
+    private void restoreFavorites() {
+        if (preservedFavorites != null && !preservedFavorites.isEmpty()) {
+            SQLiteDatabase db = this.getWritableDatabase();
+            db.beginTransaction();
+            try {
+                ContentValues cv = new ContentValues();
+                for (String date : preservedFavorites) {
+                    cv.put(KEDVENCEK_COLUMN_DATE, date);
+                    db.insert(KEDVENCEK_TABLE_NAME, null, cv);
+                }
+                db.setTransactionSuccessful();
+                Log.d(TAG, "Restored " + preservedFavorites.size() + " favorites.");
+            } catch (Exception e) {
+                Log.e(TAG, "Error restoring favorites", e);
+            } finally {
+                db.endTransaction();
+            }
+            preservedFavorites = null;
+        }
     }
 
     //https://stackoverflow.com/questions/50476782/android-p-sqlite-no-such-table-error-after-copying-database-from-assets
@@ -226,8 +261,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         }
         return returnValue;
     }
-
-
+    
     public ArrayList<Favorite> getAllFavoritesWithTitles() {
         ArrayList<Favorite> array_list = new ArrayList<>();
         SQLiteDatabase db = this.getReadableDatabase();
@@ -332,4 +366,26 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public void init() {
 
     }
+
+    public String getAudioUrlForDateAM(String date) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        String audioUrlAM = "";
+        try (Cursor cursor = db.query(AHITATOK_TABLE_NAME, new String[]{"hangde"}, AHITATOK_COLUMN_DATE + "=?",
+                new String[]{date}, null, null, null, "1")) {
+
+            if (cursor.moveToFirst()) {
+                // Using getColumnIndex is safer in case column order changes
+                int hangdeColumnIndex = cursor.getColumnIndex("hangde");
+                if (hangdeColumnIndex != -1) {
+                    audioUrlAM = cursor.getString(hangdeColumnIndex);
+                }
+            }
+        } catch (Exception e) {
+            // Log the error properly instead of just printing the stack trace
+            Log.e(TAG, "Error getting audio URL for date: " + date, e);
+        }
+        // It's good practice not to close the db here, as the helper manages its lifecycle.
+        return audioUrlAM;
+    }
+
 }

@@ -1,6 +1,7 @@
 package gz.rmbgysz.ahitat;
 
 import android.content.Context;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -16,6 +17,7 @@ import java.util.ArrayList;
 
 public class FavoritesAdapter extends BaseAdapter{
 
+    private static final String TAG = "FavoritesAdapter";
     private final Context mContext;
     private final UpdateFavoritesInterface listener;
     private final LayoutInflater mInflater;
@@ -69,7 +71,7 @@ public class FavoritesAdapter extends BaseAdapter{
                 listener.updateMenu(mSelectedForDelete.size());
             }
             catch (ClassCastException exception) {
-                exception.printStackTrace();
+                Log.e(TAG, "Listener must implement UpdateFavoritesInterface", exception);
             }
 
         });

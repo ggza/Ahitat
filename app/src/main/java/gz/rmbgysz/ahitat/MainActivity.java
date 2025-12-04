@@ -96,7 +96,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         // Start/Restart the timer when the activity becomes visible
-        handler.postDelayed(slideOutRunnable, 5000);
+        handler.postDelayed(slideOutRunnable, 2000);
     }
 
     @Override

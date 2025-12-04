@@ -1,5 +1,6 @@
 package gz.rmbgysz.ahitat;
 
+import android.annotation.SuppressLint;
 import android.app.DatePickerDialog;
 import android.app.Dialog;
 import android.content.ActivityNotFoundException;
@@ -34,6 +35,12 @@ import java.text.ParseException;
 import java.util.Locale;
 
 import androidx.activity.EdgeToEdge;
+import android.media.AudioManager;
+import android.media.MediaPlayer;
+import android.widget.Button;
+
+import java.io.IOException;
+
 
 
 public class MainAppActivity extends AppCompatActivity
@@ -59,6 +66,12 @@ public class MainAppActivity extends AppCompatActivity
     public static final int AM_DAILYDEVOTION = 0;
     public static final int PM_DAILYDEVOTION = 1;
 
+    // creating a variable for
+    // button and media player
+    // private Button playBtn, pauseBtn; // Remove this
+    private Button playPauseBtnAM; // Add this
+    MediaPlayer mediaPlayer;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -68,7 +81,7 @@ public class MainAppActivity extends AppCompatActivity
 
         setContentView(R.layout.activity_main_app); // Vagy ami a layoutod neve
 
-               initSwipeNavigation();
+        initSwipeNavigation();
 
         // 2. Ha szabályozni akarod, hogy az ikonok sötétek vagy világosak legyenek
         // (A setStatusBarColor helyett ezt használd)
@@ -163,7 +176,7 @@ public class MainAppActivity extends AppCompatActivity
         pmDailyDevotion.setTypeface(Typeface.createFromAsset(getAssets(), m_REGULAR));
         pmDailyDevotionAuthor.setTypeface(Typeface.createFromAsset(getAssets(), m_ITALIC));
 
-        Toolbar toolbar = findViewById(R.id.toolbar);
+        @SuppressLint("CutPasteId") Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
         // Assuming you have already set up the toolbar like: setSupportActionBar(toolbar);
@@ -192,12 +205,9 @@ public class MainAppActivity extends AppCompatActivity
                     super.onShown(sb);
                     // Find the parent LinearLayout container of the FAB menu
                     View fabMenu = findViewById(R.id.fab_menu);
-                    if (fabMenu != null && fabMenu.getParent() instanceof View) {
-                        View container = (View) fabMenu.getParent();
+                    if (fabMenu != null && fabMenu.getParent() instanceof View container) {
 
-                        if (container.getLayoutParams() instanceof android.view.ViewGroup.MarginLayoutParams) {
-                            android.view.ViewGroup.MarginLayoutParams params =
-                                    (android.view.ViewGroup.MarginLayoutParams) container.getLayoutParams();
+                        if (container.getLayoutParams() instanceof android.view.ViewGroup.MarginLayoutParams params) {
 
                             // Move UP: Original Margin + Snackbar Height
                             int originalPx = (int) (ORIGINAL_BOTTOM_MARGIN_DP * getResources().getDisplayMetrics().density);
@@ -212,12 +222,9 @@ public class MainAppActivity extends AppCompatActivity
                     super.onDismissed(sb, event);
                     // Find the parent LinearLayout container again
                     View fabMenu = findViewById(R.id.fab_menu);
-                    if (fabMenu != null && fabMenu.getParent() instanceof View) {
-                        View container = (View) fabMenu.getParent();
+                    if (fabMenu != null && fabMenu.getParent() instanceof View container) {
 
-                        if (container.getLayoutParams() instanceof android.view.ViewGroup.MarginLayoutParams) {
-                            android.view.ViewGroup.MarginLayoutParams params =
-                                    (android.view.ViewGroup.MarginLayoutParams) container.getLayoutParams();
+                        if (container.getLayoutParams() instanceof android.view.ViewGroup.MarginLayoutParams params) {
 
                             // Move DOWN: Reset exactly to the XML value (110dp)
                             params.bottomMargin = (int) (ORIGINAL_BOTTOM_MARGIN_DP * getResources().getDisplayMetrics().density);
@@ -250,6 +257,76 @@ public class MainAppActivity extends AppCompatActivity
             }
         });
 
+        // initializing our buttons
+        playPauseBtnAM = findViewById(R.id.idBtnPlayPauseAM);
+
+        playPauseBtnAM.setOnClickListener(v -> {
+            // CHECK: Is the media player currently playing?
+            if (mediaPlayer != null && mediaPlayer.isPlaying()) {
+                // If yes, PAUSE it
+                pauseAudio();
+            } else {
+                // If no, PLAY (or RESUME) it
+                String currentDate = DateManager.getInstance().getDateString();
+                String audioUrl = DatabaseHelper.getInstance(MainAppActivity.this).getAudioUrlForDateAM(currentDate);
+
+                if (audioUrl != null && !audioUrl.isEmpty()) {
+                    // Check if we need to stop an old player (if date changed)
+                    // For simple toggle, just calling playAudio handles the resume logic we wrote earlier
+                    playAudio(audioUrl);
+                } else {
+                    Toast.makeText(MainAppActivity.this, "Nincs elérhető hanganyag ehhez a naphoz.", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+    }
+
+    private void playAudio(String audioUrl) {
+        if (mediaPlayer == null) {
+            mediaPlayer = new MediaPlayer();
+            mediaPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
+            try {
+                mediaPlayer.setDataSource(audioUrl);
+                mediaPlayer.prepareAsync();
+                Toast.makeText(MainAppActivity.this, "Hanganyag betöltése...", Toast.LENGTH_SHORT).show();
+            } catch (IOException e) {
+                // 1. Log the error properly for debugging
+                android.util.Log.e("MainAppActivity", "Error setting data source for MediaPlayer", e);
+
+                // 2. Inform the user about the error
+                Toast.makeText(this, "Hiba a hanganyag betöltésekor.", Toast.LENGTH_SHORT).show();
+
+                // 3. Reset the media player state to allow retrying
+                mediaPlayer.release();
+                mediaPlayer = null;
+                return;
+            }
+
+            mediaPlayer.setOnPreparedListener(mp -> {
+                mp.start();
+                // CHANGE ICON TO PAUSE
+                playPauseBtnAM.setCompoundDrawablesWithIntrinsicBounds(0, R.drawable.ic_pause, 0, 0);
+                Toast.makeText(MainAppActivity.this, "Hanganyag lejátszása...", Toast.LENGTH_SHORT).show();
+            });
+
+            // IMPORTANT: When audio finishes, reset icon to Play
+            mediaPlayer.setOnCompletionListener(mp -> playPauseBtnAM.setCompoundDrawablesWithIntrinsicBounds(0, R.drawable.ic_play, 0, 0));
+
+        } else if (!mediaPlayer.isPlaying()) {
+            mediaPlayer.start();
+            // CHANGE ICON TO PAUSE
+            playPauseBtnAM.setCompoundDrawablesWithIntrinsicBounds(0, R.drawable.ic_pause, 0, 0);
+            Toast.makeText(MainAppActivity.this, "Lejátszás folytatása...", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void pauseAudio() {
+        if (mediaPlayer != null && mediaPlayer.isPlaying()) {
+            mediaPlayer.pause();
+            // CHANGE ICON TO PLAY
+            playPauseBtnAM.setCompoundDrawablesWithIntrinsicBounds(0, R.drawable.ic_play, 0, 0);
+            Toast.makeText(this, "Hanganyag szüneteltetve", Toast.LENGTH_SHORT).show();
+        }
     }
 
     public void refreshActivity() {
@@ -409,7 +486,12 @@ public class MainAppActivity extends AppCompatActivity
                 try {
                     bundle = getBundleForDatePicker();
                 } catch (ParseException e) {
-                    e.printStackTrace();
+                    // REPLACED: e.printStackTrace();
+                    // Log the error with a tag for easier debugging
+                    android.util.Log.e("MainAppActivity", "Error parsing date for DatePicker", e);
+
+                    // Inform the user that something went wrong
+                    Toast.makeText(MainAppActivity.this, "Hiba a dátumválasztó megnyitásakor.", Toast.LENGTH_SHORT).show();
                 }
 
                 if (bundle != null) {
@@ -626,7 +708,7 @@ public class MainAppActivity extends AppCompatActivity
                         }
                     }
                 } catch (Exception exception) {
-                    exception.printStackTrace();
+                    android.util.Log.e("MainAppActivity", "Error processing swipe gesture", exception);
                 }
                 return false;
             }
@@ -793,5 +875,13 @@ public class MainAppActivity extends AppCompatActivity
         }
     }
 
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (mediaPlayer != null) {
+            mediaPlayer.release();
+            mediaPlayer = null;
+        }
+    }
 
 }
