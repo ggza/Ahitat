@@ -5,7 +5,7 @@
     android:id="@+id/content_main_app"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:paddingBottom="@dimen/activity_vertical_margin"
+    android:paddingBottom="60dp"
     app:layout_behavior="@string/appbar_scrolling_view_behavior"
     tools:context="gz.rmbgysz.ahitat.MainAppActivity"
     tools:showIn="@layout/app_bar_main_app">
@@ -48,47 +48,38 @@
                 android:textColor="#000000"
                 android:textSize="16sp" />
 
-            <TextView
-                android:id="@+id/amTitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:layout_marginBottom="5dp"
-                android:text="@string/amtitle"
-                android:textColor="#000000"
-                android:textSize="18sp" />
-
+            <!-- Container for Title and Play Button on the same line -->
             <LinearLayout
-                style="?android:attr/buttonBarStyle"
+                android:id="@+id/am_title_container"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center"
+                android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:background="#E5E5E5"
-                android:paddingTop="0dp"
-                android:paddingBottom="0dp"
-                android:layout_marginTop="5dp">
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="5dp">
 
-                <!-- New Label -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/hallgasd_meg1"
-                    android:textColor="#000000"
-                    android:textSize="18sp"
-                    android:fontFamily="@font/merriweather_italic"
-                    android:layout_marginEnd="10dp"/>
-
+                <!-- Play/Pause Button -->
                 <Button
                     android:id="@+id/idBtnPlayPauseAM"
                     style="@style/Widget.AppCompat.Button.Borderless"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:padding="0dp"
-                    android:backgroundTint="@color/colorAccent"
-                    android:drawableTop="@drawable/ic_play"
-                    android:drawableTint="@color/colorAccent"
-                    android:contentDescription="@string/play_audio_file" />
+                    android:layout_marginEnd="8dp"
+                    android:contentDescription="@string/play_audio_file_am"
+                    android:drawableTop="@drawable/play_circle"
+                    android:drawableTint="@color/quarter_black"
+                    android:padding="0dp" />
+
+                <!-- Title: Takes up available space -->
+                <TextView
+                    android:id="@+id/amTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:lineSpacingMultiplier="1.2"
+                    android:text="@string/amtitle"
+                    android:textColor="#000000"
+                    android:textSize="18sp" />
 
             </LinearLayout>
 
@@ -168,15 +159,40 @@
                 android:textColor="#000000"
                 android:textSize="16sp" />
 
-            <TextView
-                android:id="@+id/pmTitle"
+            <!-- Container for Title and Play Button on the same line -->
+            <LinearLayout
+                android:id="@+id/pm_title_container"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
                 android:layout_marginTop="5dp"
-                android:layout_marginBottom="5dp"
-                android:text="@string/pmtitle"
-                android:textColor="#000000"
-                android:textSize="18sp" />
+                android:layout_marginBottom="5dp">
+
+                <!-- Play/Pause Button -->
+                <Button
+                    android:id="@+id/idBtnPlayPausePM"
+                    style="@style/Widget.AppCompat.Button.Borderless"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="8dp"
+                    android:contentDescription="@string/play_audio_file_pm"
+                    android:drawableTop="@drawable/play_circle"
+                    android:drawableTint="@color/quarter_black"
+                    android:padding="0dp" />
+
+                <!-- Title: Takes up available space -->
+                <TextView
+                    android:id="@+id/pmTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:lineSpacingMultiplier="1.2"
+                    android:text="@string/pmtitle"
+                    android:textColor="#000000"
+                    android:textSize="18sp" />
+
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/pmVerse"

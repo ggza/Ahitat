@@ -9,9 +9,6 @@ import android.os.Looper;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.view.View;
-import android.view.animation.Animation;
-import android.view.animation.AnimationUtils;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -24,7 +21,7 @@ public class MainActivity extends AppCompatActivity {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable slideOutRunnable = () -> startMainApp(null);
 
-    @SuppressLint("ClickableViewAccessibility")
+    @SuppressLint({"ClickableViewAccessibility", "SetTextI18n"})
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -33,17 +30,13 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
 
-        ImageView startButton = findViewById(R.id.start_button);
-//        if (startButton != null) {
-//            Animation pulse = AnimationUtils.loadAnimation(this, R.anim.pulse_animation);
-//            startButton.startAnimation(pulse);
-//        }
+        findViewById(R.id.start_button);
 
         TextView textYear = findViewById(R.id.textYear);
         if (textYear != null) { // 2. Get the actual system year dynamically
             int currentYear = java.util.Calendar.getInstance().get(java.util.Calendar.YEAR);
             // 3. Set the TextView text to the current year (overriding the XML value)
-            textYear.setText("\u00A9 " + currentYear);
+            textYear.setText("© " + currentYear);
         }
 
         GestureDetector gestureDetector = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
@@ -96,7 +89,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         // Start/Restart the timer when the activity becomes visible
-        handler.postDelayed(slideOutRunnable, 2000);
+        handler.postDelayed(slideOutRunnable, 3000);
     }
 
     @Override
@@ -118,6 +111,10 @@ public class MainActivity extends AppCompatActivity {
         DatabaseHelper.getInstance(this).init();
         Intent intent = new Intent(this, MainAppActivity.class);
         startActivity(intent);
-        overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, R.anim.slide_in_right, R.anim.slide_out_left);
+        } else {
+            overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+        }
     }
 }

@@ -13,5 +13,7 @@
     <color name="white">#ffffff</color>
     <color name="black">#000000</color>
     <color name="half_black">#808080</color>
+    <color name="quarter_black">#cccccc</color>
     <color name="fekete30">#e6e7e8</color>
+    <color name="fekete20">#e6e6e6</color>
 </resources>

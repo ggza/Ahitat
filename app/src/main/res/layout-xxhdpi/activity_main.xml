@@ -41,7 +41,7 @@
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1.5">
+        android:layout_weight="1.4">
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/start_button"
@@ -50,10 +50,12 @@
             android:layout_gravity="center"
             android:onClick="startMainApp"
             android:contentDescription="@string/appstart_olvasas"
-            app:srcCompat="@drawable/szov_logo_feher"
-            app:backgroundTint="@color/colorPrimary"
-            app:fabCustomSize="70dp"
-            app:maxImageSize="50dp"
+            app:srcCompat="@drawable/szov_logo_regular"
+            app:backgroundTint="@android:color/transparent"
+            app:elevation="0dp"
+            app:borderWidth="0dp"
+            app:fabCustomSize="90dp"
+            app:maxImageSize="70dp"
             app:tint="@null"
             tools:ignore="UsingOnClickInXml" />
 

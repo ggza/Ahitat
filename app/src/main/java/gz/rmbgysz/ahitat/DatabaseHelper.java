@@ -46,7 +46,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String KEDVENCEK_COLUMN_DATE = "datum";
 
     private static final String TAG = "AhitatokDatabaseHelper";
-    private static final int DATABASE_VERSION = 25;
+    private static final int DATABASE_VERSION = 26;
 
     private final Context myContext;
     private ArrayList<String> preservedFavorites = null;
@@ -367,25 +367,5 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     }
 
-    public String getAudioUrlForDateAM(String date) {
-        SQLiteDatabase db = this.getReadableDatabase();
-        String audioUrlAM = "";
-        try (Cursor cursor = db.query(AHITATOK_TABLE_NAME, new String[]{"hangde"}, AHITATOK_COLUMN_DATE + "=?",
-                new String[]{date}, null, null, null, "1")) {
-
-            if (cursor.moveToFirst()) {
-                // Using getColumnIndex is safer in case column order changes
-                int hangdeColumnIndex = cursor.getColumnIndex("hangde");
-                if (hangdeColumnIndex != -1) {
-                    audioUrlAM = cursor.getString(hangdeColumnIndex);
-                }
-            }
-        } catch (Exception e) {
-            // Log the error properly instead of just printing the stack trace
-            Log.e(TAG, "Error getting audio URL for date: " + date, e);
-        }
-        // It's good practice not to close the db here, as the helper manages its lifecycle.
-        return audioUrlAM;
-    }
 
 }

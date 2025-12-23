@@ -50,10 +50,12 @@
             android:layout_gravity="center"
             android:onClick="startMainApp"
             android:contentDescription="@string/appstart_olvasas"
-            app:srcCompat="@drawable/szov_logo_feher"
-            app:backgroundTint="@color/colorPrimary"
-            app:fabCustomSize="70dp"
-            app:maxImageSize="50dp"
+            app:srcCompat="@drawable/szov_logo_regular"
+            app:backgroundTint="@android:color/transparent"
+            app:elevation="0dp"
+            app:borderWidth="0dp"
+            app:fabCustomSize="80dp"
+            app:maxImageSize="60dp"
             app:tint="@null"
             tools:ignore="UsingOnClickInXml" />
 

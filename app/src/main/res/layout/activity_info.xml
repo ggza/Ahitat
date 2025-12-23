@@ -4,7 +4,38 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:layout_marginBottom="20dp"
     tools:context="gz.rmbgysz.ahitat.InfoActivity">
+
+    <TextView
+        android:id="@+id/help_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start"
+        android:layout_marginTop="5dp"
+        android:layout_marginBottom="15dp"
+        android:background="@color/fekete30"
+        android:paddingStart="15dp"
+        android:paddingTop="5dp"
+        android:paddingEnd="15dp"
+        android:paddingBottom="5dp"
+        android:text="@string/help_title3"
+        android:textAlignment="viewStart"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/help_content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start"
+        android:lineSpacingMultiplier="1.2"
+        android:paddingStart="20dp"
+        android:paddingTop="5dp"
+        android:paddingEnd="20dp"
+        android:text="@string/help_content6"
+        android:textAlignment="viewStart"
+        android:textSize="15sp" />
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
@@ -56,6 +87,36 @@
                     android:lineSpacingMultiplier="1.2"/>
 
                 <TextView
+                    android:id="@+id/info_title2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start"
+                    android:layout_marginBottom="15dp"
+                    android:layout_marginTop="5dp"
+                    android:background="@color/fekete30"
+                    android:paddingEnd="15dp"
+                    android:paddingStart="15dp"
+                    android:paddingTop="5dp"
+                    android:text="@string/info_title2"
+                    android:textAlignment="viewStart"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/info_content_sponsor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start"
+                    android:paddingEnd="20dp"
+                    android:paddingStart="20dp"
+                    android:paddingTop="5dp"
+                    android:layout_marginBottom="20dp"
+                    android:text="@string/info_content_sponsor"
+                    android:textAlignment="viewStart"
+                    android:textSize="15sp"
+                    android:lineSpacingMultiplier="1.2"/>
+
+                <TextView
                     android:id="@+id/info_title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -86,12 +147,41 @@
                     android:lineSpacingMultiplier="1.2"/>
 
                 <TextView
+                    android:id="@+id/help_title7"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginBottom="15dp"
+                    android:background="@color/fekete30"
+                    android:paddingStart="15dp"
+                    android:paddingTop="5dp"
+                    android:paddingEnd="15dp"
+                    android:paddingBottom="5dp"
+                    android:text="@string/help_title3"
+                    android:textAlignment="viewStart"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/help_content10"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start"
+                    android:lineSpacingMultiplier="1.2"
+                    android:paddingStart="20dp"
+                    android:paddingTop="5dp"
+                    android:paddingEnd="20dp"
+                    android:text="@string/help_content6"
+                    android:textAlignment="viewStart"
+                    android:textSize="15sp" />
+
+                <TextView
                     android:id="@+id/info_title1"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_gravity="start"
                     android:layout_marginBottom="15dp"
-                    android:layout_marginTop="5dp"
                     android:background="@color/fekete30"
                     android:paddingBottom="5dp"
                     android:paddingEnd="15dp"
@@ -101,7 +191,6 @@
                     android:textAlignment="viewStart"
                     android:textSize="16sp"
                     android:textStyle="bold" />
-
 
             </LinearLayout>
 

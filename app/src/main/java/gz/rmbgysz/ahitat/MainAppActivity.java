@@ -7,7 +7,6 @@ import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Typeface;
-import android.net.Uri;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -21,6 +20,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
+import android.os.StrictMode;
 import android.view.GestureDetector;
 import android.view.MenuItem;
 import android.view.MotionEvent;
@@ -31,6 +31,8 @@ import android.widget.DatePicker;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.text.ParseException;
 import java.util.Locale;
 
@@ -41,6 +43,7 @@ import android.widget.Button;
 
 import java.io.IOException;
 
+import android.media.AudioAttributes;
 
 
 public class MainAppActivity extends AppCompatActivity
@@ -68,8 +71,9 @@ public class MainAppActivity extends AppCompatActivity
 
     // creating a variable for
     // button and media player
-    // private Button playBtn, pauseBtn; // Remove this
-    private Button playPauseBtnAM; // Add this
+    private Button playPauseBtnAM;
+    private Button playPauseBtnPM;
+    private Button currentActiveButton;
     MediaPlayer mediaPlayer;
 
     @Override
@@ -128,19 +132,7 @@ public class MainAppActivity extends AppCompatActivity
             iconView.setColorFilter(android.graphics.Color.WHITE); // Ensure tint is white
 
             // CALCULATE SIZE: Convert 32dp (standard icon size) to Pixels
-            int iconSizeInDp = 36;
-            int sizeInPixels = (int) (iconSizeInDp * getResources().getDisplayMetrics().density);
-
-            // Set layout params with Gravity.END
-            androidx.appcompat.widget.Toolbar.LayoutParams params = new androidx.appcompat.widget.Toolbar.LayoutParams(
-                    sizeInPixels,
-                    sizeInPixels,
-                    android.view.Gravity.END | android.view.Gravity.CENTER_VERTICAL
-            );
-
-            // Add 16dp margin from the right edge
-            int marginInPixels = (int) (16 * getResources().getDisplayMetrics().density);
-            params.setMarginEnd(marginInPixels);
+            Toolbar.LayoutParams params = getLayoutParams();
 
             toolbarView.addView(iconView, params);
         }
@@ -234,7 +226,7 @@ public class MainAppActivity extends AppCompatActivity
                 }
             });
 
-            // 1. Set the Action Button color to White
+        // 1. Set the Action Button color to White
         snackbar.setActionTextColor(androidx.core.content.ContextCompat.getColor(this, R.color.lightBlue));
         snackbar.setAction("OK", v -> snackbar.dismiss());
         snackbar.show();
@@ -260,72 +252,198 @@ public class MainAppActivity extends AppCompatActivity
         // initializing our buttons
         playPauseBtnAM = findViewById(R.id.idBtnPlayPauseAM);
 
-        playPauseBtnAM.setOnClickListener(v -> {
-            // CHECK: Is the media player currently playing?
+        // DÉLELŐTTI GOMB
+        playPauseBtnAM.setOnClickListener(v -> {if (mediaPlayer != null && mediaPlayer.isPlaying()) {
+            pauseAudio();
+        } else {
+            // A linket minden kattintáskor frissen generáljuk az aktuális dátum alapján
+            String currentDate = DateManager.getInstance().getDateString();
+            String audioUrl = generateAudioUrl(currentDate, "am");
+
+            if (!audioUrl.isEmpty()) {
+                playAudio(audioUrl, playPauseBtnAM);
+            }
+        }
+        });
+
+        // Initializing PM button
+        playPauseBtnPM = findViewById(R.id.idBtnPlayPausePM);
+
+        // DÉLUTÁNI GOMB
+        playPauseBtnPM.setOnClickListener(v -> {
+            // Ellenőrizzük, hogy váltottunk-e a gombok között
+            if (currentActiveButton != null && currentActiveButton != playPauseBtnPM && mediaPlayer != null) {
+                stopAudio(); // Leállítjuk az előző hangot
+            }
+
             if (mediaPlayer != null && mediaPlayer.isPlaying()) {
-                // If yes, PAUSE it
                 pauseAudio();
             } else {
-                // If no, PLAY (or RESUME) it
+                // A linket minden kattintáskor frissen generáljuk az aktuális dátum alapján
                 String currentDate = DateManager.getInstance().getDateString();
-                String audioUrl = DatabaseHelper.getInstance(MainAppActivity.this).getAudioUrlForDateAM(currentDate);
+                String audioUrl = generateAudioUrl(currentDate, "pm");
 
-                if (audioUrl != null && !audioUrl.isEmpty()) {
-                    // Check if we need to stop an old player (if date changed)
-                    // For simple toggle, just calling playAudio handles the resume logic we wrote earlier
-                    playAudio(audioUrl);
-                } else {
-                    Toast.makeText(MainAppActivity.this, "Nincs elérhető hanganyag ehhez a naphoz.", Toast.LENGTH_SHORT).show();
+                if (!audioUrl.isEmpty()) {
+                    playAudio(audioUrl, playPauseBtnPM);
                 }
             }
         });
+
     }
 
-    private void playAudio(String audioUrl) {
+    private Toolbar.LayoutParams getLayoutParams() {
+        int iconSizeInDp = 36;
+        int sizeInPixels = (int) (iconSizeInDp * getResources().getDisplayMetrics().density);
+
+        // Set layout params with Gravity.END
+        Toolbar.LayoutParams params = new Toolbar.LayoutParams(
+                sizeInPixels,
+                sizeInPixels,
+                android.view.Gravity.END | android.view.Gravity.CENTER_VERTICAL
+        );
+
+        // Add 16dp margin from the right edge
+        int marginInPixels = (int) (16 * getResources().getDisplayMetrics().density);
+        params.setMarginEnd(marginInPixels);
+        return params;
+    }
+
+    /**
+     * Dinamikusan generál egy URL-t a hangfájlhoz az adott dátum és napszak alapján.
+     * @param dateString A dátum "YYYY-MM-DD" formátumban.
+     * @param timeOfDay "am" (délelőtt) vagy "pm" (délután).
+     * @return A teljes, letölthető URL a hangfájlhoz.
+     */
+    private String generateAudioUrl(String dateString, String timeOfDay) {
+        if (dateString == null || dateString.isEmpty() || timeOfDay == null) {
+            return ""; // Visszaad egy üres stringet, ha hiányoznak az adatok
+        }
+
+        // *** EZT A RÉSZT SZABD TESTRE A SAJÁT LINKSÉMÁD ALAPJÁN! ***
+        String baseUrl = "https://rmbgysz.ro/sites/default/files/hangosahitat/"; // A szerver címe
+        String fileSuffix = timeOfDay.equals("am") ? "_de.m4a" : "_du.m4a"; // "_de.mp3" vagy "_du.mp3"
+
+        // Összefűzi a linket, pl: "https://rmbgysz.ro/sites/default/files/hangosahitat/2025-12-21_de.mp3"
+        return baseUrl + dateString + fileSuffix;
+    }
+
+    // MainAppActivity.java
+
+    /**
+     * Executes a network HEAD request in the background to check if a URL exists.
+     * This is a synchronous (blocking) call internally, so it MUST be run on a background thread.
+     * @param urlString The URL to check.
+     * @return true if the URL exists and returns a 200 OK status, false otherwise.
+     */
+    private boolean doesUrlExist(String urlString) {
+        // We must run this off the main thread.
+        // Temporarily permit network operations on this thread for this specific, short task.
+        StrictMode.ThreadPolicy oldPolicy = StrictMode.getThreadPolicy();
+        StrictMode.setThreadPolicy(new StrictMode.ThreadPolicy.Builder(oldPolicy)
+                .permitNetwork()
+                .build());
+
+        boolean exists;
+        try {
+            URL url = new URL(urlString);
+            HttpURLConnection huc = (HttpURLConnection) url.openConnection();
+            huc.setRequestMethod("HEAD");
+            huc.setConnectTimeout(5000); // 5-second timeout
+            huc.setReadTimeout(5000);    // 5-second timeout
+            huc.connect();
+            exists = huc.getResponseCode() == HttpURLConnection.HTTP_OK;
+            huc.disconnect();
+        } catch (IOException e) {
+            // Log the error, but we'll return false, as the URL is not accessible.
+            android.util.Log.w("MainAppActivity", "URL existence check failed for: " + urlString, e);
+            exists = false;
+        } finally {
+            // VERY IMPORTANT: Restore the original StrictMode policy
+            StrictMode.setThreadPolicy(oldPolicy);
+        }
+        return exists;
+    }
+
+
+    // Updated to accept the specific button (AM or PM)
+    private void playAudio(String audioUrl, Button btnToControl) {
+        currentActiveButton = btnToControl;
+
         if (mediaPlayer == null) {
             mediaPlayer = new MediaPlayer();
+            mediaPlayer.setAudioAttributes(new AudioAttributes.Builder()
+                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .build());
+
             mediaPlayer.setAudioStreamType(AudioManager.STREAM_MUSIC);
             try {
                 mediaPlayer.setDataSource(audioUrl);
                 mediaPlayer.prepareAsync();
-                Toast.makeText(MainAppActivity.this, "Hanganyag betöltése...", Toast.LENGTH_SHORT).show();
+//                Toast.makeText(MainAppActivity.this, "Hanganyag betöltése...", Toast.LENGTH_SHORT).show();
             } catch (IOException e) {
-                // 1. Log the error properly for debugging
-                android.util.Log.e("MainAppActivity", "Error setting data source for MediaPlayer", e);
-
-                // 2. Inform the user about the error
+                android.util.Log.e("MainAppActivity", "Error setting data source", e);
                 Toast.makeText(this, "Hiba a hanganyag betöltésekor.", Toast.LENGTH_SHORT).show();
-
-                // 3. Reset the media player state to allow retrying
                 mediaPlayer.release();
                 mediaPlayer = null;
+                currentActiveButton = null;
                 return;
             }
 
             mediaPlayer.setOnPreparedListener(mp -> {
                 mp.start();
-                // CHANGE ICON TO PAUSE
-                playPauseBtnAM.setCompoundDrawablesWithIntrinsicBounds(0, R.drawable.ic_pause, 0, 0);
-                Toast.makeText(MainAppActivity.this, "Hanganyag lejátszása...", Toast.LENGTH_SHORT).show();
+                // Change the icon of the CURRENT active button
+                if (currentActiveButton != null) {
+                    currentActiveButton.setCompoundDrawablesWithIntrinsicBounds(0, R.drawable.pause_circle, 0, 0);
+                }
+//                Toast.makeText(MainAppActivity.this, "Lejátszás...", Toast.LENGTH_SHORT).show();
             });
 
-            // IMPORTANT: When audio finishes, reset icon to Play
-            mediaPlayer.setOnCompletionListener(mp -> playPauseBtnAM.setCompoundDrawablesWithIntrinsicBounds(0, R.drawable.ic_play, 0, 0));
+            mediaPlayer.setOnCompletionListener(mp -> {
+                // Reset the icon of the button that was playing
+                if (currentActiveButton != null) {
+                    currentActiveButton.setCompoundDrawablesWithIntrinsicBounds(0, R.drawable.play_circle, 0, 0);
+                }
+                currentActiveButton = null;
+            });
 
         } else if (!mediaPlayer.isPlaying()) {
             mediaPlayer.start();
-            // CHANGE ICON TO PAUSE
-            playPauseBtnAM.setCompoundDrawablesWithIntrinsicBounds(0, R.drawable.ic_pause, 0, 0);
-            Toast.makeText(MainAppActivity.this, "Lejátszás folytatása...", Toast.LENGTH_SHORT).show();
+            // Resume: update icon
+            if (currentActiveButton != null) {
+                currentActiveButton.setCompoundDrawablesWithIntrinsicBounds(0, R.drawable.pause_circle, 0, 0);
+            }
+//            Toast.makeText(MainAppActivity.this, "Lejátszás folytatása...", Toast.LENGTH_SHORT).show();
         }
     }
 
     private void pauseAudio() {
         if (mediaPlayer != null && mediaPlayer.isPlaying()) {
             mediaPlayer.pause();
-            // CHANGE ICON TO PLAY
-            playPauseBtnAM.setCompoundDrawablesWithIntrinsicBounds(0, R.drawable.ic_play, 0, 0);
-            Toast.makeText(this, "Hanganyag szüneteltetve", Toast.LENGTH_SHORT).show();
+            // Change icon back to Play
+            if (currentActiveButton != null) {
+                currentActiveButton.setCompoundDrawablesWithIntrinsicBounds(0, R.drawable.play_circle, 0, 0);
+            }
+//            Toast.makeText(this, "Szüneteltetve", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void stopAudio() {
+        if (mediaPlayer != null) {
+            if (mediaPlayer.isPlaying()) {
+                mediaPlayer.stop();
+            }
+            mediaPlayer.release();
+            mediaPlayer = null;
+
+            // Reset icons for BOTH buttons to be safe
+            if (playPauseBtnAM != null) {
+                playPauseBtnAM.setCompoundDrawablesWithIntrinsicBounds(0, R.drawable.play_circle, 0, 0);
+            }
+            if (playPauseBtnPM != null) {
+                playPauseBtnPM.setCompoundDrawablesWithIntrinsicBounds(0, R.drawable.play_circle, 0, 0);
+            }
+            currentActiveButton = null;
         }
     }
 
@@ -334,15 +452,49 @@ public class MainAppActivity extends AppCompatActivity
                 getDailyDevotionByDate(DateManager.getInstance().getDateString()));
     }
 
+    // MainAppActivity.java
+
     private void refreshTextViews(DailyDevotion devItem) {
         updateFavoritesIcon();
+
+        Button playPauseBtnAM = findViewById(R.id.idBtnPlayPauseAM);
+        Button playPauseBtnPM = findViewById(R.id.idBtnPlayPausePM);
+        String currentDate = DateManager.getInstance().getDateString();
+
+        // Szöveges tartalmak betöltése (ez azonnal megtörténhet)
         if (devItem == null) {
             fillTextViewsWithEmptyText();
             Toast.makeText(this, getString(R.string.notfounddailydevotion) + " (" +
-                    DateManager.getInstance().getDateString() + ")", Toast.LENGTH_SHORT).show();
+                    currentDate + ")", Toast.LENGTH_SHORT).show();
         } else {
             setTextViews(DateManager.getInstance().getFormattedDateWithDayName(this), devItem);
         }
+
+        // --- Gombok láthatóságának beállítása a háttérben ---
+        // Kezdetben rejtsük el a gombokat, amíg az ellenőrzés lefut.
+        playPauseBtnAM.setVisibility(View.GONE);
+        playPauseBtnPM.setVisibility(View.GONE);
+
+        // URL-ek generálása
+        String audioUrlAM = generateAudioUrl(currentDate, "am");
+        String audioUrlPM = generateAudioUrl(currentDate, "pm");
+
+        // Háttérszál indítása az URL-ek ellenőrzéséhez
+        new Thread(() -> {
+            // Ellenőrizzük, hogy léteznek-e a fájlok a szerveren
+            final boolean amExists = doesUrlExist(audioUrlAM);
+            final boolean pmExists = doesUrlExist(audioUrlPM);
+
+            // A UI-t (gombok láthatóságát) a fő szálon kell frissíteni!
+            runOnUiThread(() -> {
+                if (amExists) {
+                    playPauseBtnAM.setVisibility(View.VISIBLE);
+                }
+                if (pmExists) {
+                    playPauseBtnPM.setVisibility(View.VISIBLE);
+                }
+            });
+        }).start();
     }
 
     private void setTextViews(String actualDateString, DailyDevotion item) {
@@ -521,28 +673,14 @@ public class MainAppActivity extends AppCompatActivity
                 ((com.getbase.floatingactionbutton.FloatingActionsMenu) findViewById(R.id.fab_menu)).collapse();
             });
         }
-        
-        // 5. Bible Link FAB
-        com.getbase.floatingactionbutton.FloatingActionButton fabBibleLink = findViewById(R.id.fab_bible_link);
-        if (fabBibleLink != null) {
-            fabBibleLink.setOnClickListener(v -> {
-                Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://bible.com"));
-                startActivity(browserIntent);
-                ((com.getbase.floatingactionbutton.FloatingActionsMenu) findViewById(R.id.fab_menu)).collapse();
-            });
-        }
 
-        // ... existing buttons ...
+        // Inside onCreate method
+        com.getbase.floatingactionbutton.FloatingActionButton fabInfo = findViewById(R.id.fab_info);
 
-        // Back / Exit FAB
-        com.getbase.floatingactionbutton.FloatingActionButton fabBack = findViewById(R.id.fab_back);
-        if (fabBack != null) {
-            fabBack.setOnClickListener(v -> {
-                // Collapse the menu
-                ((com.getbase.floatingactionbutton.FloatingActionsMenu) findViewById(R.id.fab_menu)).collapse();
-
-                // Trigger the standard back press behavior
-                getOnBackPressedDispatcher().onBackPressed();
+        if (fabInfo != null) {
+            fabInfo.setOnClickListener(view -> {
+                Intent intent = new Intent(view.getContext(), InfoActivity.class);
+                startActivity(intent);
             });
         }
 
@@ -554,6 +692,7 @@ public class MainAppActivity extends AppCompatActivity
         }
     }
 
+    @SuppressLint("SetTextI18n")
     private void addToFavorites() {
         String dateString = DateManager.getInstance().getDateString();
         // Check if there is valid content for the current date
@@ -596,9 +735,9 @@ public class MainAppActivity extends AppCompatActivity
             textView.setPadding(24, 0, 0, 0); // Margin left
 
             if (inserted) {
-                textView.setText("Kedvencekhez hozzáadva:\n" + DateManager.getInstance().getFormattedDateWithDayName(this));
+                textView.setText(getString(R.string.kedvencekhez_hozzaadva) + DateManager.getInstance().getFormattedDateWithDayName(this));
             } else {
-                textView.setText("Eltávolítva a kedvencek közül.");
+                textView.setText(R.string.eltavolitva_a_kedvencek_kozul);
             }
             toastLayout.addView(textView);
 
@@ -674,6 +813,8 @@ public class MainAppActivity extends AppCompatActivity
                                 animOut = AnimationUtils.loadAnimation(MainAppActivity.this, R.anim.slide_out_left);
                                 animIn = AnimationUtils.loadAnimation(MainAppActivity.this, R.anim.slide_in_right);
                             }
+
+                            stopAudio();
 
                             // Set listener to change data AFTER the view slides out (or halfway through)
                             animOut.setAnimationListener(new Animation.AnimationListener() {
@@ -755,6 +896,7 @@ public class MainAppActivity extends AppCompatActivity
     @Override
     public void onDateSet(DatePicker view, int year, int month, int dayOfMonth) {
         try {
+            stopAudio();
             DateManager.getInstance().setDate(year, month , dayOfMonth);
             //getItemFromMap(texts_map);
             refreshTextViews(DatabaseHelper.getInstance(this).
