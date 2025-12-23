@@ -48,7 +48,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:onClick="startMainApp"
             android:contentDescription="@string/appstart_olvasas"
             app:srcCompat="@drawable/szov_logo_regular"
             app:backgroundTint="@android:color/transparent"

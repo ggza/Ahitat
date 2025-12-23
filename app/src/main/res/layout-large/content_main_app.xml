@@ -50,50 +50,34 @@
 
             <!-- Container for Title and Play Button on the same line -->
             <LinearLayout
+                android:id="@+id/am_title_container"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
                 android:gravity="center_vertical"
+                android:orientation="horizontal"
                 android:layout_marginTop="5dp"
                 android:layout_marginBottom="5dp">
 
                 <!-- Play/Pause Button -->
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:orientation="horizontal"
-                    android:paddingEnd="8dp"
-                    android:paddingStart="0dp">
+                <Button
+                    android:id="@+id/idBtnPlayPauseAM"
+                    style="@style/Widget.AppCompat.Button.Borderless"
+                    android:background="@android:color/transparent"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="8dp"
+                    android:contentDescription="@string/play_audio_file_am"
+                    android:drawableTop="@drawable/play_circle"
+                    android:drawableTint="@color/quarter_black"
+                    android:padding="0dp" />
 
-                    <Button
-                        android:id="@+id/idBtnPlayPauseAM"
-                        style="@style/Widget.AppCompat.Button.Borderless"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        app:backgroundTint="#E6E6E6"
-                        android:contentDescription="@string/play_audio_file_am"
-                        android:drawableTop="@drawable/play_circle"
-                        android:drawableTint="@color/half_black"
-                        android:padding="0dp" />
-
-                </LinearLayout>
-
-                <!-- Vertical Separator Line -->
-                <View
-                    android:layout_width="1dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginBottom="8dp"
-                    android:background="#CCCCCC"
-                    android:layout_marginEnd="8dp"/>
-
-                <!-- Title: Takes up available space (weight=1) -->
+                <!-- Title: Takes up available space -->
                 <TextView
-                    android:id="@+id/pmTitle"
+                    android:id="@+id/amTitle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:lineSpacingMultiplier="1.2"
                     android:text="@string/amtitle"
                     android:textColor="#000000"
                     android:textSize="18sp" />
@@ -159,6 +143,7 @@
                 android:paddingTop="15dp"
                 android:paddingRight="15dp"
                 android:paddingBottom="15dp"
+                android:layout_marginTop="15dp"
                 android:text="@string/prayer"
                 android:textColor="#000000"
                 android:textSize="16sp" />
@@ -178,51 +163,35 @@
 
             <!-- Container for Title and Play Button on the same line -->
             <LinearLayout
+                android:id="@+id/pm_title_container"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
                 android:gravity="center_vertical"
+                android:orientation="horizontal"
                 android:layout_marginTop="5dp"
                 android:layout_marginBottom="5dp">
 
                 <!-- Play/Pause Button -->
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:orientation="horizontal"
-                    android:paddingEnd="8dp"
-                    android:paddingStart="0dp">
+                <Button
+                    android:id="@+id/idBtnPlayPausePM"
+                    style="@style/Widget.AppCompat.Button.Borderless"
+                    android:background="@android:color/transparent"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="8dp"
+                    android:contentDescription="@string/play_audio_file_pm"
+                    android:drawableTop="@drawable/play_circle"
+                    android:drawableTint="@color/quarter_black"
+                    android:padding="0dp" />
 
-                    <Button
-                        android:id="@+id/idBtnPlayPausePM"
-                        style="@style/Widget.AppCompat.Button.Borderless"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        app:backgroundTint="#E6E6E6"
-                        android:contentDescription="@string/play_audio_file_pm"
-                        android:drawableTop="@drawable/play_circle"
-                        android:drawableTint="@color/half_black"
-                        android:padding="0dp" />
-
-                </LinearLayout>
-
-                <!-- Vertical Separator Line -->
-                <View
-                    android:layout_width="1dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginBottom="8dp"
-                    android:background="#CCCCCC"
-                    android:layout_marginEnd="8dp"/>
-
-                <!-- Title: Takes up available space (weight=1) -->
+                <!-- Title: Takes up available space -->
                 <TextView
-                    android:id="@+id/amTitle"
+                    android:id="@+id/pmTitle"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/amtitle"
+                    android:lineSpacingMultiplier="1.2"
+                    android:text="@string/pmtitle"
                     android:textColor="#000000"
                     android:textSize="18sp" />
 
@@ -263,6 +232,8 @@
                 android:text="@string/pmdevotionauthor"
                 android:textColor="#000000"
                 android:textSize="16sp" />
+
+
         </LinearLayout>
 
     </ScrollView>

@@ -13,8 +13,7 @@
         android:theme="@style/AppTheme">
 
         <activity
-            android:name=".MainActivity"
-            android:screenOrientation="portrait"
+            android:name="gz.rmbgysz.ahitat.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -24,27 +23,23 @@
         </activity>
 
         <activity
-            android:name=".MainAppActivity"
-            android:screenOrientation="portrait"
+            android:name="gz.rmbgysz.ahitat.MainAppActivity"
             tools:ignore="LockedOrientationActivity">
         </activity>
 
         <activity
-            android:name=".FavoritesActivity"
-            android:screenOrientation="portrait"
+            android:name="gz.rmbgysz.ahitat.FavoritesActivity"
             android:theme="@style/AppTheme">
         </activity>
 
         <activity
             android:name=".HelpActivity"
-            android:screenOrientation="portrait"
             android:label="@string/title_activity_help"
             android:theme="@style/AppTheme">
         </activity>
 
         <activity
-            android:name=".InfoActivity"
-            android:screenOrientation="portrait"
+            android:name="gz.rmbgysz.ahitat.InfoActivity"
             android:label="@string/title_activity_info"
             android:theme="@style/AppTheme">
         </activity>

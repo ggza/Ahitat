@@ -186,4 +186,5 @@
     <string name="info_content_sponsor" translatable="false">Köszönjük <b>Kui Barnabásnak</b> az Amerikai Egyesült Államokból a kitartó anyagi támogatást, amely nagyban segíti az applikáció fejlesztését!</string>
     <string name="kedvencekhez_hozzaadva">Kedvencekhez hozzáadva:\n</string>
     <string name="eltavolitva_a_kedvencek_kozul">Eltávolítva a kedvencek közül.</string>
+    <string name="info_title1">%1$s %2$s</string>
 </resources>

@@ -5,6 +5,7 @@
     android:id="@+id/content_main_app"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@drawable/hatter"
     android:paddingBottom="60dp"
     app:layout_behavior="@string/appbar_scrolling_view_behavior"
     tools:context="gz.rmbgysz.ahitat.MainAppActivity"
@@ -31,6 +32,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="15dp"
                 android:layout_marginBottom="15dp"
+                android:fontFamily="@font/roboto_bold_italic"
                 android:text="@string/actual_date"
                 android:textColor="#000000"
                 android:textSize="16sp" />
@@ -41,9 +43,11 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="15dp"
                 android:layout_marginBottom="15dp"
-                android:background="@color/half_colorAccent"
+                android:background="@drawable/rounded_corner_border"
+                android:fontFamily="@font/roboto_bold_italic"
                 android:gravity="center"
-                android:padding="3dp"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:padding="6dp"
                 android:text="@string/amheading"
                 android:textColor="#000000"
                 android:textSize="16sp" />
@@ -62,6 +66,7 @@
                 <Button
                     android:id="@+id/idBtnPlayPauseAM"
                     style="@style/Widget.AppCompat.Button.Borderless"
+                    android:background="@android:color/transparent"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:layout_marginEnd="8dp"
@@ -79,7 +84,7 @@
                     android:lineSpacingMultiplier="1.2"
                     android:text="@string/amtitle"
                     android:textColor="#000000"
-                    android:textSize="18sp" />
+                    android:textSize="16sp" />
 
             </LinearLayout>
 
@@ -89,10 +94,11 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:layout_marginBottom="10dp"
-                android:lineSpacingMultiplier="1.2"
+                android:lineSpacingMultiplier="1.3"
                 android:text="@string/amverse"
                 android:textColor="#000000"
-                android:textSize="16sp" />
+                android:textSize="15sp"
+                android:hyphenationFrequency="fullFast"/>
 
             <TextView
                 android:id="@+id/amDailyDevotion"
@@ -101,10 +107,11 @@
                 android:layout_marginTop="5dp"
                 android:layout_marginBottom="5dp"
                 android:ems="14"
-                android:lineSpacingMultiplier="1.2"
+                android:lineSpacingMultiplier="1.3"
                 android:text="@string/amdailydevotion"
                 android:textColor="#000000"
-                android:textSize="16sp" />
+                android:textSize="15sp"
+                android:hyphenationFrequency="fullFast" />
 
             <TextView
                 android:id="@+id/amDailyDevotionAuthor"
@@ -142,6 +149,7 @@
                 android:paddingTop="15dp"
                 android:paddingRight="15dp"
                 android:paddingBottom="15dp"
+                android:layout_marginTop="15dp"
                 android:text="@string/prayer"
                 android:textColor="#000000"
                 android:textSize="16sp" />
@@ -152,9 +160,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="25dp"
                 android:layout_marginBottom="15dp"
-                android:background="@color/half_colorAccent"
+                android:background="@drawable/rounded_corner_border"
+                android:fontFamily="@font/roboto_bold_italic"
                 android:gravity="center"
-                android:padding="3dp"
+                android:padding="6dp"
                 android:text="@string/pmheading"
                 android:textColor="#000000"
                 android:textSize="16sp" />
@@ -173,6 +182,7 @@
                 <Button
                     android:id="@+id/idBtnPlayPausePM"
                     style="@style/Widget.AppCompat.Button.Borderless"
+                    android:background="@android:color/transparent"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:layout_marginEnd="8dp"
@@ -190,7 +200,7 @@
                     android:lineSpacingMultiplier="1.2"
                     android:text="@string/pmtitle"
                     android:textColor="#000000"
-                    android:textSize="18sp" />
+                    android:textSize="16sp" />
 
             </LinearLayout>
 
@@ -200,10 +210,11 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:layout_marginBottom="10dp"
-                android:lineSpacingMultiplier="1.2"
+                android:lineSpacingMultiplier="1.3"
                 android:text="@string/pmverse"
                 android:textColor="#000000"
-                android:textSize="16sp" />
+                android:textSize="15sp"
+                android:hyphenationFrequency="fullFast"/>
 
             <TextView
                 android:id="@+id/pmDailyDevotion"
@@ -212,10 +223,11 @@
                 android:layout_marginTop="5dp"
                 android:layout_marginBottom="5dp"
                 android:ems="14"
-                android:lineSpacingMultiplier="1.2"
+                android:lineSpacingMultiplier="1.3"
                 android:text="@string/pmdailydevotion"
                 android:textColor="#000000"
-                android:textSize="16sp" />
+                android:textSize="15sp"
+                android:hyphenationFrequency="fullFast"/>
 
             <TextView
                 android:id="@+id/pmDailyDevotionAuthor"

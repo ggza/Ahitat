@@ -3,11 +3,13 @@
     <color name="colorPrimary">#416480</color>
     <color name="colorPrimaryDark">#416480</color>
     <color name="colorAccent">#bd584a</color>
-    <color name="half_colorAccent">#fee6d8</color>
+    <color name="quarter_colorAccent">#FDF3EC</color>
+    <color name="half_colorAccent">#40BD584A</color>
     <color name="textColorPrimary">#FFFFFF</color>
     <color name="windowBackground">#FFFFFF</color>
     <color name="navigationBarColor">#000000</color>
     <color name="lightBlue">#b3d9ff</color>
+    <color name="orange">#FFA500</color>
 
     <!--floating button actions-->
     <color name="white">#ffffff</color>

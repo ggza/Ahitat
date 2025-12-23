@@ -48,7 +48,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:onClick="startMainApp"
             android:contentDescription="@string/appstart_olvasas"
             app:srcCompat="@drawable/szov_logo_regular"
             app:backgroundTint="@android:color/transparent"
@@ -82,7 +81,7 @@
                 android:fontFamily="@font/merriweather_regular"
                 android:text="@string/copyright_year"
                 android:textColor="@color/colorPrimary"
-                android:textSize="10sp"
+                android:textSize="11sp"
                 tools:text="\u00A9 2026" />
         </LinearLayout>
 

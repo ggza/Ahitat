@@ -1,4 +1,5 @@
 apply plugin: 'com.android.application'
+apply plugin: 'kotlin-android'
 
 android {
     signingConfigs {
@@ -45,6 +46,9 @@ android {
             versionNameSuffix '-debug'
         }
     }
+    buildFeatures {
+        viewBinding true
+    }
     namespace 'gz.rmbgysz.ahitat'
     buildFeatures {
         buildConfig true
@@ -54,6 +58,7 @@ android {
 
 dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
 
     // Add this line to fix the error:
     androidTestImplementation 'androidx.test.ext:junit:1.3.0'
@@ -65,7 +70,9 @@ dependencies {
     implementation 'com.google.android.material:material:1.13.0'
     implementation 'androidx.vectordrawable:vectordrawable:1.2.0'
     implementation 'com.getbase:floatingactionbutton:1.10.1'
-    implementation 'androidx.activity:activity:1.12.2'
+    def activity_version = "1.12.2" // Use a recent version
+    implementation "androidx.activity:activity-ktx:$activity_version"
+    implementation "androidx.activity:activity:$activity_version"
     testImplementation 'junit:junit:4.13.2'
 }
 java {
