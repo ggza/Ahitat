@@ -1,5 +1,6 @@
 package gz.rmbgysz.ahitat
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.util.Log
 import android.view.LayoutInflater
@@ -28,6 +29,7 @@ class FavoritesAdapter(private val context: Context) : BaseAdapter() {
         return position.toLong()
     }
 
+    @SuppressLint("ViewHolder")
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
         val rowView = inflater.inflate(R.layout.list_item, parent, false)
         val selectedForDeleteCheckBox = rowView.findViewById<CheckBox>(R.id.deleteCheckBox)
